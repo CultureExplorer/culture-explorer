@@ -23,6 +23,14 @@ const pins = cities
     return { id: c.id, name: c.name, lat: ll[0], lon: ll[1] }
   })
   .filter(Boolean)
+
+// Baked into the page at build time. Never commit a real key; see .env.example.
+const cartoKey = String(import.meta.env.PUBLIC_CARTO_KEY ?? "").trim()
+if (!cartoKey) {
+  console.warn(
+    '[journeys] PUBLIC_CARTO_KEY is not set. CARTO basemap tiles will show an "API KEY REQUIRED" watermark until you set it and rebuild. See .env.example.',
+  )
+}
 ---
 <BaseLayout title="Journeys — Culture Explorer" description="Routes shaped by memory, craft, and liturgy.">
   <section class="hero" style="min-height:78vh;">
@@ -74,9 +82,14 @@ const pins = cities
   crossorigin=""
 />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script define:vars={{ pins }}>
+<script define:vars={{ pins, cartoKey }}>
   const map = L.map("journeys-map", { scrollWheelZoom: false }).setView([30, 20], 2)
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+  if (!cartoKey) {
+    console.warn(
+      'PUBLIC_CARTO_KEY is not set. CARTO basemap tiles will show an "API KEY REQUIRED" watermark until you set it and rebuild.',
+    )
+  }
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`, {
     attribution: '&copy; OpenStreetMap &copy; CARTO',
     maxZoom: 18,
   }).addTo(map)
