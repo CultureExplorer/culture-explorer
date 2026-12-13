@@ -1,9 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import HomeExtras from "../components/HomeExtras.astro"
 import meta from "../live/index.json"
 import html from "../live/index.html?raw"
 import css from "../live/index.css?raw"
 import tail from "../live/index.tail.html?raw"
+
+const marker = '<section><div class="wrap"><div class="section-head"><div class="kicker">Weekly</div>'
+const at = html.indexOf(marker)
+const before = at === -1 ? html : html.slice(0, at)
+const after = at === -1 ? "" : html.slice(at)
 ---
 <BaseLayout
   title={meta.title}
@@ -13,6 +19,8 @@ import tail from "../live/index.tail.html?raw"
   active={meta.active}
 >
   {css && <style slot="head" is:inline set:html={css} />}
-  <Fragment set:html={html} />
+  <Fragment set:html={before} />
+  <HomeExtras />
+  {after && <Fragment set:html={after} />}
   <Fragment slot="end" set:html={tail} />
 </BaseLayout>

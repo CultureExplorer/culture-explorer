@@ -1,0 +1,217 @@
+---
+import { loadNews, loadVideo } from "../lib/home-feed"
+
+let news = []
+let video = null
+try {
+  ;[news, video] = await Promise.all([loadNews(), loadVideo()])
+} catch {
+  news = []
+  video = null
+}
+const lead = news[0]
+const rest = news.slice(1, 4)
+const show = news.length > 0 || video
+---
+{show && (
+  <section class="now-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Now</div>
+        <h2>Culture news and the latest video.</h2>
+      </div>
+      <div class="now-layout">
+        {lead && (
+          <article class="card now-lead">
+            {lead.image && (
+              <a class="media now-lead-media" href={lead.href} target="_blank" rel="noopener">
+                <img
+                  src={lead.image}
+                  alt={lead.title}
+                  width={lead.imageWidth}
+                  height={lead.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </a>
+            )}
+            <div class="body">
+              <div class="meta">{lead.source} · {lead.date}</div>
+              <h3>{lead.title}</h3>
+              <a class="now-link" href={lead.href} target="_blank" rel="noopener">Read the original →</a>
+            </div>
+          </article>
+        )}
+        {video && (
+          <div class="now-video">
+            <article class="card">
+              <a class="media now-thumb" href={`https://www.youtube.com/watch?v=${video.id}`} data-embed={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`} target="_blank" rel="noopener">
+                <img
+                  src={video.thumb}
+                  alt={video.title}
+                  width={video.thumbWidth}
+                  height={video.thumbHeight}
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="play" aria-hidden="true"></span>
+              </a>
+              <div class="body">
+                <div class="meta">YouTube{video.date ? ` · ${video.date}` : ""}</div>
+                <h3>{video.title}</h3>
+                <a class="now-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch the film →</a>
+              </div>
+            </article>
+            <p><a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Visit the channel</a></p>
+          </div>
+        )}
+        {rest.length > 0 && <hr class="now-rule" />}
+        {rest.length > 0 && (
+          <div class="now-row">
+            {rest.map((item) => (
+              <article class="card">
+                {item.image && (
+                  <a class="media wide" href={item.href} target="_blank" rel="noopener">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      width={item.imageWidth}
+                      height={item.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </a>
+                )}
+                <div class="body">
+                  <div class="meta">{item.source} · {item.date}</div>
+                  <h3>{item.title}</h3>
+                  <a class="now-link" href={item.href} target="_blank" rel="noopener">Read the original →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+<script is:inline>
+  document.querySelectorAll("[data-embed]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault()
+      const frame = document.createElement("iframe")
+      frame.src = link.getAttribute("data-embed")
+      frame.title = link.querySelector("img")?.alt || "Video"
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      frame.referrerPolicy = "strict-origin-when-cross-origin"
+      frame.allowFullscreen = true
+      frame.setAttribute("loading", "eager")
+      link.replaceWith(frame)
+    })
+  })
+</script>
+<style>
+  .now-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+  .now-lead { order: 1; }
+  .now-rule { order: 2; }
+  .now-row { order: 3; }
+  .now-video { order: 4; display: flex; flex-direction: column; }
+  .now-video .card { flex: 1; }
+  .now-video p { margin: 1rem 0 0; }
+  .now-rule {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 0.4rem 0;
+  }
+  .now-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .now-lead,
+  .now-row .card,
+  .now-video .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .now-lead .body,
+  .now-row .body,
+  .now-video .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .now-lead h3,
+  .now-row h3,
+  .now-video h3 { flex: 1; }
+  .card .now-lead-media { aspect-ratio: 5 / 3; }
+  .card .now-thumb { position: relative; aspect-ratio: 16 / 9; display: block; }
+  .now-lead-media img,
+  .now-thumb img,
+  .now-row .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .now-lead h3 { font-size: clamp(1.8rem, 2.5vw, 2.7rem); }
+  .now-link {
+    display: inline-block;
+    margin-top: 0.85rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-d);
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 68px;
+    height: 68px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(22, 17, 12, 0.72);
+    border: 1px solid rgba(244, 234, 216, 0.75);
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 22px;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent #f4ead8;
+  }
+  .now-video iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+  }
+  @media (min-width: 901px) {
+    .now-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px 28px;
+    }
+    .now-lead { grid-area: 1 / 1; order: 0; }
+    .now-video { grid-area: 1 / 2; order: 0; }
+    .now-rule { grid-column: 1 / -1; order: 0; }
+    .now-row {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      order: 0;
+    }
+  }
+</style>
