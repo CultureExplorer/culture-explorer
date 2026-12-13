@@ -14,15 +14,15 @@ export type StudioVideo = {
 }
 
 const FEEDS = [
+  { source: "designboom", url: "https://www.designboom.com/feed/" },
   { source: "The Art Newspaper", url: "https://www.theartnewspaper.com/rss.xml" },
   { source: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/rss/arts-culture/" },
-  { source: "Dezeen", url: "https://www.dezeen.com/feed/" },
-  { source: "ArchDaily", url: "https://www.archdaily.com/feed" },
 ]
 
-/** @cultureexplorerstudios — channel title on YouTube is "The Culture Explorer". */
+/** https://www.youtube.com/@cultureexplorerstudios */
 const CHANNEL_ID = "UC0wTn5OZv1q4BgoPTQtF1_g"
 const CHANNEL_FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
+const CHANNEL_URL = "https://www.youtube.com/@cultureexplorerstudios"
 
 const SKIP =
   /\b(murder(?:ed|s)?|killing|killed|shooting|shot dead|arrested|assault|harassment|rape|crime|criminal|police|sentenced|traffick\w*|terror\w*|election|presidential|parliament|senator|minister|campaign|protest|sanction\w*|invasion|lawsuit|sued|dismissed amid|charity law)\b/i
@@ -88,34 +88,61 @@ function formatDate(time: number): string {
   }).format(new Date(time))
 }
 
-function newestFromFeed(xml: string, source: string): NewsItem | null {
-  for (const item of blocks(xml, "item").slice(0, 12)) {
+function itemsFromFeed(xml: string, source: string): NewsItem[] {
+  const out: NewsItem[] = []
+  for (const item of blocks(xml, "item").slice(0, 20)) {
     const title = tagText(item, "title")
     const href = tagText(item, "link") || tagText(item, "guid")
     const when = Date.parse(tagText(item, "pubDate"))
     if (!title || !href.startsWith("http") || Number.isNaN(when)) continue
     if (SKIP.test(title)) continue
-    return { title, source, href, time: when, date: formatDate(when) }
+    out.push({ title, source, href, time: when, date: formatDate(when) })
+    if (out.length >= 8) break
   }
-  return null
+  return out
 }
 
 export async function loadNews(): Promise<NewsItem[]> {
-  const picked = await Promise.all(
+  const lists = await Promise.all(
     FEEDS.map(async (feed) => {
       const xml = await getText(feed.url)
-      if (!xml) return null
+      if (!xml) return []
       try {
-        return newestFromFeed(xml, feed.source)
+        return itemsFromFeed(xml, feed.source)
       } catch {
-        return null
+        return []
       }
     }),
   )
-  return picked
-    .filter((item): item is NewsItem => item !== null)
-    .sort((a, b) => b.time - a.time)
-    .slice(0, 4)
+  const seen = new Set<string>()
+  const picked: NewsItem[] = []
+  for (const list of lists) {
+    const first = list[0]
+    if (!first || seen.has(first.href)) continue
+    seen.add(first.href)
+    picked.push(first)
+  }
+  for (const item of lists.flat().sort((a, b) => b.time - a.time)) {
+    if (picked.length >= 4) break
+    if (seen.has(item.href)) continue
+    seen.add(item.href)
+    picked.push(item)
+  }
+  return picked.sort((a, b) => b.time - a.time).slice(0, 4)
+}
+
+function entryHref(entry: string): string {
+  return (
+    entry.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/i)?.[1] ||
+    entry.match(/<link[^>]*href="([^"]+)"/i)?.[1] ||
+    ""
+  )
+}
+
+function skipVideo(title: string, href: string): boolean {
+  if (/\bhighlights$/i.test(title.trim())) return true
+  if (/\/shorts\//i.test(href)) return true
+  return false
 }
 
 export async function loadVideo(): Promise<StudioVideo | null> {
@@ -123,15 +150,15 @@ export async function loadVideo(): Promise<StudioVideo | null> {
   if (!xml) return null
   try {
     const channelName = tagText(xml, "title") || "The Culture Explorer"
-    const channelUrl =
-      xml.match(/<link[^>]*rel="alternate"[^>]*href="(https:\/\/www\.youtube\.com\/channel\/[^"]+)"/i)?.[1] ||
-      `https://www.youtube.com/channel/${CHANNEL_ID}`
-    const entry = blocks(xml, "entry")[0]
-    if (!entry) return null
-    const id = tagText(entry, "yt:videoId")
-    const title = tagText(entry, "title")
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(id) || !title) return null
-    return { id, title, channelName, channelUrl }
+    for (const entry of blocks(xml, "entry")) {
+      const id = tagText(entry, "yt:videoId")
+      const title = tagText(entry, "title")
+      const href = entryHref(entry)
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id) || !title) continue
+      if (skipVideo(title, href)) continue
+      return { id, title, channelName, channelUrl: CHANNEL_URL }
+    }
+    return null
   } catch {
     return null
   }

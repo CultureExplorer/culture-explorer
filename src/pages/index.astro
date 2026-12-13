@@ -6,7 +6,7 @@ import html from "../live/index.html?raw"
 import css from "../live/index.css?raw"
 import tail from "../live/index.tail.html?raw"
 
-const marker = '<section class="band"><div class="wrap band-split">'
+const marker = '<section><div class="wrap"><div class="section-head"><div class="kicker">Weekly</div>'
 const at = html.indexOf(marker)
 const before = at === -1 ? html : html.slice(0, at)
 const after = at === -1 ? "" : html.slice(at)

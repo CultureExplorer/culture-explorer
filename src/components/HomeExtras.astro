@@ -9,54 +9,78 @@ try {
   news = []
   video = null
 }
+const show = news.length > 0 || video
 ---
-{video && (
+{show && (
   <section>
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker">The studio</div>
-        <h2>{video.title}</h2>
-        <p class="lede">{video.channelName}</p>
+        <div class="kicker">Now</div>
+        <h2>Culture news and the latest video.</h2>
       </div>
-      <div class="studio-frame">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-          title={video.title}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
-      <p style="margin-top:1.4rem">
-        <a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Watch the channel</a>
-      </p>
-    </div>
-  </section>
-)}
-{news.length > 0 && (
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">The journals</div>
-        <h2>Art and architecture, just published.</h2>
-      </div>
-      <div class="grid-2">
-        {news.map((item) => (
-          <a class="card" href={item.href} target="_blank" rel="noopener">
-            <div class="body">
-              <div class="meta">{item.source} · {item.date}</div>
-              <h3>{item.title}</h3>
+      <div class:list={["now-grid", video && "has-video"]}>
+        {news.length > 0 && (
+          <div class="now-news">
+            {news.map((item) => (
+              <article class="card">
+                <div class="body">
+                  <div class="meta">{item.source} · {item.date}</div>
+                  <h3>{item.title}</h3>
+                  <a href={item.href} target="_blank" rel="noopener">Read the original</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        {video && (
+          <div class="now-video">
+            <div class="studio-frame">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
             </div>
-          </a>
-        ))}
+            <p>
+              <a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Visit the channel</a>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   </section>
 )}
 <style>
+  .now-grid {
+    display: grid;
+    gap: 28px;
+    align-items: start;
+  }
+  .now-grid.has-video {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+  .now-news {
+    display: grid;
+    gap: 12px;
+  }
+  .now-news a {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-d);
+    border-bottom: 1px solid var(--bronze);
+  }
+  .now-video p {
+    margin: 1.1rem 0 0;
+  }
   .studio-frame {
     position: relative;
-    width: min(880px, 100%);
+    width: 100%;
     aspect-ratio: 16 / 9;
     background: #16110c;
     border: 1px solid var(--rule);
@@ -67,5 +91,10 @@ try {
     width: 100%;
     height: 100%;
     border: 0;
+  }
+  @media (max-width: 900px) {
+    .now-grid.has-video {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
