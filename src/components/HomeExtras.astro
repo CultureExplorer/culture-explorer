@@ -1,0 +1,71 @@
+---
+import { loadNews, loadVideo } from "../lib/home-feed"
+
+let news = []
+let video = null
+try {
+  ;[news, video] = await Promise.all([loadNews(), loadVideo()])
+} catch {
+  news = []
+  video = null
+}
+---
+{video && (
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The studio</div>
+        <h2>{video.title}</h2>
+        <p class="lede">{video.channelName}</p>
+      </div>
+      <div class="studio-frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+          title={video.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <p style="margin-top:1.4rem">
+        <a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Watch the channel</a>
+      </p>
+    </div>
+  </section>
+)}
+{news.length > 0 && (
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The journals</div>
+        <h2>Art and architecture, just published.</h2>
+      </div>
+      <div class="grid-2">
+        {news.map((item) => (
+          <a class="card" href={item.href} target="_blank" rel="noopener">
+            <div class="body">
+              <div class="meta">{item.source} · {item.date}</div>
+              <h3>{item.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .studio-frame {
+    position: relative;
+    width: min(880px, 100%);
+    aspect-ratio: 16 / 9;
+    background: #16110c;
+    border: 1px solid var(--rule);
+  }
+  .studio-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
