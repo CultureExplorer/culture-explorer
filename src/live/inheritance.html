@@ -1,0 +1,87 @@
+<div class="wrap page-hero"><p class="tag">Earned memory</p><h1>Your Inheritance.</h1><p class="lede"><span id="earn-count">0</span> works earned. Sign in with your Substack email to keep this ledger and your notes on every device.</p></div><section style="padding-top:0"><div class="wrap-narrow"><p id="account-status" class="muted"></p><form id="memory-gate" style="display:none;margin:0 0 1.5rem;"><label for="mem-email">Subscriber email</label><input id="mem-email" type="email" required style="width:100%;margin:0.35rem 0 0.8rem;padding:0.6rem;font:inherit;background:#fbf6ec;border:1px solid var(--rule,#d0c0a6);"><button class="btn btn-green" type="submit">Send a code</button></form><form id="memory-code" style="display:none;margin:0 0 1.5rem;"><label for="mem-code">Code from your email</label><input id="mem-code" inputmode="numeric" required style="width:100%;margin:0.35rem 0 0.8rem;padding:0.6rem;font:inherit;background:#fbf6ec;border:1px solid var(--rule,#d0c0a6);"><button class="btn btn-green" type="submit">Open my inheritance</button></form><div class="ledger" id="earn-ledger"></div><p style="margin-top:2rem"><a class="btn" href="/atlas">Open the Gallery</a></p></div></section><script src="/guide/ce-memory.js"></script><script>(function(){const imageById = {"sistine-last-judgment":"/images/sanity/42c4d03987b9a0276f6a0c81dc315c39fdee4e29-654x728.png","the-abduction-of-proserpina":"/images/sanity/e25f2bf6131b9091ab80874e19e7997328665b23-960x1549.png","pieta-michelangelo":"/images/sanity/a864305b9eee97c79a1946f738917d360dae0ea9-960x1006.jpg","moses-michelangelo":"/images/sanity/6150987de89a0053bebb5beaccc619ad04608422-960x1440.png","baldacchino-st-peters":"/images/sanity/3c9f1ec32e7c5695b0cfa2c0fb7d9d0a7480e44f-960x1281.png","laocoon":"/images/sanity/64bb951a6c97e9354eb5aacfb91db7df88f9fd25-960x1043.png","calling-matthew":"/images/sanity/5645b250c048fbd788c879cbe542bbddf38d09f3-960x907.png","apollo-daphne":"/images/sanity/9d00e5162eb367196338494520afc772e1f9493a-960x1614.png","birth-of-venus":"/images/sanity/b89326dce8496b9bbf2e21e1d36115dac4c02265-1280x804.jpg","botticelli-primavera":"/images/sanity/fcf54fd9d686ffbeb0ecc074991d71cfe744c46c-1280x841.jpg","brunelleschi-dome":"/images/sanity/713752c58ef1268c8ce4e29ce4ed23950c88fd04-1280x857.png","colosseum":"/images/sanity/e268fcafaa7b4d7a1d4e62f104e7079ca401a38c-1199x1500.png","david-michelangelo":"/images/sanity/99f720edd22455ff4179fb39a825a7b4fda14630-1280x1280.jpg","ecstasy-teresa":"/images/sanity/e007bd17ad71633eb4250de29715784c75d4c48c-500x792.png","ghiberti-gates":"/images/sanity/7d7c3e08859806a74b1c8e2635830dc725559f5a-848x1077.png","kinkakuji":"/images/sanity/69e1f1779ad2108ed3588a1bfbfca4e4711e6afc-1280x883.jpg","lady-unicorn":"/images/sanity/e3cc933bf583a0917ac6689b46ffdb8619931bc3-1280x1033.png","monalisa":"/images/sanity/3a406f7c10ae5d94577b2758f37eb277153f676f-960x1431.png","pantheon-rome":"/images/sanity/0cc0f1197beac9bfd8ec533ea1572a3cd3d1068b-736x1090.jpg","ryoanji":"/images/sanity/872a7d5eb59fa06f739d18c7812f7e0906db65dd-1280x860.png","sanju-thousand":"/images/sanity/9cf842a565bd0c075de005401b6a3793999fa98d-2560x1815.png","school-of-athens":"/images/sanity/68efdefe1a2facc5e9f2f1fd40739e08ba83fcdb-1280x993.jpg","sistine-creation":"/images/sanity/e46b3fdcd1af24f49da8e7a71683c93e7510092b-1280x581.png","st-marks-mosaics":"/images/sanity/c4a0e00d62abf97d3d752c08db3f717061d4862f-332x500.jpg","tintoretto-san-rocco":"/images/sanity/4d1dfcafd753aae14331477d0d4c54ea3d8e9a88-1280x720.jpg","titian-assumption":"/images/sanity/634a51fac298e0998b6b755116ef9c527a7f74a4-960x1766.png","venus-milo":"/images/sanity/cfe92733ec263fd5266d7b542b6b90e84932efbe-453x680.png","water-lilies-orangerie":"/images/sanity/15e8a38c0e97b6cb7b02bacc6a219f731d7027bb-1280x295.png","winged-victory":"/images/sanity/730565f2c11a31e62fe7224faa7c44a1b9138fa9-290x439.png"};
+
+    const count = document.getElementById("earn-count");
+    const ledger = document.getElementById("earn-ledger");
+    const status = document.getElementById("account-status");
+    const gate = document.getElementById("memory-gate");
+    const codeForm = document.getElementById("memory-code");
+
+    function paint(items) {
+      if (count) count.textContent = String(items.length);
+      if (!ledger) return;
+      if (!items.length) {
+        ledger.innerHTML = "<p class='empty-state'>Nothing earned yet. Look at a work, write what you saw, then press Add to Inheritance.</p>";
+        return;
+      }
+      ledger.innerHTML = items.map(function (i) {
+        const href = i.href || "/atlas";
+        const notes = i.notes ? String(i.notes) : "Looked with attention.";
+        const when = i.earnedAt ? new Date(i.earnedAt).toLocaleDateString() : "";
+        const src = i.image || (imageById && imageById[i.id]) || "";
+        const media = src
+          ? '<a href="' + href + '" style="display:block;width:88px;height:118px;overflow:hidden;border:1px solid var(--rule,#d0c0a6);flex-shrink:0;"><img src="' + src + '" alt="" style="width:100%;height:100%;object-fit:cover;"></a>'
+          : "";
+        return (
+          '<div class="ledger-item" style="display:flex;gap:16px;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--rule, #d0c0a6);">' +
+            media +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="kicker">' + (i.kind || "Work") + "</div>" +
+              "<h3><a href=\"" + href + "\">" + (i.title || "Untitled") + "</a></h3>" +
+              '<p class="muted" style="white-space:pre-wrap;">' + notes.replace(/</g, "&lt;") + "</p>" +
+            "</div>" +
+            '<div class="muted">' + when + "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    async function boot() {
+      if (!window.ceMemory) {
+        paint([]);
+        return;
+      }
+      const bundle = await window.ceMemory.load();
+      paint(bundle.items || []);
+      if (bundle.signedIn) {
+        status.innerHTML = "Showing works saved to " + bundle.email + ' · <button type="button" class="btn" id="mem-out" style="margin-left:0.4rem">Sign out</button>';
+        gate.style.display = "none";
+        codeForm.style.display = "none";
+        const out = document.getElementById("mem-out");
+        if (out) out.addEventListener("click", async function () {
+          await window.ceMemory.signOut();
+          boot();
+        });
+      } else {
+        status.textContent = "Showing works saved in this browser. Sign in to see the list for your email.";
+        gate.style.display = "block";
+      }
+    }
+
+    gate.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      status.textContent = "Sending a code…";
+      try {
+        const res = await window.ceMemory.requestCode(document.getElementById("mem-email").value);
+        codeForm.style.display = "block";
+        status.textContent = res.devCode ? ("Local test code: " + res.devCode) : "Check your email for the code.";
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    });
+
+    codeForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      status.textContent = "Opening…";
+      try {
+        await window.ceMemory.verify(
+          document.getElementById("mem-email").value,
+          document.getElementById("mem-code").value
+        );
+        await boot();
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    });
+
+    boot();
+  })();</script>
