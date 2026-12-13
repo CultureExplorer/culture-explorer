@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script>(function(){const streetPrompts = ["Which buildings make the street better?","Which have grown more beautiful with age?","Which would you want your grandchildren to inherit?","What was built to last, and what was built to advertise?","Does the civic building lift you or process you?","If the seal were removed, would you still know this was a public house?"];
+
+  const cityPins = [
+    { name: "Rome", lat: 41.9028, lon: 12.4964, href: "/cities/rome", ready: true },
+    { name: "Paris", lat: 48.8566, lon: 2.3522, href: "/cities/paris", ready: true },
+    { name: "Florence", lat: 43.7696, lon: 11.2558, href: "/cities/florence", ready: true },
+    { name: "London", lat: 51.5074, lon: -0.1278, href: "/journeys", ready: false },
+    { name: "New York City", lat: 40.7128, lon: -74.0060, href: "/journeys", ready: false },
+    { name: "Kyoto", lat: 35.0116, lon: 135.7681, href: "/cities/kyoto", ready: true },
+    { name: "Istanbul", lat: 41.0082, lon: 28.9784, href: "/journeys", ready: false },
+    { name: "Venice", lat: 45.4408, lon: 12.3155, href: "/cities/venice", ready: true },
+  ]
+  function labelSize(z) {
+    if (z < 5) return 0
+    if (z < 6) return 9
+    if (z < 8) return 11
+    if (z < 10) return 13
+    return 15
+  }
+  function paintLabels(map, layer) {
+    layer.clearLayers()
+    const size = labelSize(map.getZoom())
+    cityPins.forEach((p) => {
+      const pin = L.marker([p.lat, p.lon]).addTo(layer)
+      if (p.ready) {
+        pin.bindPopup(`<strong>${p.name}</strong><br><a href="${p.href}">Open the city guide</a>`)
+        pin.on("click", function () {
+          window.location.href = p.href
+        })
+      } else {
+        pin.bindPopup(`<strong>${p.name}</strong><br>Coming soon`)
+      }
+      if (!size) return
+      const icon = L.divIcon({
+        className: "ce-map-label",
+        html: `<span style="display:inline-block;padding:1px 5px;background:#fbf6ec;border:1px solid #d0c0a6;color:#16110c;font:600 ${size}px/1.15 Georgia,serif;white-space:nowrap;">${p.name}</span>`,
+        iconSize: [0, 0],
+        iconAnchor: [-8, 8],
+      })
+      L.marker([p.lat, p.lon], { icon, interactive: false }).addTo(layer)
+    })
+  }
+  const el = document.getElementById("journeys-map")
+  if (el && window.L) {
+    const map = L.map(el, {
+      scrollWheelZoom: true,
+      dragging: true,
+      minZoom: 2,
+      maxZoom: 12,
+      maxBounds: [[-60, -170], [75, 190]],
+      maxBoundsViscosity: 1,
+      worldCopyJump: false,
+    }).setView([30, 10], 2)
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      minZoom: 2,
+      maxZoom: 12,
+    }).addTo(map)
+    const labels = L.layerGroup().addTo(map)
+    paintLabels(map, labels)
+    map.on("zoomend", () => paintLabels(map, labels))
+    setTimeout(() => map.invalidateSize(), 250)
+  }
+
+  (function () {
+    const list = document.getElementById("street-prompts")
+    if (!list || !streetPrompts.length) return
+    let shown = 0
+    function addPrompt() {
+      if (shown >= streetPrompts.length) return
+      const li = document.createElement("li")
+      li.textContent = streetPrompts[shown]
+      list.appendChild(li)
+      shown += 1
+    }
+    addPrompt()
+    setInterval(addPrompt, 10000)
+  })()
+})();</script>

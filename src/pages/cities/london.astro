@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import meta from "../../live/cities/london.json"
+import html from "../../live/cities/london.html?raw"
+import css from "../../live/cities/london.css?raw"
+import tail from "../../live/cities/london.tail.html?raw"
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  image={meta.image}
+  active={meta.active}
+>
+  {css && <style slot="head" is:inline set:html={css} />}
+  <Fragment set:html={html} />
+  <Fragment slot="end" set:html={tail} />
+</BaseLayout>
