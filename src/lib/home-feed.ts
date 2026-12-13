@@ -4,6 +4,9 @@ export type NewsItem = {
   date: string
   href: string
   time: number
+  image: string
+  imageWidth: number
+  imageHeight: number
 }
 
 export type StudioVideo = {
@@ -11,30 +14,46 @@ export type StudioVideo = {
   title: string
   channelName: string
   channelUrl: string
+  date: string
+  thumb: string
+  thumbWidth: number
+  thumbHeight: number
 }
 
 const FEEDS = [
-  { source: "designboom", url: "https://www.designboom.com/feed/" },
   { source: "The Art Newspaper", url: "https://www.theartnewspaper.com/rss.xml" },
   { source: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/rss/arts-culture/" },
+  { source: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/rss/smart-news/" },
+  { source: "designboom", url: "https://www.designboom.com/feed/" },
+  { source: "Archaeology Magazine", url: "https://www.archaeology.org/feed/" },
 ]
 
-/** https://www.youtube.com/@cultureexplorerstudios */
 const CHANNEL_ID = "UC0wTn5OZv1q4BgoPTQtF1_g"
 const CHANNEL_FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
 const CHANNEL_URL = "https://www.youtube.com/@cultureexplorerstudios"
+const MIN_IMAGE_WIDTH = 800
+const MAX_AGE_MS = 21 * 24 * 60 * 60 * 1000
+const MAX_PER_SOURCE = 3
 
-const SKIP =
-  /\b(murder(?:ed|s)?|killing|killed|shooting|shot dead|arrested|assault|harassment|rape|crime|criminal|police|sentenced|traffick\w*|terror\w*|election|presidential|parliament|senator|minister|campaign|protest|sanction\w*|invasion|lawsuit|sued|dismissed amid|charity law)\b/i
+const ALLOW =
+  /\b(heritage|archaeolog\w*|ancient|antiquit\w*|civilization|civilisation|old masters?|classical|renaissance|baroque|medieval|byzantine|restor\w*|conserv\w*|sacred|cathedral|basilica|chapel|monastery|temple|mosque|excavation|artifacts?|artefacts?|fresco|mosaic|pharaohs?|egypt\w*|romans?|greek|ottoman|rubens|tombs?|ruins|reopen\w*|printing presses?|national gallery|hagia|parthenon)\b/i
 
-async function getText(url: string): Promise<string | null> {
+const DENY =
+  /\b(contemporary|conceptual|auction|biennial|biennale|art fair|nft|election|presidential|harassment|murder(?:ed|s)?|killing|killed|shooting|crime|criminal|police|traffick\w*|terror\w*|protest|sanction\w*|invasion|lawsuit|collectors['’] week|art market|art prize|charity law|human rights|palestine|under fire)\b|^\s*comment\s*\|/i
+
+const STOP = new Set(
+  "with from that this after their into over under about first world which while where when have been were was were into the and for its are not but".split(" "),
+)
+
+async function getText(url: string, accept = "application/rss+xml, application/xml, text/xml, text/html, */*"): Promise<string | null> {
   try {
     const res = await fetch(url, {
       headers: {
-        accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
-        "user-agent": "CultureExplorer/1.0 (static homepage build)",
+        accept,
+        "user-agent":
+          "Mozilla/5.0 (compatible; CultureExplorer/1.0; +https://thecultureexplorer.com) AppleWebKit/537.36 Chrome/122.0.0.0 Safari/537.36",
       },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(10000),
     })
     if (!res.ok) return null
     return await res.text()
@@ -88,47 +107,186 @@ function formatDate(time: number): string {
   }).format(new Date(time))
 }
 
-function itemsFromFeed(xml: string, source: string): NewsItem[] {
-  const out: NewsItem[] = []
-  for (const item of blocks(xml, "item").slice(0, 20)) {
+function servedSize(url: string): { width: number; height: number } | null {
+  const decoded = url.replace(/&amp;/g, "&")
+  const fit = decoded.match(/fit-in\/(\d+)x(\d+)/i)
+  if (fit) {
+    const width = Number(fit[1])
+    const height = Number(fit[2]) > 0 ? Number(fit[2]) : Math.round(width * 9 / 16)
+    return { width, height }
+  }
+  const w = decoded.match(/[?&]w=(\d+)/i)
+  const h = decoded.match(/[?&]h=(\d+)/i)
+  if (w) {
+    const width = Number(w[1])
+    return { width, height: h ? Number(h[1]) : Math.round(width * 2 / 3) }
+  }
+  const wh = decoded.match(/(\d{3,5})x(\d{3,5})/)
+  if (wh) return { width: Number(wh[1]), height: Number(wh[2]) }
+  return null
+}
+
+function feedImages(item: string): string[] {
+  const urls: string[] = []
+  for (const match of item.matchAll(/(?:media:content|media:thumbnail|enclosure)[^>]*\burl="([^"]+)"/gi)) {
+    urls.push(decode(match[1]))
+  }
+  return urls
+}
+
+function imageChoices(urls: string[]): { url: string; width: number; height: number }[] {
+  const choices: { url: string; width: number; height: number }[] = []
+  for (const url of urls) {
+    const size = servedSize(url)
+    if (size && size.width >= MIN_IMAGE_WIDTH) choices.push({ url, ...size })
+    const parts = url.split(/\/(?=https?:\/\/)/)
+    if (parts.length > 1) {
+      const original = parts[parts.length - 1]
+      const focal = url.match(/focal\((\d+)x(\d+)/i)
+      const width = focal ? Number(focal[1]) : 1600
+      const height = focal ? Number(focal[2]) : Math.round(width * 2 / 3)
+      if (width >= MIN_IMAGE_WIDTH) choices.push({ url: original, width, height })
+    }
+  }
+  return choices.sort((a, b) => b.width - a.width)
+}
+
+function pageImages(html: string): string[] {
+  const urls: string[] = []
+  for (const pattern of [
+    /property="og:image"\s+content="([^"]+)"/gi,
+    /content="([^"]+)"\s+property="og:image"/gi,
+    /name="twitter:image"\s+content="([^"]+)"/gi,
+    /content="([^"]+)"\s+name="twitter:image"/gi,
+  ]) {
+    for (const match of html.matchAll(pattern)) urls.push(decode(match[1]))
+  }
+  return urls
+}
+
+function onTheme(text: string): boolean {
+  return ALLOW.test(text) && !DENY.test(text)
+}
+
+function tokens(title: string): Set<string> {
+  return new Set(
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((word) => word.length >= 4 && !STOP.has(word)),
+  )
+}
+
+function sameStory(a: string, b: string): boolean {
+  const left = tokens(a)
+  let shared = 0
+  for (const word of tokens(b)) {
+    if (left.has(word)) shared += 1
+  }
+  return shared >= 2
+}
+
+async function chooseImage(itemXml: string, href: string): Promise<{ url: string; width: number; height: number } | null> {
+  const fromFeed = imageChoices(feedImages(itemXml))
+  if (fromFeed[0]) return fromFeed[0]
+  const html = await getText(href, "text/html")
+  const fromPage = imageChoices(html ? pageImages(html) : [])
+  return fromPage[0] || null
+}
+
+type Candidate = Omit<NewsItem, "image" | "imageWidth" | "imageHeight"> & { xml: string }
+
+function readItems(xml: string, source: string, now: number): Candidate[] {
+  const out: Candidate[] = []
+  for (const item of blocks(xml, "item")) {
     const title = tagText(item, "title")
     const href = tagText(item, "link") || tagText(item, "guid")
     const when = Date.parse(tagText(item, "pubDate"))
     if (!title || !href.startsWith("http") || Number.isNaN(when)) continue
-    if (SKIP.test(title)) continue
-    out.push({ title, source, href, time: when, date: formatDate(when) })
-    if (out.length >= 8) break
+    if (now - when > MAX_AGE_MS || when > now + 48 * 60 * 60 * 1000) continue
+    const categories = [...item.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map((m) => decode(m[1])).join(" ")
+    const blob = `${title} ${tagText(item, "description")} ${categories}`
+    if (!onTheme(blob)) continue
+    out.push({ title, source, href, time: when, date: formatDate(when), xml: item })
   }
   return out
 }
 
 export async function loadNews(): Promise<NewsItem[]> {
+  const now = Date.now()
   const lists = await Promise.all(
     FEEDS.map(async (feed) => {
       const xml = await getText(feed.url)
       if (!xml) return []
       try {
-        return itemsFromFeed(xml, feed.source)
+        return readItems(xml, feed.source, now)
       } catch {
         return []
       }
     }),
   )
-  const seen = new Set<string>()
+  const ranked = lists.flat().sort((a, b) => b.time - a.time)
   const picked: NewsItem[] = []
-  for (const list of lists) {
-    const first = list[0]
-    if (!first || seen.has(first.href)) continue
-    seen.add(first.href)
-    picked.push(first)
+  const counts = new Map<string, number>()
+  const withImage: NewsItem[] = []
+  const withoutImage: Candidate[] = []
+
+  for (const item of ranked) {
+    let image: { url: string; width: number; height: number } | null = null
+    try {
+      image = await chooseImage(item.xml, item.href)
+    } catch {
+      image = null
+    }
+    if (image) {
+      withImage.push({
+        title: item.title,
+        source: item.source,
+        date: item.date,
+        href: item.href,
+        time: item.time,
+        image: image.url,
+        imageWidth: image.width,
+        imageHeight: image.height,
+      })
+    } else {
+      withoutImage.push(item)
+    }
   }
-  for (const item of lists.flat().sort((a, b) => b.time - a.time)) {
+
+  const take = (item: { title: string; source: string }) => {
+    if ((counts.get(item.source) || 0) >= MAX_PER_SOURCE) return false
+    if (picked.some((chosen) => sameStory(chosen.title, item.title))) return false
+    return true
+  }
+
+  for (const item of withImage) {
     if (picked.length >= 4) break
-    if (seen.has(item.href)) continue
-    seen.add(item.href)
+    if (!take(item)) continue
+    counts.set(item.source, (counts.get(item.source) || 0) + 1)
     picked.push(item)
   }
-  return picked.sort((a, b) => b.time - a.time).slice(0, 4)
+
+  if (picked.length < 4) {
+    for (const item of withoutImage) {
+      if (picked.length >= 4) break
+      if (!take(item)) continue
+      counts.set(item.source, (counts.get(item.source) || 0) + 1)
+      picked.push({
+        title: item.title,
+        source: item.source,
+        date: item.date,
+        href: item.href,
+        time: item.time,
+        image: "",
+        imageWidth: 0,
+        imageHeight: 0,
+      })
+    }
+  }
+
+  return picked
 }
 
 function entryHref(entry: string): string {
@@ -145,6 +303,17 @@ function skipVideo(title: string, href: string): boolean {
   return false
 }
 
+async function videoThumb(id: string): Promise<{ url: string; width: number; height: number }> {
+  const max = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+  try {
+    const res = await fetch(max, { method: "HEAD", signal: AbortSignal.timeout(8000) })
+    if (res.ok) return { url: max, width: 1280, height: 720 }
+  } catch {
+    /* use the smaller poster */
+  }
+  return { url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, width: 480, height: 360 }
+}
+
 export async function loadVideo(): Promise<StudioVideo | null> {
   const xml = await getText(CHANNEL_FEED)
   if (!xml) return null
@@ -154,9 +323,20 @@ export async function loadVideo(): Promise<StudioVideo | null> {
       const id = tagText(entry, "yt:videoId")
       const title = tagText(entry, "title")
       const href = entryHref(entry)
+      const when = Date.parse(tagText(entry, "published"))
       if (!/^[a-zA-Z0-9_-]{11}$/.test(id) || !title) continue
       if (skipVideo(title, href)) continue
-      return { id, title, channelName, channelUrl: CHANNEL_URL }
+      const thumb = await videoThumb(id)
+      return {
+        id,
+        title,
+        channelName,
+        channelUrl: CHANNEL_URL,
+        date: Number.isNaN(when) ? "" : formatDate(when),
+        thumb: thumb.url,
+        thumbWidth: thumb.width,
+        thumbHeight: thumb.height,
+      }
     }
     return null
   } catch {
