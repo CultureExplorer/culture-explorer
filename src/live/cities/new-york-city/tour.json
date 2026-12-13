@@ -2,6 +2,6 @@
   "title": "Tour New York City — Culture Explorer",
   "description": "3, 5, and 7 day routes through New York City.",
   "canonical": "https://thecultureexplorer.com/cities/new-york-city/tour/",
-  "image": "/images/sanity/ed8e1c779c683ab99e99f56621e33c932a8e90a9-960x1280.png",
+  "image": "https://cdn.sanity.io/images/s9zhmx70/production/ed8e1c779c683ab99e99f56621e33c932a8e90a9-960x1280.png",
   "active": "journeys"
 }

@@ -2,6 +2,6 @@
   "title": "Tour London — Culture Explorer",
   "description": "3, 5, and 7 day routes through London.",
   "canonical": "https://thecultureexplorer.com/cities/london/tour/",
-  "image": "/images/sanity/f35614c66cc6d4d1070e39f9135e1064c332ced6-736x1308.png",
+  "image": "https://cdn.sanity.io/images/s9zhmx70/production/f35614c66cc6d4d1070e39f9135e1064c332ced6-736x1308.png",
   "active": "journeys"
 }

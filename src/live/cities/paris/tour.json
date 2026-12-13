@@ -2,6 +2,6 @@
   "title": "Tour Paris — Culture Explorer",
   "description": "3, 5, and 7 day routes through Paris.",
   "canonical": "https://thecultureexplorer.com/cities/paris/tour/",
-  "image": "/images/sanity/934e2f213beed41600dccaeb0c60e2721f12ea44-1800x1197.jpg",
+  "image": "https://cdn.sanity.io/images/s9zhmx70/production/934e2f213beed41600dccaeb0c60e2721f12ea44-1800x1197.jpg",
   "active": "journeys"
 }

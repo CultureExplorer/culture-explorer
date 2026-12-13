@@ -2,6 +2,6 @@
   "title": "Tour Kyoto — Culture Explorer",
   "description": "3, 5, and 7 day routes through Kyoto.",
   "canonical": "https://thecultureexplorer.com/cities/kyoto/tour/",
-  "image": "/images/sanity/31a0274656d1d41d828b1d0133dc8c74586b44d2-1800x1201.jpg",
+  "image": "https://cdn.sanity.io/images/s9zhmx70/production/31a0274656d1d41d828b1d0133dc8c74586b44d2-1800x1201.jpg",
   "active": "journeys"
 }
