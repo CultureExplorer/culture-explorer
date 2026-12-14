@@ -74,6 +74,7 @@ import tail from "../live/reading.tail.html?raw"
     .lib-card:hover .lib-join { color: #f4ead8; }
     .lib-card:hover img { transform: scale(1.03); }
     .lib-photo img { transition: transform 0.6s ease; }
+    .lib-photo img.lib-focus-high { object-position: center 22%; }
   </style>
   <Fragment slot="end" set:html={tail} />
 </BaseLayout>
