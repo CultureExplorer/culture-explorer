@@ -60,8 +60,11 @@ const show = news.length > 0 || video
             <div class="body">
               <div class="meta">YouTube{video.date ? ` · ${video.date}` : ""}</div>
               <h3>{video.title}</h3>
-              <a class="now-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch the film →</a>
-              <p class="channel"><a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Visit the channel</a></p>
+              {video.summary && <p class="blurb">{video.summary}</p>}
+              <div class="actions">
+                <a class="now-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch the film →</a>
+                <p class="channel"><a class="btn" href={video.channelUrl} target="_blank" rel="noopener">Visit the channel</a></p>
+              </div>
             </div>
           </article>
         )}
@@ -149,8 +152,16 @@ const show = news.length > 0 || video
     flex: 1;
   }
   .now-lead h3,
-  .now-row h3,
-  .now-video h3 { flex: 1; }
+  .now-row h3 { flex: 1; }
+  .now-video h3 { flex: 0 1 auto; }
+  .now-video .blurb {
+    margin: 0.4rem 0 0;
+    color: var(--ink-2);
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+  .now-video .actions { margin-top: auto; padding-top: 1rem; }
+  .now-video .actions .now-link { margin-top: 0; }
   .card .now-lead-media { aspect-ratio: 5 / 3; }
   .card .now-thumb { position: relative; aspect-ratio: 16 / 9; display: block; }
   .now-lead-media img,
@@ -172,22 +183,21 @@ const show = news.length > 0 || video
   }
   .play {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 68px;
-    height: 68px;
-    transform: translate(-50%, -50%);
+    left: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: rgba(22, 17, 12, 0.72);
-    border: 1px solid rgba(244, 234, 216, 0.75);
+    background: rgba(22, 17, 12, 0.58);
+    border: 1px solid rgba(244, 234, 216, 0.45);
   }
   .play::after {
     content: "";
     position: absolute;
-    left: 26px;
-    top: 22px;
+    left: 16px;
+    top: 13px;
     border-style: solid;
-    border-width: 12px 0 12px 20px;
+    border-width: 8px 0 8px 12px;
     border-color: transparent transparent transparent #f4ead8;
   }
   .now-video iframe {
