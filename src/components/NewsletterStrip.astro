@@ -7,14 +7,38 @@ interface Props {
 
 const { posts } = Astro.props
 const frame = 16 / 10
+const lead = posts[0]
+const right = posts.slice(1, 4)
+const leftRest = posts.slice(4, 5)
 
 function showFully(post: NewsletterPost): boolean {
   if (!post.imageWidth || !post.imageHeight) return false
   return post.imageWidth / post.imageHeight > frame + 0.25
 }
 ---
-<div class="newsletter-grid">
-  {posts.map((post) => (
+<div class="newsletter-layout">
+  <div class="side side-left">
+  {lead && (
+    <a class="card is-lead" href={lead.href} target="_blank" rel="noopener">
+      <div class:list={["media", "wide", showFully(lead) && "media-fit"]}>
+        <img
+          src={lead.image}
+          alt={lead.title}
+          width={lead.imageWidth}
+          height={lead.imageHeight}
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+      <div class="body">
+        <div class="meta">{lead.date}</div>
+        <h3>{lead.title}</h3>
+        {lead.subtitle && <p>{lead.subtitle}</p>}
+      </div>
+    </a>
+  )}
+  {leftRest.map((post) => (
     <a class="card" href={post.href} target="_blank" rel="noopener">
       <div class:list={["media", "wide", showFully(post) && "media-fit"]}>
         <img
@@ -34,41 +58,117 @@ function showFully(post: NewsletterPost): boolean {
       </div>
     </a>
   ))}
+  </div>
+  <div class="newsletter-subscribe">
+    <div class="subscribe-face">
+      <slot name="subscribe" />
+      <p class="newsletter-more">
+        <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Read the Newsletter</a>
+      </p>
+    </div>
+  </div>
+  <div class="side side-right">
+  {right.map((post) => (
+    <a class="card" href={post.href} target="_blank" rel="noopener">
+      <div class:list={["media", "wide", showFully(post) && "media-fit"]}>
+        <img
+          src={post.image}
+          alt={post.title}
+          width={post.imageWidth}
+          height={post.imageHeight}
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+      <div class="body">
+        <div class="meta">{post.popular ? `Most read · ${post.date}` : post.date}</div>
+        <h3>{post.title}</h3>
+        {post.subtitle && <p>{post.subtitle}</p>}
+      </div>
+    </a>
+  ))}
+  </div>
 </div>
 <style>
-  .newsletter-grid {
+  .newsletter-layout,
+  .side {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
+    flex-direction: column;
     gap: 18px;
   }
-  .newsletter-grid .card {
+  .side { display: contents; }
+  .newsletter-layout .card {
     display: flex;
     flex-direction: column;
     width: 100%;
   }
-  .newsletter-grid .body {
+  .newsletter-layout .media {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+  }
+  .newsletter-layout .body {
     display: flex;
     flex-direction: column;
     flex: 1;
   }
-  .newsletter-grid .media-fit {
+  .newsletter-layout .media-fit {
     background: var(--cream);
   }
-  .newsletter-grid .media-fit img,
-  .newsletter-grid .card:hover .media-fit img {
+  .newsletter-layout .media-fit img,
+  .newsletter-layout .card:hover .media-fit img {
     object-fit: contain;
     transform: none;
   }
-  @media (min-width: 760px) {
-    .newsletter-grid .card {
-      width: calc((100% - 18px) / 2);
-    }
+  .newsletter-subscribe {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 1.6rem 1.2rem;
+    text-align: center;
   }
+  .is-lead { order: 1; }
+  .side-right .card:nth-child(1) { order: 3; }
+  .side-right .card:nth-child(2) { order: 4; }
+  .side-right .card:nth-child(3) { order: 5; }
+  .side-left .card:not(.is-lead) { order: 6; }
+  .subscribe-face {
+    width: min(100%, 420px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+  .subscribe-face :global(.kicker) { margin-bottom: 0; }
+  .subscribe-face :global(iframe) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .newsletter-more { margin: 0.35rem 0 0; }
   @media (min-width: 1100px) {
-    .newsletter-grid .card {
-      width: calc((100% - 36px) / 3);
+    .newsletter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
     }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: 100%;
+      min-height: 100%;
+    }
+    .side-left { justify-content: center; }
+    .side-left .card { flex: 0 0 auto; height: auto; order: 0; }
+    .side-right { justify-content: flex-start; }
+    .side-right .card { flex: 0 0 auto; height: auto; order: 0; }
+    .newsletter-subscribe { order: 0; height: 100%; align-self: stretch; }
+    .is-lead h3 { font-size: clamp(1.7rem, 2vw, 2.35rem); }
   }
 </style>

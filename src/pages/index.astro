@@ -44,23 +44,11 @@ const liveNewsletter = posts.length === 5 && weeklyHead && weeklyTail && subscri
   {liveNewsletter ? (
     <>
       <Fragment set:html={weeklyHead} />
-      <NewsletterStrip posts={posts} />
-      <div class="newsletter-subscribe">
-        <Fragment set:html={subscribeHtml} />
-      </div>
+      <NewsletterStrip posts={posts}>
+        <Fragment slot="subscribe" set:html={subscribeHtml} />
+      </NewsletterStrip>
       <style is:inline>
-        .newsletter-subscribe {
-          margin-top: 2.6rem;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        .newsletter-subscribe > div {
-          width: min(480px, 100%);
-          text-align: center;
-        }
-        .newsletter-subscribe iframe { display: block; margin-inline: auto; }
-        .newsletter-subscribe ~ p { text-align: center; }
+        .newsletter-layout ~ p { display: none; }
       </style>
       <Fragment set:html={weeklyTail} />
     </>

@@ -66,11 +66,10 @@ function toCard(post: RawPost, popular: boolean): NewsletterPost {
 }
 
 function publicPost(post: Record<string, unknown>): RawPost | null {
-  const audience = String(post.audience || "")
   const type = String(post.type || "")
-  if (post.hidden) return null
+  // Podcasts are a separate feed. Paid essays stay: Substack marks the newest
+  // public archive post `only_paid` even when it is the publication's latest article.
   if (type === "podcast") return null
-  if (audience !== "everyone") return null
   const title = String(post.title || "").trim()
   const href = String(post.canonical_url || "").trim()
   const image = String(post.cover_image || "").trim()
@@ -126,7 +125,6 @@ function fromFeed(xml: string): RawPost[] {
   const posts: RawPost[] = []
   for (const item of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const block = item[1]
-    if (/beyond the paywall/i.test(block)) continue
     const title = tag(block, "title")
     const href = tag(block, "link")
     const when = Date.parse(tag(block, "pubDate"))
@@ -153,7 +151,8 @@ export async function loadNewsletter(): Promise<NewsletterPost[]> {
   if (!recent || !popular) return []
 
   const chosen: RawPost[] = []
-  for (const post of recent) {
+  const byDate = [...recent].sort((a, b) => b.time - a.time)
+  for (const post of byDate) {
     if (chosen.length >= 3) break
     if (chosen.some((item) => samePost(item, post))) continue
     chosen.push(post)
