@@ -1,0 +1,31 @@
+---
+import type { NewsletterPost } from "../lib/newsletter"
+
+interface Props {
+  posts: NewsletterPost[]
+}
+
+const { posts } = Astro.props
+---
+<div class="grid-3">
+  {posts.map((post) => (
+    <a class="card" href={post.href} target="_blank" rel="noopener">
+      <div class="media wide">
+        <img
+          src={post.image}
+          alt={post.title}
+          width={post.imageWidth}
+          height={post.imageHeight}
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+      <div class="body">
+        <div class="meta">{post.popular ? `Most read · ${post.date}` : post.date}</div>
+        <h3>{post.title}</h3>
+        {post.subtitle && <p>{post.subtitle}</p>}
+      </div>
+    </a>
+  ))}
+</div>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import HomeExtras from "../components/HomeExtras.astro"
+import NewsletterStrip from "../components/NewsletterStrip.astro"
+import { loadNewsletter } from "../lib/newsletter"
 import meta from "../live/index.json"
 import html from "../live/index.html?raw"
 import css from "../live/index.css?raw"
@@ -10,6 +12,24 @@ const marker = '<section><div class="wrap"><div class="section-head"><div class=
 const at = html.indexOf(marker)
 const before = at === -1 ? html : html.slice(0, at)
 const after = at === -1 ? "" : html.slice(at)
+
+let posts = []
+try {
+  posts = await loadNewsletter()
+} catch {
+  posts = []
+}
+
+const gridAt = after.indexOf('<div class="grid-3">')
+const buttonAt = after.indexOf('<p style="margin-top:2rem">')
+const subscribeAt = after.indexOf('<div><div class="kicker" style="margin-bottom:0.75rem;">Subscribe</div>')
+const subscribeClose = "</iframe></div>"
+const subscribeEnd = subscribeAt === -1 ? -1 : after.indexOf(subscribeClose, subscribeAt)
+const weeklyHead = gridAt > 0 ? after.slice(0, gridAt) : ""
+const weeklyTail = buttonAt > gridAt ? after.slice(buttonAt) : ""
+const subscribeHtml =
+  subscribeAt >= 0 && subscribeEnd > subscribeAt ? after.slice(subscribeAt, subscribeEnd + subscribeClose.length) : ""
+const liveNewsletter = posts.length === 5 && weeklyHead && weeklyTail && subscribeHtml
 ---
 <BaseLayout
   title={meta.title}
@@ -21,6 +41,20 @@ const after = at === -1 ? "" : html.slice(at)
   {css && <style slot="head" is:inline set:html={css} />}
   <Fragment set:html={before} />
   <HomeExtras />
-  {after && <Fragment set:html={after} />}
+  {liveNewsletter ? (
+    <>
+      <Fragment set:html={weeklyHead} />
+      <NewsletterStrip posts={posts} />
+      <div class="newsletter-subscribe">
+        <Fragment set:html={subscribeHtml} />
+      </div>
+      <style is:inline>
+        .newsletter-subscribe { margin-top: 2rem; }
+      </style>
+      <Fragment set:html={weeklyTail} />
+    </>
+  ) : (
+    after && <Fragment set:html={after} />
+  )}
   <Fragment slot="end" set:html={tail} />
 </BaseLayout>
