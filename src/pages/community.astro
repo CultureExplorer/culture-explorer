@@ -48,22 +48,26 @@ import tail from "../live/reading.tail.html?raw"
       display: flex;
       flex-direction: column;
       gap: 0.28rem;
-      padding: 3.2rem 1.15rem 1.05rem;
-      background: linear-gradient(to top, rgba(22, 17, 12, 0.78), rgba(22, 17, 12, 0));
+      padding: 3.6rem 1.15rem 1.05rem;
+      background: linear-gradient(to top, rgba(22, 17, 12, 0.9) 0%, rgba(22, 17, 12, 0.62) 46%, rgba(22, 17, 12, 0) 100%);
     }
     .lib-chat {
       min-height: 2.35em;
       font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
       font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 700;
       line-height: 1.12;
-      color: #f7f1e6;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(22, 17, 12, 0.55), 0 2px 10px rgba(22, 17, 12, 0.45);
     }
     .lib-join {
       font-family: var(--sans, Jost, sans-serif);
-      font-size: 0.66rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #e6c48a;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(22, 17, 12, 0.6), 0 2px 8px rgba(22, 17, 12, 0.45);
     }
     .lib-name {
       margin-top: 0.6rem;
@@ -71,8 +75,10 @@ import tail from "../live/reading.tail.html?raw"
       font-style: italic;
       color: #6a4824;
     }
-    .lib-card:hover .lib-join { color: #f4ead8; }
     .lib-card:hover img { transform: scale(1.03); }
+    @media (max-width: 800px) {
+      .lib-join { font-size: 0.8rem; }
+    }
     .lib-photo img { transition: transform 0.6s ease; }
     .lib-photo img.lib-focus-high { object-position: center 22%; }
   </style>
