@@ -1,0 +1,217 @@
+---
+import type { NewsletterPost } from "../lib/newsletter"
+
+interface Props {
+  posts: NewsletterPost[]
+}
+
+const { posts } = Astro.props
+const frame = 16 / 10
+const lead = posts[0]
+const right = posts.slice(1, 4)
+const leftRest = posts.slice(4, 5)
+
+function showFully(post: NewsletterPost): boolean {
+  if (!post.imageWidth || !post.imageHeight) return false
+  return post.imageWidth / post.imageHeight > frame + 0.25
+}
+---
+<div class="newsletter-layout">
+  <div class="side side-left">
+    {lead && (
+      <a class="card is-lead" href={lead.href} target="_blank" rel="noopener">
+        <div class:list={["media", "wide", showFully(lead) && "media-fit"]}>
+          <img
+            src={lead.image}
+            alt={lead.title}
+            width={lead.imageWidth}
+            height={lead.imageHeight}
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="body">
+          <div class="meta">{lead.date}</div>
+          <h3>{lead.title}</h3>
+          {lead.subtitle && <p>{lead.subtitle}</p>}
+        </div>
+      </a>
+    )}
+    {leftRest.map((post) => (
+      <a class="card" href={post.href} target="_blank" rel="noopener">
+        <div class:list={["media", "wide", showFully(post) && "media-fit"]}>
+          <img
+            src={post.image}
+            alt={post.title}
+            width={post.imageWidth}
+            height={post.imageHeight}
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="body">
+          <div class="meta">{post.popular ? `Most read · ${post.date}` : post.date}</div>
+          <h3>{post.title}</h3>
+          {post.subtitle && <p>{post.subtitle}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="newsletter-subscribe">
+    <div class="subscribe-stack">
+      <div class="kicker">Subscribe</div>
+      <div class="subscribe-embed">
+        <slot name="subscribe" />
+      </div>
+      <p class="newsletter-more">
+        <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Read the Newsletter</a>
+      </p>
+    </div>
+  </div>
+  <div class="side side-right">
+    {right.map((post) => (
+      <a class="card" href={post.href} target="_blank" rel="noopener">
+        <div class:list={["media", "wide", showFully(post) && "media-fit"]}>
+          <img
+            src={post.image}
+            alt={post.title}
+            width={post.imageWidth}
+            height={post.imageHeight}
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="body">
+          <div class="meta">{post.popular ? `Most read · ${post.date}` : post.date}</div>
+          <h3>{post.title}</h3>
+          {post.subtitle && <p>{post.subtitle}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+<style>
+  .newsletter-layout,
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .side { display: contents; }
+  .newsletter-layout .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .newsletter-layout .media {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .newsletter-layout .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .newsletter-layout .body {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+  }
+  .newsletter-layout .media-fit img,
+  .newsletter-layout .card:hover .media-fit img {
+    object-fit: contain;
+    transform: none;
+  }
+  .is-lead { order: 1; }
+  .side-right .card:nth-child(1) { order: 3; }
+  .side-right .card:nth-child(2) { order: 4; }
+  .side-right .card:nth-child(3) { order: 5; }
+  .side-left .card:not(.is-lead) { order: 6; }
+  .newsletter-subscribe {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    background:
+      linear-gradient(var(--rule), var(--rule)) left 12px top 12px / 1px calc(100% - 24px) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 12px top 12px / 1px calc(100% - 24px) no-repeat,
+      var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1.8rem 1.35rem;
+    text-align: center;
+  }
+  .subscribe-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .subscribe-stack::before,
+  .subscribe-stack::after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 1px;
+    background: var(--bronze);
+  }
+  .subscribe-embed {
+    width: 100%;
+    align-self: stretch;
+  }
+  .subscribe-embed :global(.kicker) { display: none; }
+  .subscribe-embed :global(div) { width: 100%; max-width: none; }
+  .subscribe-embed :global(iframe) {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: 560px;
+    margin: 0;
+    background: #fff;
+  }
+  .newsletter-more { margin: 0.2rem 0 0; }
+  @media (min-width: 980px) {
+    .newsletter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: 100%;
+    }
+    .side-right,
+    .side-left { height: 100%; justify-content: stretch; }
+    .side-right .card {
+      flex: 1 1 0;
+      min-height: min-content;
+    }
+    .side .card { order: 0; }
+    .side-left .card {
+      flex: 1 1 0;
+      min-height: 0;
+      height: auto;
+    }
+    .side-left .media {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+      min-height: 190px;
+    }
+    .side-left .media:not(.media-fit) img { object-fit: cover; object-position: center 42%; }
+    .newsletter-subscribe { order: 0; height: 100%; align-self: stretch; }
+    .is-lead h3 { font-size: clamp(1.65rem, 1.8vw, 2.2rem); }
+  }
+  @media (min-width: 1200px) {
+    .subscribe-embed :global(iframe) { height: 400px; }
+  }
+</style>

@@ -1,0 +1,22 @@
+name: Refresh the site
+
+on:
+  schedule:
+    # 01:00 UTC on the 1st, 3rd, 5th, and so on. GitHub runs this only from the default branch.
+    - cron: "0 1 */2 * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare to rebuild production
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "The GitHub Actions secret CF_DEPLOY_HOOK_URL is not set. Add the Cloudflare deploy hook URL there. It is not stored in the repository."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST --output /tmp/hook.json "$CF_DEPLOY_HOOK_URL"
+          python3 -c 'import json; data=json.load(open("/tmp/hook.json")); result=data.get("result") or {}; print("triggered", result.get("build_uuid", ""), result.get("status", ""))'

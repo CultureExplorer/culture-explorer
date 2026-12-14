@@ -18,6 +18,7 @@ export type StudioVideo = {
   thumb: string
   thumbWidth: number
   thumbHeight: number
+  summary: string
 }
 
 const FEEDS = [
@@ -297,6 +298,14 @@ function entryHref(entry: string): string {
   )
 }
 
+function videoBlurb(entry: string): string {
+  const match = entry.match(/<media:description>([\s\S]*?)<\/media:description>/i)
+  if (!match) return ""
+  const raw = match[1].replace(/<!\[CDATA\[|\]\]>/g, "").trim()
+  const first = raw.split(/\n\s*\n/)[0] || raw
+  return decode(first)
+}
+
 function skipVideo(title: string, href: string): boolean {
   if (/\bhighlights$/i.test(title.trim())) return true
   if (/\/shorts\//i.test(href)) return true
@@ -336,6 +345,7 @@ export async function loadVideo(): Promise<StudioVideo | null> {
         thumb: thumb.url,
         thumbWidth: thumb.width,
         thumbHeight: thumb.height,
+        summary: videoBlurb(entry),
       }
     }
     return null
