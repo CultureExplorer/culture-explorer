@@ -139,6 +139,12 @@ function samePost(a: RawPost, b: RawPost): boolean {
   return a.href === b.href
 }
 
+export async function loadSubscriberLine(): Promise<string> {
+  const html = await getText("https://newsletter.thecultureexplorer.com/embed", "text/html")
+  const match = html?.match(/Over [\d,]+ subscribers/i)
+  return match ? match[0] : ""
+}
+
 export async function loadNewsletter(): Promise<NewsletterPost[]> {
   const [newest, top] = await Promise.all([archive("new"), archive("top")])
   let recent = newest
