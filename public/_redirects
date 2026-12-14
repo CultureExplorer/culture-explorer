@@ -1,4 +1,6 @@
 # Legacy paths still requested on the live site.
+/reading                 /community/              301
+/reading/                /community/              301
 /street                  /journeys/#your-street   301
 /street/                 /journeys/#your-street   301
 /work-venus              /work-painting           301

@@ -28,7 +28,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thecultureexplorer.com/reading/</loc>
+    <loc>https://thecultureexplorer.com/community/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
