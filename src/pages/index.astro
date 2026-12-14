@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import HomeExtras from "../components/HomeExtras.astro"
 import NewsletterStrip from "../components/NewsletterStrip.astro"
-import { loadNewsletter, loadSubscriberLine } from "../lib/newsletter"
+import { loadNewsletter } from "../lib/newsletter"
 import meta from "../live/index.json"
 import html from "../live/index.html?raw"
 import css from "../live/index.css?raw"
@@ -14,12 +14,10 @@ const before = at === -1 ? html : html.slice(0, at)
 const after = at === -1 ? "" : html.slice(at)
 
 let posts = []
-let subscriberLine = ""
 try {
-  ;[posts, subscriberLine] = await Promise.all([loadNewsletter(), loadSubscriberLine()])
+  posts = await loadNewsletter()
 } catch {
   posts = []
-  subscriberLine = ""
 }
 
 const gridAt = after.indexOf('<div class="grid-3">')
@@ -46,7 +44,7 @@ const liveNewsletter = posts.length === 5 && weeklyHead && weeklyTail && subscri
   {liveNewsletter ? (
     <>
       <Fragment set:html={weeklyHead} />
-      <NewsletterStrip posts={posts} subscriberLine={subscriberLine}>
+      <NewsletterStrip posts={posts}>
         <Fragment slot="subscribe" set:html={subscribeHtml} />
       </NewsletterStrip>
       <style is:inline>
