@@ -220,6 +220,18 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thecultureexplorer.com/works/grand-central-celestial-ceiling/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/guggenheim-rotunda/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecultureexplorer.com/works/henry-vii-chapel/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -275,6 +287,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>https://thecultureexplorer.com/works/raphael-cartoons/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/rose-main-reading-room/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -340,8 +358,20 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thecultureexplorer.com/works/unicorn-defends-himself/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecultureexplorer.com/works/venus-milo/</loc>
     <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/washington-crossing-the-delaware/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
