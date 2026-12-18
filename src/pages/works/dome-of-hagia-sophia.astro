@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import meta from "../../live/works/dome-of-hagia-sophia.json"
+import html from "../../live/works/dome-of-hagia-sophia.html?raw"
+import css from "../../live/works/dome-of-hagia-sophia.css?raw"
+import tail from "../../live/works/dome-of-hagia-sophia.tail.html?raw"
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  image={meta.image}
+  active={meta.active}
+>
+  {css && <style slot="head" is:inline set:html={css} />}
+  <Fragment set:html={html} />
+  <Fragment slot="end" set:html={tail} />
+</BaseLayout>

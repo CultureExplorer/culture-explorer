@@ -154,6 +154,18 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thecultureexplorer.com/works/alexander-sarcophagus/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/anastasis-fresco-chora/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecultureexplorer.com/works/apollo-daphne/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -202,6 +214,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thecultureexplorer.com/works/dome-of-hagia-sophia/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecultureexplorer.com/works/ecstasy-teresa/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -221,6 +239,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>https://thecultureexplorer.com/works/henry-vii-chapel/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/iznik-tiles-rustem-pasha/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -317,6 +341,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>https://thecultureexplorer.com/works/st-pauls-dome/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecultureexplorer.com/works/suleymaniye-mosque-dome/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
