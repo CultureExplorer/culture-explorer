@@ -4,27 +4,66 @@
 
   const workerUrl = mount.dataset.workerUrl.replace(/\/$/, "");
   const subscribeUrl = mount.dataset.subscribeUrl;
+  const bookingUrl = "https://ce-dining-bookings.culture-explorer-concierge.workers.dev/api/dining-request";
+  const upgradeUrl = "https://newsletter.thecultureexplorer.com/subscribe";
   function workFromMount() {
     try { return JSON.parse(mount.dataset.work || "{}"); }
     catch { return {}; }
   }
 
   const TOKEN_KEY = "ce_guide_token";
+  const EMAIL_KEY = "ce_guide_email";
 
   const state = {
     view: "loading",
-    email: "",
+    email: sessionStorage.getItem(EMAIL_KEY) || "",
     code: "",
     error: "",
     sending: false,
     messages: [],
     token: sessionStorage.getItem(TOKEN_KEY) || "",
     quota: null,
+    mode: "ask",
+    booking: emptyBooking(),
   };
+
+  function emptyBooking() {
+    return {
+      status: "idle",
+      error: "",
+      guestName: "",
+      email: "",
+      phone: "",
+      restaurantOrCuisine: "",
+      date: "",
+      time: "",
+      partySize: "2",
+      notes: "",
+    };
+  }
 
   function isCityGuide() {
     const work = workFromMount();
     return String(work.medium || "").toLowerCase() === "city";
+  }
+
+  function canBookTable(q) {
+    if (!q) return false;
+    if (q.tier === "free") return false;
+    if (q.limit != null && Number(q.limit) <= 3) return false;
+    return q.founding === true
+      || q.tier === "founding"
+      || q.tier === "paid"
+      || q.tier === "comp"
+      || q.limit == null
+      || Number(q.limit) >= 30;
+  }
+
+  function rememberEmail(email) {
+    const value = String(email || "").trim();
+    if (!value) return;
+    state.email = value;
+    sessionStorage.setItem(EMAIL_KEY, value);
   }
 
   function prompts() {
@@ -51,6 +90,7 @@
       const session = await api("/api/guide/session", { method: "GET" });
       state.view = session.ok ? "chat" : "gate";
       if (session.quota) state.quota = session.quota;
+      if (session.email) rememberEmail(session.email);
     } catch {
       state.view = "gate";
     }
@@ -66,7 +106,7 @@
       mount.innerHTML = shell(
         isCityGuide() ? "Ask about this city" : "Discuss this work",
         isCityGuide()
-          ? "Subscribers can ask about places to see, cafes, and restaurants near today’s stops. Free members get 3 questions a day."
+          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding members can also request table bookings."
           : "Subscribers can talk through the work with a guide. Free members get 3 questions a day.",
         `
         <form data-step="email">
@@ -103,6 +143,35 @@
       return;
     }
 
+    const city = isCityGuide();
+    const modes = city ? modeBar() : "";
+    const body = city && state.mode === "book" ? bookingPanel() : chatPanel();
+
+    mount.innerHTML = shell(
+      workFromMount().title || "Work Guide",
+      city ? "" : [workFromMount().artist, workFromMount().year].filter(Boolean).join(", "),
+      `
+      <div class="ce-guide__bar">
+        <span>${quotaLabel(state.quota)}</span>
+        <button type="button" class="ce-guide__ghost" data-logout>Sign out</button>
+      </div>
+      ${modes}
+      ${body}`
+    );
+    bindChat();
+    const scroller = mount.querySelector("[data-thread]");
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+  }
+
+  function modeBar() {
+    return `
+      <div class="ce-guide__modes" role="tablist" aria-label="Guide">
+        <button type="button" role="tab" data-mode="ask" aria-selected="${state.mode === "ask"}" class="${state.mode === "ask" ? "is-on" : ""}">Ask the Guide</button>
+        <button type="button" role="tab" data-mode="book" aria-selected="${state.mode === "book"}" class="${state.mode === "book" ? "is-on" : ""}">Book a table</button>
+      </div>`;
+  }
+
+  function chatPanel() {
     const thread = state.messages
       .map((m) => {
         const who = m.role === "user" ? "user" : "guide";
@@ -116,34 +185,96 @@
           .map((p) => `<button type="button" data-prompt="${escapeAttr(p)}">${escapeHtml(p)}</button>`)
           .join("")}</div>`;
 
-    mount.innerHTML = shell(
-      workFromMount().title || "Work Guide",
-      [workFromMount().artist, workFromMount().year].filter(Boolean).join(", "),
-      `
-      <div class="ce-guide__bar">
-        <span>${quotaLabel(state.quota)}</span>
-        <button type="button" class="ce-guide__ghost" data-logout>Sign out</button>
-      </div>
+    return `
       <div class="ce-guide__thread" data-thread>${thread}</div>
       ${promptButtons}
       <form data-step="chat" class="ce-guide__composer">
         <textarea name="q" required placeholder="${isCityGuide() ? "Ask about this city or today’s stops" : "Ask about this work"}"></textarea>
         <button type="submit">Send</button>
       </form>
-      <p class="ce-guide__msg">${escapeHtml(state.error)}</p>`
-    );
-    bindChat();
-    const scroller = mount.querySelector("[data-thread]");
-    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+      <p class="ce-guide__msg">${escapeHtml(state.error)}</p>`;
+  }
+
+  function bookingPanel() {
+    if (!canBookTable(state.quota)) {
+      return `
+        <div class="ce-book-lock">
+          <p>Table booking concierge is included with Paid and Founding Substack subscriptions.</p>
+          <p class="ce-guide__hint"><a href="${upgradeUrl}" target="_blank" rel="noreferrer">Upgrade on Substack</a></p>
+          <button type="button" class="ce-guide__ghost" data-mode="ask">Back to Ask the Guide</button>
+        </div>`;
+    }
+
+    if (state.booking.status === "sent") {
+      return `
+        <div class="ce-book-done">
+          <p>Request received. Our concierge is checking availability and will confirm by email.</p>
+          <div class="ce-book-done__actions">
+            <button type="button" data-book-again>Request another table</button>
+            <button type="button" class="ce-guide__ghost" data-mode="ask">Back to Ask the Guide</button>
+          </div>
+        </div>`;
+    }
+
+    const city = workFromMount().title || "this city";
+    const b = state.booking;
+    const email = b.email || state.email;
+    const sending = b.status === "sending";
+    const parties = Array.from({ length: 10 }, (_, i) => {
+      const n = String(i + 1);
+      return `<option value="${n}" ${b.partySize === n ? "selected" : ""}>${n}</option>`;
+    }).join("");
+
+    return `
+      <p class="ce-book__intro">Paid &amp; Founding member concierge — tell us where you'd like to dine in ${escapeHtml(city)} and we'll book and confirm your table.</p>
+      <form data-step="book" class="ce-book">
+        <div>
+          <label for="ce-book-name">Your name</label>
+          <input id="ce-book-name" name="guestName" autocomplete="name" required value="${escapeAttr(b.guestName)}">
+        </div>
+        <div>
+          <label for="ce-book-email">Email</label>
+          <input id="ce-book-email" name="email" type="email" autocomplete="email" required value="${escapeAttr(email)}">
+        </div>
+        <div class="ce-book__full">
+          <label for="ce-book-place">Restaurant, cuisine, or neighborhood</label>
+          <input id="ce-book-place" name="restaurantOrCuisine" required
+            placeholder="Sorn, or a quiet Thai dinner near Rattanakosin" value="${escapeAttr(b.restaurantOrCuisine)}">
+        </div>
+        <div>
+          <label for="ce-book-date">Date</label>
+          <input id="ce-book-date" name="date" type="date" required value="${escapeAttr(b.date)}">
+        </div>
+        <div>
+          <label for="ce-book-time">Preferred time</label>
+          <input id="ce-book-time" name="time" type="time" required value="${escapeAttr(b.time)}">
+        </div>
+        <div>
+          <label for="ce-book-party">Party size</label>
+          <select id="ce-book-party" name="partySize" required>${parties}</select>
+        </div>
+        <div>
+          <label for="ce-book-phone">Phone <span>optional</span></label>
+          <input id="ce-book-phone" name="phone" type="tel" autocomplete="tel" value="${escapeAttr(b.phone)}">
+        </div>
+        <div class="ce-book__full">
+          <label for="ce-book-notes">Notes <span>optional</span></label>
+          <textarea id="ce-book-notes" name="notes" placeholder="Dietary needs, a window table, or flexible by half an hour">${escapeHtml(b.notes)}</textarea>
+        </div>
+        <div class="ce-book__full ce-book__submit">
+          <button type="submit" ${sending ? "disabled" : ""}>${sending ? "Sending request…" : "Request table"}</button>
+          <p class="ce-guide__msg">${escapeHtml(b.error)}</p>
+        </div>
+      </form>`;
   }
 
   function shell(title, sub, body) {
     return `
-      <section class="ce-guide">
+      <section class="ce-guide${isCityGuide() ? " ce-guide--city" : ""}">
         <header class="ce-guide__head">
           <p class="ce-guide__kicker">Culture Explorer</p>
           <h2 class="ce-guide__title">${escapeHtml(title)}</h2>
-          <p class="ce-guide__sub">${escapeHtml(sub)}</p>
+          ${sub ? `<p class="ce-guide__sub">${escapeHtml(sub)}</p>` : ""}
         </header>
         <div class="ce-guide__body">${body}</div>
       </section>`;
@@ -152,7 +283,7 @@
   function bindGate() {
     mount.querySelector("form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      state.email = mount.querySelector("#ce-email").value.trim();
+      rememberEmail(mount.querySelector("#ce-email").value);
       state.error = "";
       renderBusy("Sending…");
       try {
@@ -190,7 +321,10 @@
           state.token = verified.token;
           sessionStorage.setItem(TOKEN_KEY, verified.token);
         }
+        if (verified.quota) state.quota = verified.quota;
+        rememberEmail(verified.email || state.email);
         state.view = "chat";
+        state.mode = "ask";
       } catch (err) {
         state.error = err.message;
         state.view = "code";
@@ -203,6 +337,7 @@
     mount.querySelector("[data-logout]").addEventListener("click", async () => {
       try { await api("/api/guide/logout", { method: "POST", body: "{}" }); } catch {}
       sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(EMAIL_KEY);
       try { localStorage.removeItem(TOKEN_KEY); } catch {}
       state.token = "";
       state.quota = null;
@@ -210,16 +345,89 @@
       state.code = "";
       state.view = "gate";
       state.messages = [];
+      state.mode = "ask";
+      state.booking = emptyBooking();
       render();
     });
+    mount.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode === "book" ? "book" : "ask";
+        render();
+      });
+    });
+    const again = mount.querySelector("[data-book-again]");
+    if (again) {
+      again.addEventListener("click", () => {
+        const email = state.booking.email || state.email;
+        state.booking = emptyBooking();
+        state.booking.email = email;
+        render();
+      });
+    }
     mount.querySelectorAll("[data-prompt]").forEach((btn) => {
       btn.addEventListener("click", () => ask(btn.dataset.prompt));
     });
-    mount.querySelector("form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = e.target.q.value.trim();
-      if (q) ask(q);
-    });
+    const chatForm = mount.querySelector("form[data-step=chat]");
+    if (chatForm) {
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = e.target.q.value.trim();
+        if (q) ask(q);
+      });
+    }
+    const bookForm = mount.querySelector("form[data-step=book]");
+    if (bookForm) {
+      bookForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitBooking(bookForm);
+      });
+    }
+  }
+
+  function readBooking(form) {
+    state.booking.guestName = form.guestName.value.trim();
+    state.booking.email = form.email.value.trim();
+    state.booking.phone = form.phone.value.trim();
+    state.booking.restaurantOrCuisine = form.restaurantOrCuisine.value.trim();
+    state.booking.date = form.date.value;
+    state.booking.time = form.time.value;
+    state.booking.partySize = form.partySize.value;
+    state.booking.notes = form.notes.value.trim();
+  }
+
+  async function submitBooking(form) {
+    readBooking(form);
+    rememberEmail(state.booking.email);
+    state.booking.status = "sending";
+    state.booking.error = "";
+    render();
+    try {
+      const res = await fetch(bookingUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${state.token}`,
+        },
+        body: JSON.stringify({
+          city: workFromMount().title,
+          guestName: state.booking.guestName,
+          email: state.booking.email,
+          phone: state.booking.phone,
+          restaurantOrCuisine: state.booking.restaurantOrCuisine,
+          date: state.booking.date,
+          time: state.booking.time,
+          partySize: Number(state.booking.partySize),
+          notes: state.booking.notes,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "The request could not be sent.");
+      state.booking.status = "sent";
+    } catch (err) {
+      state.booking.status = "error";
+      state.booking.error = err.message || "The request could not be sent.";
+    }
+    render();
   }
 
   async function ask(text) {
