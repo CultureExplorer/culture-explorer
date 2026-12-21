@@ -4,7 +4,7 @@
 
   const workerUrl = mount.dataset.workerUrl.replace(/\/$/, "");
   const subscribeUrl = mount.dataset.subscribeUrl;
-  const bookingUrl = "https://ce-dining-bookings.culture-explorer-concierge.workers.dev/api/dining-request";
+  const bookingUrl = "https://ce-dining-bookings.misty-wind-15e1.workers.dev/api/dining-request";
   function workFromMount() {
     try { return JSON.parse(mount.dataset.work || "{}"); }
     catch { return {}; }
