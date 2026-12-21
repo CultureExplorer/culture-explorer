@@ -4,7 +4,7 @@ import { OPEN_CITIES } from "../lib/cities"
 import { todaysMasterpiece } from "../lib/daily-masterpiece"
 import { pillarsFor } from "../lib/editorial"
 import { loadNews, loadVideo } from "../lib/home-feed"
-import { loadPopularEssays } from "../lib/newsletter"
+import { loadPopularEssays, loadRecentEssays } from "../lib/newsletter"
 import meta from "../live/index.json"
 
 const work = todaysMasterpiece()
@@ -12,17 +12,59 @@ const work = todaysMasterpiece()
 let news: Awaited<ReturnType<typeof loadNews>> = []
 let video: Awaited<ReturnType<typeof loadVideo>> = null
 let popularPool: Awaited<ReturnType<typeof loadPopularEssays>> = []
+let recentPool: Awaited<ReturnType<typeof loadRecentEssays>> = []
 try {
-  ;[news, video, popularPool] = await Promise.all([loadNews(), loadVideo(), loadPopularEssays(10)])
+  ;[news, video, popularPool, recentPool] = await Promise.all([
+    loadNews(),
+    loadVideo(),
+    loadPopularEssays(10),
+    loadRecentEssays(10),
+  ])
 } catch {
   news = []
   video = null
   popularPool = []
+  recentPool = []
 }
 
 const homepageNews = news.filter((item) => item.image).slice(0, 5)
 const newsCount = homepageNews.length
 const filmPillars = video ? pillarsFor(`${video.title} ${video.summary}`) : []
+
+type EssayCard = {
+  title: string
+  href: string
+  date: string
+  image: string
+  subtitle: string
+  pillars: string[]
+  label: string
+}
+
+function essayCard(post: { title: string; href: string; date: string; image: string; subtitle: string }, label: string): EssayCard {
+  return {
+    title: post.title,
+    href: post.href,
+    date: post.date,
+    image: post.image,
+    subtitle: post.subtitle,
+    pillars: pillarsFor(`${post.title} ${post.subtitle}`),
+    label,
+  }
+}
+
+const usedEssays = new Set<string>()
+const latestEssay = recentPool[0] ? essayCard(recentPool[0], "Latest") : null
+if (latestEssay) usedEssays.add(latestEssay.href)
+const mostReadSource = popularPool.find((post) => !usedEssays.has(post.href))
+const mostReadEssay = mostReadSource ? essayCard(mostReadSource, "Most Read") : null
+if (mostReadEssay) usedEssays.add(mostReadEssay.href)
+const recentSource = recentPool.find((post) => !usedEssays.has(post.href))
+const recentEssay = recentSource ? essayCard(recentSource, "Recent") : null
+if (recentEssay) usedEssays.add(recentEssay.href)
+const spotlightEssays = [latestEssay, mostReadEssay].filter((post): post is EssayCard => Boolean(post))
+const popularDefaults = popularPool.filter((post) => !usedEssays.has(post.href)).slice(0, 2).map((post) => essayCard(post, "Popular"))
+const rowEssays = [recentEssay, ...popularDefaults].filter((post): post is EssayCard => Boolean(post))
 const popularEssays = popularPool.map((post) => ({
   title: post.title,
   href: post.href,
@@ -31,8 +73,6 @@ const popularEssays = popularPool.map((post) => ({
   subtitle: post.subtitle,
   pillars: pillarsFor(`${post.title} ${post.subtitle}`),
 }))
-const essayCount = popularEssays.length >= 3 ? 3 : popularEssays.length
-const essayCards = popularEssays.slice(0, essayCount)
 const fallbackCitySlugs = new Set(["rome", "florence", "paris", "kyoto"])
 
 const guideWork = JSON.stringify({
@@ -239,7 +279,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         <button class="chip" type="button" data-pillar="literature">Literature</button>
         <button class="chip" type="button" data-pillar="philosophy">Philosophy</button>
       </div>
-      <div class:list={["studio-row", video && "has-film"]}>
+      <div class:list={["studio-top", video && "has-film"]}>
         {video && (
           <article class="card film-card" data-pillars={filmPillars.join(" ")}>
             <div class="film-frame">
@@ -256,19 +296,47 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
               <div class="meta">Culture Explorer Studios{video.date ? ` · ${video.date}` : ""}</div>
               <h3>{video.title}</h3>
               {video.summary && <p>{video.summary}</p>}
-              <a class="text-link" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <p class="film-links">
+                <a class="text-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch on YouTube</a>
+                <a class="text-link" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Visit the Studios</a>
+              </p>
             </div>
           </article>
         )}
-      {essayCards.length >= 2 && (
-        <div class:list={["popular-essays", `popular-count-${essayCards.length}`]} data-popular-essays>
-          {essayCards.map((post) => (
-            <a class="card" href={post.href} target="_blank" rel="noopener" data-essay data-pillars={post.pillars.join(" ")}>
+        {spotlightEssays.length > 0 && (
+          <div class="spotlight-essays">
+            {spotlightEssays.map((post) => (
+              <a class="card" href={post.href} target="_blank" rel="noopener" data-essay-fixed data-pillars={post.pillars.join(" ")}>
+                <div class="media wide">
+                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+                <div class="body">
+                  <div class="meta">{post.label} · {post.date}</div>
+                  <h3>{post.title}</h3>
+                  {post.subtitle && <p>{post.subtitle}</p>}
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {rowEssays.length > 0 && (
+        <div class:list={["essay-row", `essay-count-${rowEssays.length}`]}>
+          {rowEssays.map((post) => (
+            <a
+              class="card"
+              href={post.href}
+              target="_blank"
+              rel="noopener"
+              data-pillars={post.pillars.join(" ")}
+              data-essay-fixed={post.label !== "Popular" ? "" : undefined}
+              data-essay-popular={post.label === "Popular" ? "" : undefined}
+            >
               <div class="media wide">
                 <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               </div>
               <div class="body">
-                <div class="meta">Most read · {post.date}</div>
+                <div class="meta">{post.label} · {post.date}</div>
                 <h3>{post.title}</h3>
                 {post.subtitle && <p data-essay-hook>{post.subtitle}</p>}
               </div>
@@ -277,20 +345,22 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         </div>
       )}
       {popularEssays.length >= 2 && (
-        <script is:inline define:vars={{ popularEssays, essayCount }}>
+        <script is:inline define:vars={{ popularEssays }}>
           (function () {
-            var row = document.querySelector("[data-popular-essays]");
-            if (!row || !popularEssays.length) return;
-            var pool = popularEssays.slice();
+            var cards = document.querySelectorAll("[data-essay-popular]");
+            if (!cards.length || !popularEssays.length) return;
+            var used = {};
+            document.querySelectorAll("[data-essay-fixed]").forEach(function (card) {
+              if (card.href) used[card.href] = true;
+            });
+            var pool = popularEssays.filter(function (post) { return post.href && !used[post.href]; });
             for (var n = pool.length - 1; n > 0; n--) {
               var swapAt = Math.floor(Math.random() * (n + 1));
               var held = pool[n];
               pool[n] = pool[swapAt];
               pool[swapAt] = held;
             }
-            var cards = row.querySelectorAll("[data-essay]");
-            var count = Math.min(essayCount || cards.length, pool.length, cards.length);
-            for (var i = 0; i < count; i++) {
+            for (var i = 0; i < cards.length && i < pool.length; i++) {
               var post = pool[i];
               var card = cards[i];
               card.href = post.href;
@@ -301,7 +371,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
                 img.alt = post.title;
               }
               var meta = card.querySelector(".meta");
-              if (meta) meta.textContent = "Most read · " + post.date;
+              if (meta) meta.textContent = "Popular · " + post.date;
               var heading = card.querySelector("h3");
               if (heading) heading.textContent = post.title;
               var hook = card.querySelector("[data-essay-hook]");
@@ -319,7 +389,6 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           })();
         </script>
       )}
-      </div>
       <p class="section-cta">
         <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Read the essays</a>
         <a class="btn" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Visit the Studios</a>
@@ -734,13 +803,14 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     .city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .community-grid, .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .studio-row {
+    .studio-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
       gap: 18px;
-      align-items: start;
+      align-items: stretch;
     }
-    .studio-row:not(.has-film) { grid-template-columns: 1fr; }
+    .studio-top:not(.has-film) { grid-template-columns: 1fr; }
+    .film-card { height: 100%; }
     .film-frame {
       position: relative;
       width: 100%;
@@ -754,49 +824,61 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       height: 100%;
       border: 0;
     }
-    .popular-essays {
+    .spotlight-essays {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
       gap: 12px;
-      margin-top: 0;
+      min-height: 0;
     }
-    .studio-row:not(.has-film) .popular-essays,
-    .studio-row:not(.has-film) .popular-essays.popular-count-2 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .studio-row:not(.has-film) .popular-essays.popular-count-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .popular-essays .card {
+    .spotlight-essays .card {
       display: grid;
-      grid-template-columns: 108px minmax(0, 1fr);
-      height: 100%;
+      grid-template-columns: 112px minmax(0, 1fr);
       min-width: 0;
+      min-height: 0;
     }
-    .studio-row:not(.has-film) .popular-essays .card {
-      display: flex;
-      flex-direction: column;
-    }
-    .popular-essays .card .media.wide {
+    .spotlight-essays .card .media.wide {
       aspect-ratio: auto;
-      width: 108px;
-      max-width: 100%;
+      width: 112px;
       height: 100%;
       min-height: 96px;
       overflow: hidden;
     }
-    .popular-essays h3 {
+    .essay-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .essay-row.essay-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .essay-row.essay-count-1 { grid-template-columns: minmax(0, 1fr); }
+    .essay-row .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+    .essay-row .card .media.wide {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      height: auto;
+    }
+    .spotlight-essays h3,
+    .essay-row h3 {
       flex: none;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       line-height: 1.2;
     }
-    .popular-essays .body { min-width: 0; }
-    .popular-essays p { overflow-wrap: break-word; }
-    .studio-row:not(.has-film) .popular-essays .card .media.wide {
-      aspect-ratio: 16 / 10;
-      min-height: 0;
+    .spotlight-essays .body,
+    .essay-row .body { min-width: 0; }
+    .spotlight-essays p,
+    .essay-row p { overflow-wrap: break-word; }
+    .film-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      margin: 0.2rem 0 0;
     }
+    .film-links .text-link { margin-top: 0.6rem; }
     .popular-essays .body {
       display: flex;
       flex-direction: column;
@@ -950,9 +1032,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
-      .offer-grid, .masterpiece-layout, .community-grid, .editorial-grid, .studio-row,
-      .studio-row:not(.has-film) .popular-essays,
-      .studio-row:not(.has-film) .popular-essays.popular-count-2, .tier-grid,
+      .offer-grid, .masterpiece-layout, .community-grid, .editorial-grid, .studio-top,
+      .essay-row, .essay-row.essay-count-2, .tier-grid,
       .news-grid.news-count-3, .news-grid.news-count-4, .news-grid.news-count-5,
       .news-grid.news-count-1, .news-grid.news-count-2, .city-grid {
         grid-template-columns: 1fr;
@@ -962,12 +1043,13 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       .masterpiece-art { min-height: 360px; }
       .guide-bar { grid-template-columns: 1fr; }
       .news-head { flex-direction: column; align-items: flex-start; }
-      .popular-essays .card { grid-template-columns: 1fr; }
-      .popular-essays .card .media.wide {
+      .spotlight-essays { grid-template-rows: none; }
+      .spotlight-essays .card { grid-template-columns: 1fr; }
+      .spotlight-essays .card .media.wide {
         aspect-ratio: 16 / 10;
         width: 100%;
-        min-height: 0;
         height: auto;
+        min-height: 0;
       }
       .hero { min-height: 88vh; }
     }
