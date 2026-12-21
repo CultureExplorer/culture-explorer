@@ -111,17 +111,6 @@ export const OPEN_CITIES: FlagshipCity[] = [
     lon: 14.4378,
   },
   {
-    slug: "agra",
-    name: "Agra",
-    kicker: "India",
-    title: "City of the Taj",
-    blurb: "Marble, gardens, and Mughal proportion.",
-    image: "https://cdn.sanity.io/images/s9zhmx70/production/ad7a3ca0287ae4c59b668ba098686449a5fcfca4-1920x1262.png",
-    focus: "center 40%",
-    lat: 27.1767,
-    lon: 78.0081,
-  },
-  {
     slug: "bangkok",
     name: "Bangkok",
     kicker: "Thailand",
