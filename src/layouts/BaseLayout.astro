@@ -45,7 +45,7 @@ const {
       width: min(1440px, calc(100% - 32px));
     }
     .nav {
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
     .social-links {
@@ -64,23 +64,17 @@ const {
     }
     .nav a.btn {
       color: #16110c;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
+      text-transform: none;
       white-space: nowrap;
       gap: 0.45rem;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.68rem;
-    }
-    .nav a.btn .nav-num {
-      letter-spacing: 0.16em;
-      color: #6a4824;
-      font-size: 0.58rem;
+      padding: 0.52rem 0.82rem;
+      font-size: 0.78rem;
+      font-weight: 500;
     }
     .nav a.btn:hover {
       color: #f4ead8;
       background: #16110c;
-    }
-    .nav a.btn:hover .nav-num {
-      color: #e6c48a;
     }
     .nav a.nav-basket {
       align-items: center;
@@ -111,9 +105,6 @@ const {
       background: #16110c;
       border-color: #16110c;
     }
-    .nav a.btn.is-active .nav-num {
-      color: #e6c48a;
-    }
     .foot-steps {
       flex-wrap: wrap;
       gap: 10px;
@@ -130,10 +121,26 @@ const {
       color: #16110c;
       background: #f4ead8;
     }
-    @media (width <= 1100px) {
+    @media (width <= 1180px) {
       .nav a.btn {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.64rem;
+        padding: 0.48rem 0.62rem;
+        font-size: 0.72rem;
+      }
+    }
+    @media (width <= 900px) {
+      .site-header { position: sticky; }
+      .nav {
+        align-items: stretch;
+        gap: 10px;
+        z-index: 60;
+        box-shadow: 0 18px 40px rgba(22, 17, 12, 0.12);
+      }
+      .nav a.btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0.85rem 1rem;
+        font-size: 0.92rem;
+        letter-spacing: 0.02em;
       }
     }
   </style>
@@ -151,36 +158,16 @@ const {
         />
         <span class="brand-name">Culture Explorer</span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Open menu">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
       </button>
-      <nav class="nav">
-        <a class:list={["btn", active === "see" && "is-active"]} href="/see">
-          <span class="nav-num">01</span> How to See
-        </a>
-        <a class:list={["btn", active === "atlas" && "is-active"]} href="/atlas">
-          <span class="nav-num">02</span> The Art Gallery
-        </a>
-        <a class:list={["btn", active === "journeys" && "is-active"]} href="/journeys">
-          <span class="nav-num">03</span> Journeys
-        </a>
-        <a class:list={["btn", active === "community" && "is-active"]} href="/community">
-          <span class="nav-num">04</span> Community
-        </a>
-        <a class="btn" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">
-          <span class="nav-num">05</span> Studio
-        </a>
-        <a class:list={["btn nav-basket", active === "inheritance" && "is-active"]} href="/inheritance" aria-label="Inheritance">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="10" width="16" height="10" rx="1" stroke-width="1.6"></rect>
-            <path d="M4 13.5h16" stroke-width="1.6"></path>
-            <path d="M12 10v10" stroke-width="1.6"></path>
-            <path d="M4 10h16" stroke-width="1.6"></path>
-            <path d="M12 10c-2.4-3.6-6-3.2-6-1.1 0 1.7 2.6 2.3 6 1.1 3.4 1.2 6 .6 6-1.1 0-2.1-3.6-2.5-6 1.1z" stroke-width="1.6" stroke-linejoin="round"></path>
-          </svg>
-          <span class="basket-count" data-inheritance-count>0</span>
-        </a>
-        <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Subscribe</a>
+      <nav class="nav" id="site-nav">
+        <a class:list={["btn", active === "see" && "is-active"]} href="/see">Today's Masterpiece</a>
+        <a class:list={["btn", active === "journeys" && "is-active"]} href="/journeys">City Guides</a>
+        <a class:list={["btn", active === "guide" && "is-active"]} href="/#ask-the-guide">Ask the Guide</a>
+        <a class:list={["btn", active === "editorial" && "is-active"]} href="/#films-essays">Essays & Films</a>
+        <a class:list={["btn", active === "community" && "is-active"]} href="/community">Community</a>
+        <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
   </header>
@@ -199,11 +186,14 @@ const {
         <div>
           <h3>Explore</h3>
           <div class="foot-steps">
-            <a class="btn" href="/see">01 How to See</a>
-            <a class="btn" href="/atlas">02 The Art Gallery</a>
-            <a class="btn" href="/journeys">03 Journeys</a>
-            <a class="btn" href="/community">04 Community</a>
-            <a class="btn" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">05 Studio</a>
+            <a class="btn" href="/see">Today's Masterpiece</a>
+            <a class="btn" href="/journeys">City Guides</a>
+            <a class="btn" href="/#ask-the-guide">Ask the Guide</a>
+            <a class="btn" href="/#films-essays">Essays & Films</a>
+            <a class="btn" href="/community">Community</a>
+            <a class="btn" href="/news">Art & Culture News</a>
+            <a class="btn" href="/atlas">The Art Gallery</a>
+            <a class="btn" href="/inheritance">Inheritance</a>
           </div>
         </div>
         <div>
@@ -227,7 +217,7 @@ const {
             </a>
           </div>
           <p style="margin-top:1rem">
-            <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Subscribe</a>
+            <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
           </p>
         </div>
       </div>
@@ -239,8 +229,19 @@ const {
   </footer>
 
   <script is:inline>
-    document.querySelector(".nav-toggle")?.addEventListener("click", () => {
-      document.querySelector(".nav")?.classList.toggle("is-open");
+    const navToggle = document.querySelector(".nav-toggle");
+    const siteNav = document.querySelector(".nav");
+    navToggle?.addEventListener("click", () => {
+      const open = siteNav?.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    siteNav?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        siteNav.classList.remove("is-open");
+        navToggle?.setAttribute("aria-expanded", "false");
+        navToggle?.setAttribute("aria-label", "Open menu");
+      });
     });
     function inheritanceCount() {
       try {

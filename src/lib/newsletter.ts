@@ -167,3 +167,17 @@ export async function loadNewsletter(): Promise<NewsletterPost[]> {
   if (chosen.length < 3 || popularPicks.length < 2) return []
   return [...chosen.map((post) => toCard(post, false)), ...popularPicks.map((post) => toCard(post, true))]
 }
+
+export async function loadRecentEssays(limit = 8): Promise<NewsletterPost[]> {
+  const newest = await archive("new")
+  let recent = newest
+  if (!recent) {
+    const xml = await getText(FEED, "application/rss+xml, application/xml, text/xml")
+    recent = xml ? fromFeed(xml) : null
+  }
+  if (!recent) return []
+  return [...recent]
+    .sort((a, b) => b.time - a.time)
+    .slice(0, limit)
+    .map((post) => toCard(post, false))
+}

@@ -34,7 +34,9 @@ const CHANNEL_FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHAN
 const CHANNEL_URL = "https://www.youtube.com/@cultureexplorerstudios"
 const MIN_IMAGE_WIDTH = 800
 const MAX_AGE_MS = 21 * 24 * 60 * 60 * 1000
+const ARCHIVE_AGE_MS = 180 * 24 * 60 * 60 * 1000
 const MAX_PER_SOURCE = 3
+const HOMEPAGE_NEWS_LIMIT = 5
 
 const ALLOW =
   /\b(heritage|archaeolog\w*|ancient|antiquit\w*|civilization|civilisation|old masters?|classical|renaissance|baroque|medieval|byzantine|restor\w*|conserv\w*|sacred|cathedral|basilica|chapel|monastery|temple|mosque|excavation|artifacts?|artefacts?|fresco|mosaic|pharaohs?|egypt\w*|romans?|greek|ottoman|rubens|tombs?|ruins|reopen\w*|printing presses?|national gallery|hagia|parthenon)\b/i
@@ -198,14 +200,14 @@ async function chooseImage(itemXml: string, href: string): Promise<{ url: string
 
 type Candidate = Omit<NewsItem, "image" | "imageWidth" | "imageHeight"> & { xml: string }
 
-function readItems(xml: string, source: string, now: number): Candidate[] {
+function readItems(xml: string, source: string, now: number, maxAgeMs = MAX_AGE_MS): Candidate[] {
   const out: Candidate[] = []
   for (const item of blocks(xml, "item")) {
     const title = tagText(item, "title")
     const href = tagText(item, "link") || tagText(item, "guid")
     const when = Date.parse(tagText(item, "pubDate"))
     if (!title || !href.startsWith("http") || Number.isNaN(when)) continue
-    if (now - when > MAX_AGE_MS || when > now + 48 * 60 * 60 * 1000) continue
+    if (now - when > maxAgeMs || when > now + 48 * 60 * 60 * 1000) continue
     const categories = [...item.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map((m) => decode(m[1])).join(" ")
     const blob = `${title} ${tagText(item, "description")} ${categories}`
     if (!onTheme(blob)) continue
@@ -214,14 +216,25 @@ function readItems(xml: string, source: string, now: number): Candidate[] {
   return out
 }
 
-export async function loadNews(): Promise<NewsItem[]> {
+type NewsLoadOptions = {
+  limit?: number
+  maxAgeMs?: number
+  maxPerSource?: number
+  imagesOnly?: boolean
+}
+
+async function collectNews(options: NewsLoadOptions = {}): Promise<NewsItem[]> {
+  const limit = options.limit ?? HOMEPAGE_NEWS_LIMIT
+  const maxAgeMs = options.maxAgeMs ?? MAX_AGE_MS
+  const maxPerSource = options.maxPerSource ?? MAX_PER_SOURCE
+  const imagesOnly = options.imagesOnly ?? false
   const now = Date.now()
   const lists = await Promise.all(
     FEEDS.map(async (feed) => {
       const xml = await getText(feed.url)
       if (!xml) return []
       try {
-        return readItems(xml, feed.source, now)
+        return readItems(xml, feed.source, now, maxAgeMs)
       } catch {
         return []
       }
@@ -257,21 +270,21 @@ export async function loadNews(): Promise<NewsItem[]> {
   }
 
   const take = (item: { title: string; source: string }) => {
-    if ((counts.get(item.source) || 0) >= MAX_PER_SOURCE) return false
+    if ((counts.get(item.source) || 0) >= maxPerSource) return false
     if (picked.some((chosen) => sameStory(chosen.title, item.title))) return false
     return true
   }
 
   for (const item of withImage) {
-    if (picked.length >= 4) break
+    if (picked.length >= limit) break
     if (!take(item)) continue
     counts.set(item.source, (counts.get(item.source) || 0) + 1)
     picked.push(item)
   }
 
-  if (picked.length < 4) {
+  if (!imagesOnly && picked.length < limit) {
     for (const item of withoutImage) {
-      if (picked.length >= 4) break
+      if (picked.length >= limit) break
       if (!take(item)) continue
       counts.set(item.source, (counts.get(item.source) || 0) + 1)
       picked.push({
@@ -288,6 +301,70 @@ export async function loadNews(): Promise<NewsItem[]> {
   }
 
   return picked
+}
+
+export async function loadNews(): Promise<NewsItem[]> {
+  const imaged = await collectNews({ limit: HOMEPAGE_NEWS_LIMIT, imagesOnly: true })
+  if (imaged.length >= 3) return imaged
+  return collectNews({ limit: HOMEPAGE_NEWS_LIMIT })
+}
+
+function newsKey(item: Pick<NewsItem, "href">): string {
+  return item.href.replace(/\/$/, "").toLowerCase()
+}
+
+function mergeNews(lists: NewsItem[][]): NewsItem[] {
+  const seen = new Set<string>()
+  const merged: NewsItem[] = []
+  for (const item of lists.flat().sort((a, b) => b.time - a.time)) {
+    const key = newsKey(item)
+    if (!item.href || seen.has(key)) continue
+    seen.add(key)
+    merged.push(item)
+  }
+  return merged
+}
+
+export async function loadNewsArchive(): Promise<{ current: NewsItem[]; previous: NewsItem[]; all: NewsItem[] }> {
+  const stored = await readStoredArchive()
+  let live: NewsItem[] = []
+  try {
+    live = await collectNews({
+      limit: 36,
+      maxAgeMs: ARCHIVE_AGE_MS,
+      maxPerSource: 12,
+      imagesOnly: true,
+    })
+  } catch {
+    live = []
+  }
+  const all = mergeNews([live, stored]).filter((item) => item.image)
+  await persistArchive(all)
+  const current = (await loadNews()).filter((item) => item.image)
+  const currentKeys = new Set(current.map(newsKey))
+  const previous = all.filter((item) => !currentKeys.has(newsKey(item)))
+  return { current, previous, all }
+}
+
+async function persistArchive(items: NewsItem[]) {
+  try {
+    const { writeFile } = await import("node:fs/promises")
+    const { join } = await import("node:path")
+    const path = join(process.cwd(), "src/data/news-archive.json")
+    await writeFile(path, `${JSON.stringify(items, null, 2)}\n`)
+  } catch {
+    /* Keep the in-memory archive if the snapshot cannot be written. */
+  }
+}
+
+async function readStoredArchive(): Promise<NewsItem[]> {
+  try {
+    const archive = await import("../data/news-archive.json")
+    const items = (archive.default || archive) as NewsItem[]
+    return Array.isArray(items) ? items.filter((item) => item?.href && item?.title) : []
+  } catch {
+    return []
+  }
 }
 
 function entryHref(entry: string): string {

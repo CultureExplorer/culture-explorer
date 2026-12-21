@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { loadNewsArchive } from "../lib/home-feed"
+
+let previous: Awaited<ReturnType<typeof loadNewsArchive>>["previous"] = []
+let current: Awaited<ReturnType<typeof loadNewsArchive>>["current"] = []
+try {
+  const archive = await loadNewsArchive()
+  previous = archive.previous
+  current = archive.current
+} catch {
+  previous = []
+  current = []
+}
+
+const items = previous.length ? previous : current
+const columns = items.length % 4 === 0 ? 4 : items.length % 3 === 0 ? 3 : items.length % 2 === 0 ? 2 : 3
+---
+<BaseLayout
+  title="Art & Culture News — Culture Explorer"
+  description="Previous Art & Culture News from Culture Explorer: heritage, museums, archaeology, and the arts."
+  canonical="https://thecultureexplorer.com/news/"
+  image="https://thecultureexplorer.com/og.jpg"
+  active="editorial"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker">Art & Culture News</div>
+      <h1>Previous news</h1>
+      <p class="lede">Earlier stories from the Culture Explorer news desk. The homepage keeps the newest selection; this archive holds what came before.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      {items.length > 0 ? (
+        <div class:list={["news-archive", `cols-${columns}`, items.length === 1 && "is-single"]}>
+          {items.map((item) => (
+            <article class="card">
+              {item.image && (
+                <a class="media wide" href={item.href} target="_blank" rel="noopener">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    width={item.imageWidth}
+                    height={item.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                </a>
+              )}
+              <div class="body">
+                <div class="meta">{item.source} · {item.date}</div>
+                <h3>{item.title}</h3>
+                <a class="text-link" href={item.href} target="_blank" rel="noopener">Read the original →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="lede">Previous news will appear here as the homepage selection changes.</p>
+      )}
+      <p class="archive-back">
+        <a class="btn" href="/#art-culture-news">Back to the homepage news</a>
+      </p>
+    </div>
+  </section>
+  <style>
+    .page-hero { padding-bottom: 0.4rem; }
+    .page-hero h1 { max-width: 12ch; }
+    .news-archive {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .news-archive.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .news-archive.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .news-archive.is-single { grid-template-columns: minmax(0, 1fr); max-width: 42rem; }
+    .news-archive .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .news-archive .body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-archive h3 { flex: 1; }
+    .news-archive .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .text-link {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze-d);
+    }
+    .archive-back { margin-top: 2rem; }
+    @media (max-width: 900px) {
+      .news-archive, .news-archive.cols-2, .news-archive.cols-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>
