@@ -400,3 +400,82 @@ textarea.notes {
   section { padding: 3.8rem 0; }
   .compare img { height: 36vh; }
 }
+
+.on-ground { padding-top: 1.4rem; scroll-margin-top: 5.5rem; }
+.on-ground .section-head { max-width: 40rem; }
+.on-ground-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+.on-ground-group {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.on-ground-group > h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  margin: 0;
+  padding: 1.15rem 1.25rem 0.95rem;
+  border-bottom: 1px solid var(--rule);
+}
+.on-ground-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
+  flex: 1;
+}
+.on-ground-list[data-count="4"] { grid-template-columns: 1fr 1fr; }
+.on-ground-card {
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.on-ground-list[data-count="4"] .on-ground-card:nth-child(odd) {
+  border-right: 1px solid var(--rule);
+}
+.on-ground-list .on-ground-card:last-child { border-bottom: 0; }
+.on-ground-list[data-count="4"] .on-ground-card:nth-last-child(-n+2) { border-bottom: 0; }
+.on-ground-kind {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-d);
+}
+.on-ground-card h4 {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.38rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.on-ground-card h4 a { border-bottom: 1px solid transparent; }
+.on-ground-card h4 a:hover { border-bottom-color: var(--bronze); }
+.on-ground-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.on-ground-note {
+  margin: 0.85rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.on-ground-note a { border-bottom: 1px solid var(--rule); }
+.on-ground-note a:hover { border-bottom-color: var(--bronze); }
+
+@media (max-width: 900px) {
+  .on-ground-groups { grid-template-columns: 1fr; }
+  .on-ground-list[data-count="4"] { grid-template-columns: 1fr; }
+  .on-ground-list[data-count="4"] .on-ground-card:nth-child(odd) { border-right: 0; }
+  .on-ground-list[data-count="4"] .on-ground-card:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .on-ground-list[data-count="4"] .on-ground-card:last-child { border-bottom: 0; }
+}
