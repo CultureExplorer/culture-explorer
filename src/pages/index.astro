@@ -43,7 +43,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
 ---
 <BaseLayout
   title={meta.title}
-  description="Culture Explorer: 11 city guides, a daily masterpiece, Ask the Guide, films, essays, news, Book Club, and a dining concierge for Paid and Founding Culture Explorer newsletter subscribers."
+  description="Look closely at one masterpiece a day, walk 10 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
   canonical={meta.canonical}
   image={meta.image}
   active={meta.active}
@@ -57,10 +57,10 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="hero-copy">
       <div class="hero-pill">Today · Piazza della Signoria</div>
       <h1>A field guide to beauty, memory, and civilization.</h1>
-      <p class="lede">Look closely at what civilizations made and chose to preserve. Then bring the same standard to your own street and ask what deserves to endure.</p>
+      <p class="lede">Discover one masterpiece a day, walk ten of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
       <div class="hero-actions">
-        <a class="btn btn-green" href="#masterpiece">Try Today's Masterpiece</a>
-        <a class="btn" href="/journeys">Explore 11 City Guides</a>
+        <a class="btn btn-green" href="#masterpiece">See Today’s Painting</a>
+        <a class="btn" href="#city-guides">Walk 10 Great Cities</a>
       </div>
     </div>
   </section>
@@ -69,39 +69,39 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head offer-head">
         <div class="kicker">What you get</div>
-        <h2>Everything Culture Explorer is for, in one place.</h2>
-        <p class="lede">A first visit should make the offer plain: how to look, where to walk, whom to ask, and what is worth keeping.</p>
+        <h2>For people who want more than a quick scroll.</h2>
+        <p class="lede">Whether you have five minutes with your morning coffee or a week in Florence, start here.</p>
       </div>
       <div class="offer-grid">
         <article>
           <div class="num">01</div>
-          <h3>11 city guides</h3>
-          <p>Curated guides to eleven cities, each with 3-, 5-, and 7-day interactive mapped itineraries.</p>
+          <h3>10 City Guides</h3>
+          <p>Rome, Florence, Paris, Kyoto, and six more — with 3-, 5-, and 7-day walking routes built around what truly deserves your time.</p>
         </article>
         <article>
           <div class="num">02</div>
-          <h3>Daily Masterpiece</h3>
-          <p>An interactive looking experience with one painting or sculpture each day, free to try on this page.</p>
+          <h3>Today’s Masterpiece</h3>
+          <p>One great painting or sculpture each day, with a quiet clue that helps you see what most museum crowds walk right past.</p>
         </article>
         <article>
           <div class="num">03</div>
           <h3>Ask the Guide</h3>
-          <p>An AI cultural and travel companion: 3 questions a day on Free, 30 on Paid, and unlimited for Founding members.</p>
+          <p>Your cultural and travel companion for art, history, and real city advice — 3 questions a day free, 30 on Paid, unlimited for Founding.</p>
         </article>
         <article>
           <div class="num">04</div>
-          <h3>Films, essays, and news</h3>
-          <p>Original Culture Explorer Studios films, weekly essays, and curated Art & Culture News.</p>
+          <h3>Films, Essays & News</h3>
+          <p>Short films from Culture Explorer Studios, weekly essays, and the heritage stories worth following this week.</p>
         </article>
         <article>
           <div class="num">05</div>
-          <h3>Book Club and community</h3>
-          <p>The Culture Explorer Book Club and reader discussions, included with Paid and Founding Culture Explorer newsletter subscriptions.</p>
+          <h3>Book Club & Community</h3>
+          <p>Read the great books alongside thoughtful readers across civilizations, inside four lively member chats.</p>
         </article>
         <article>
           <div class="num">06</div>
-          <h3>Dining concierge</h3>
-          <p>A personal Dining Booking Concierge in every city for Paid and Founding Culture Explorer newsletter subscribers.</p>
+          <h3>Dining Concierge</h3>
+          <p>Skip the tourist traps. Paid and Founding members get personal help booking memorable tables in every city we cover.</p>
         </article>
       </div>
     </div>
@@ -111,8 +111,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Today's Masterpiece</div>
-        <h2>Look first. Then decide what you see.</h2>
-        <p class="lede">Today’s featured work is here, with no login wall. Stay with it, reveal one guided looking prompt, then open the full looking ritual.</p>
+        <h2>Before you read the plaque, look closely.</h2>
+        <p class="lede">Take sixty quiet seconds with today’s work. Notice what pulls your eye first, then tap to see a detail most people miss.</p>
       </div>
       <div class="masterpiece-layout">
         <figure class="masterpiece-art">
@@ -122,7 +122,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <div class="meta">{work.artist} · {work.year}</div>
           <h3>{work.title}</h3>
           <p>{work.blurb}</p>
-          <button class="btn" type="button" data-reveal-look>Reveal a looking prompt</button>
+          <button class="btn" type="button" data-reveal-look>Show me what to look for</button>
           <div class="look-reveal" data-look-reveal hidden>
             <p class="look-prompt">{work.prompt}</p>
             <p class="muted">{work.detail}</p>
@@ -139,15 +139,15 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Cultural Journeys</div>
-        <h2>Eleven cities, walked with attention.</h2>
-        <p class="lede">Begin with four flagship cities, then open any of the eleven guides and follow a 3-, 5-, or 7-day mapped itinerary.</p>
+        <h2>Walk ten great cities like you actually know them.</h2>
+        <p class="lede">Skip the rushed checklist. Each guide maps out 3, 5, or 7 unhurried days of art, architecture, neighborhood walks, and places worth lingering.</p>
       </div>
       <div class="badge-row">
-        <span>11 Cities</span>
+        <span>10 Cities</span>
         <span>3 / 5 / 7-Day Tours</span>
         <span>Interactive Maps</span>
       </div>
-      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the eleven Culture Explorer cities"></div>
+      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the ten Culture Explorer cities"></div>
       <div class="city-grid">
         {FLAGSHIP_CITIES.map((city) => (
           <a class="card" href={`/cities/${city.slug}/tour/`}>
@@ -163,9 +163,9 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         ))}
       </div>
       <p class="section-cta">
-        <a class="btn" href="/journeys">Explore all 11 city guides</a>
+        <a class="btn" href="/journeys">See all 10 city guides</a>
       </p>
-      <p class="quiet-note">Paid and Founding Culture Explorer newsletter subscribers also get the dining booking concierge in every city.</p>
+      <p class="quiet-note">Want help with dinner? Paid and Founding members get our personal dining concierge in every city.</p>
     </div>
   </section>
 
@@ -173,8 +173,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Ask the Guide</div>
-        <h2>Ask a cultural question now.</h2>
-        <p class="lede">Try the Culture Explorer Guide on the spot. Choose a starter question, or write your own after you open the guide.</p>
+        <h2>Curious about a painting, a city, or where to eat?</h2>
+        <p class="lede">Think of it as a well-traveled friend who knows art history, hidden neighborhoods, and where to eat near the museum. Tap a question to try it right now.</p>
       </div>
       <form class="guide-bar" data-guide-form>
         <label class="sr-only" for="guide-prompt">Ask the Guide</label>
@@ -182,9 +182,9 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         <button class="btn btn-green" type="submit">Ask</button>
       </form>
       <div class="chip-row" data-guide-chips>
-        <button class="chip" type="button" data-guide-chip="3 days of Renaissance art in Florence">3 days of Renaissance art in Florence</button>
-        <button class="chip" type="button" data-guide-chip="What should I notice in today's painting?">What should I notice in today's painting?</button>
-        <button class="chip" type="button" data-guide-chip="Book-worthy dinner near the Uffizi">Book-worthy dinner near the Uffizi</button>
+        <button class="chip" type="button" data-guide-chip="Plan 3 unhurried days in Florence">Plan 3 unhurried days in Florence</button>
+        <button class="chip" type="button" data-guide-chip="What's the hidden story in today's painting?">What’s the hidden story in today’s painting?</button>
+        <button class="chip" type="button" data-guide-chip="Where should I eat near the Uffizi?">Where should I eat near the Uffizi?</button>
       </div>
       <div class="guide-slot">
         <div
@@ -204,7 +204,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Films, essays, and news</div>
         <h2>Latest Films, Essays & Art & Culture News</h2>
-        <p class="lede">Original Culture Explorer Studios films, recent newsletter essays, and a short selection of art and culture news.</p>
+        <p class="lede">Short films and essays on the art, books, and traditions that still shape how we live.</p>
       </div>
       <div class="filters" data-pillar-filters>
         <button class="chip is-on" type="button" data-pillar="all">All</button>
@@ -256,7 +256,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <div>
             <div class="kicker">Art & Culture News</div>
             <h2>What is worth noticing now.</h2>
-            <p class="lede">A short selection of heritage, archaeology, museums, and the arts, chosen for readers who care what civilizations keep.</p>
+            <p class="lede">The discoveries, restorations, and heritage stories worth five minutes of your week.</p>
           </div>
           <a class="text-link news-archive-link" href="/news">Previous news →</a>
         </div>
@@ -293,8 +293,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">The Culture Explorer Community</div>
-        <h2>Read something. See something. Bring it to the conversation.</h2>
-        <p class="lede">The community lives in four Substack chats already open to members: The Explorer’s Journal, The Beauty Debate, The Culture Explorer Studios, and The Culture Explorer Book Club.</p>
+        <h2>Great books and great art are better with good company.</h2>
+        <p class="lede">Join readers and travelers across four active member chats: The Explorer’s Journal, The Beauty Debate, Culture Explorer Studios, and the Book Club.</p>
       </div>
       <div class="community-grid">
         <article class="card">
@@ -304,7 +304,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <div class="body">
             <div class="meta">Book Club</div>
             <h3>Read across civilizations</h3>
-            <p>The reading list begins with Plato, Confucius, Aristotle, the Bhagavad Gita, Augustine, Al-Ghazali, Ibn Khaldun, Mill, Nietzsche, and Dostoevsky.</p>
+            <p>Read Plato beside Confucius, Augustine beside Al-Ghazali, and Dostoevsky beside Ibn Khaldun — one shared book at a time.</p>
           </div>
         </article>
         <article class="card">
@@ -312,9 +312,9 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
             <img src="/images/libraries/admont.jpg" alt="Admont Abbey Library" />
           </div>
           <div class="body">
-            <div class="meta">Member discussions</div>
-            <h3>Argue about beauty and inheritance</h3>
-            <p>Bring a book, a masterpiece, a street, or a question. Disagree with an argument. Tell the others what you noticed.</p>
+            <div class="meta">Member Discussions</div>
+            <h3>Talk about what moves you</h3>
+            <p>Share a painting that stopped you cold, a street you fell in love with, or a passage you couldn’t put down.</p>
           </div>
         </article>
         <article class="card">
@@ -322,16 +322,16 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
             <img src="/images/libraries/wiblingen.jpg" alt="Wiblingen Abbey library" />
           </div>
           <div class="body">
-            <div class="meta">Member benefits</div>
-            <h3>A place to think with others</h3>
-            <p>Culture becomes more interesting when you can argue about it with other people. The community is the room for that work.</p>
+            <div class="meta">Member Benefits</div>
+            <h3>A calmer corner of the internet</h3>
+            <p>Thoughtful people trading real cultural perspectives, travel finds, and honest questions — with zero noise.</p>
           </div>
         </article>
       </div>
       <p class="section-cta">
         <a class="btn" href="/community">Enter the community</a>
       </p>
-      <p class="quiet-note">Included with Paid and Founding Culture Explorer newsletter subscriptions.</p>
+      <p class="quiet-note">Included with Paid and Founding membership.</p>
     </div>
   </section>
 
@@ -340,7 +340,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Our Conviction</div>
         <h2>Culture is what a people chooses to honor.</h2>
-        <p class="lede">Beauty gives those choices visible form. Tradition carries them from one generation to the next. Civilizations endure when people understand their inheritance and take responsibility for passing it on.</p>
+        <p class="lede">You don’t need an art history degree to be stopped in your tracks by a painting, a courtyard, or a line of poetry. You just need someone to slow down and point.</p>
       </div>
       <div class="triad">
         <article>
@@ -370,41 +370,41 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head member-head">
         <div class="kicker">Become a Member</div>
-        <h2>Choose how you want to use Culture Explorer.</h2>
-        <p class="lede">One Culture Explorer membership, offered as Free, Paid, and Founding Culture Explorer newsletter subscriptions.</p>
+        <h2>Start free. Go deeper when you’re ready.</h2>
+        <p class="lede">Start free with weekly essays and Today’s Masterpiece — or unlock all ten city guides, the Book Club, and our personal dining concierge with a Paid or Founding Culture Explorer newsletter subscription.</p>
       </div>
       <div class="tier-grid">
         <article class="tier">
           <div class="kicker">Free</div>
-          <h3>Start looking</h3>
+          <h3>Start with a daily moment of beauty</h3>
           <ul>
             <li>Weekly newsletter essays</li>
-            <li>Daily Today's Masterpiece</li>
-            <li>City guide previews</li>
+            <li>Today’s Masterpiece, every day</li>
+            <li>Previews of all 10 city guides</li>
             <li>3 Ask the Guide questions per day</li>
           </ul>
           <a class="btn" href={subscribeFree} target="_blank" rel="noopener">Start Free</a>
         </article>
         <article class="tier tier-paid">
           <div class="kicker">Paid</div>
-          <h3>Walk the cities</h3>
+          <h3>The complete guide, community, and concierge</h3>
           <ul>
-            <li>Full access to all 11 city guides and 3/5/7-day mapped itineraries</li>
+            <li>Full access to all 10 city guides and 3-, 5-, and 7-day mapped routes</li>
             <li>30 Ask the Guide questions per day</li>
-            <li>Book Club and member discussions</li>
+            <li>Personal Dining Booking Concierge in every city</li>
+            <li>Full Book Club and all four member chats</li>
             <li>Complete essay archive</li>
-            <li>Dining Booking Concierge in every city</li>
           </ul>
-          <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Join Paid</a>
+          <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Join as a Paid Member</a>
         </article>
         <article class="tier">
           <div class="kicker">Founding</div>
-          <h3>Stay close to the work</h3>
+          <h3>For patrons who want priority concierge and unlimited access</h3>
           <ul>
             <li>Everything in Paid</li>
             <li>Unlimited Ask the Guide questions</li>
-            <li>Priority and expanded dining booking concierge</li>
-            <li>Direct-access support</li>
+            <li>Priority and expanded Dining Booking Concierge</li>
+            <li>Direct-access support for Culture Explorer Studios</li>
           </ul>
           <a class="btn" href={subscribePaid} target="_blank" rel="noopener">Become a Founding Member</a>
         </article>

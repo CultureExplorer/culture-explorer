@@ -383,6 +383,15 @@ function videoBlurb(entry: string): string {
   return decode(first)
 }
 
+function polishTitle(title: string): string {
+  return title
+    .trim()
+    .replace(
+      /Why Rumi['’]s Death is Celebrated as a Wedding\??/i,
+      "Why Rumi’s Death Is Celebrated as a Wedding",
+    )
+}
+
 function skipVideo(title: string, href: string): boolean {
   if (/\bhighlights$/i.test(title.trim())) return true
   if (/\/shorts\//i.test(href)) return true
@@ -407,7 +416,7 @@ export async function loadVideo(): Promise<StudioVideo | null> {
     const channelName = tagText(xml, "title") || "The Culture Explorer"
     for (const entry of blocks(xml, "entry")) {
       const id = tagText(entry, "yt:videoId")
-      const title = tagText(entry, "title")
+      const title = polishTitle(tagText(entry, "title"))
       const href = entryHref(entry)
       const when = Date.parse(tagText(entry, "published"))
       if (!/^[a-zA-Z0-9_-]{11}$/.test(id) || !title) continue
