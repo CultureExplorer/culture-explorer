@@ -9,6 +9,8 @@
     { name: "Kyoto", lat: 35.0116, lon: 135.7681, href: "/cities/kyoto", ready: true },
     { name: "Istanbul", lat: 41.0082, lon: 28.9784, href: "/cities/istanbul", ready: true },
     { name: "Venice", lat: 45.4408, lon: 12.3155, href: "/cities/venice", ready: true },
+    { name: "Bangkok", lat: 13.7563, lon: 100.5018, href: "/cities/bangkok", ready: true },
+    { name: "Prague", lat: 50.0755, lon: 14.4378, href: "/cities/prague", ready: true },
   ]
   function labelSize(z) {
     if (z < 5) return 0
@@ -20,6 +22,7 @@
   function paintLabels(map, layer) {
     layer.clearLayers()
     const size = labelSize(map.getZoom())
+    const placed = []
     cityPins.forEach((p) => {
       const pin = L.marker([p.lat, p.lon]).addTo(layer)
       if (p.ready) {
@@ -31,13 +34,45 @@
         pin.bindPopup(`<strong>${p.name}</strong><br>Coming soon`)
       }
       if (!size) return
+      const pt = map.latLngToContainerPoint([p.lat, p.lon])
+      const w = Math.ceil(p.name.length * size * 0.62) + 14
+      const h = size + 8
+      const options = [
+        [-10, Math.round(h / 2)],
+        [-10, h + 8],
+        [-10, -6],
+        [w + 10, Math.round(h / 2)],
+        [Math.round(w / 2), h + 10],
+        [Math.round(w / 2), -8],
+        [w + 8, h + 6],
+        [w + 8, -6],
+      ]
+      function box(anchor) {
+        const left = pt.x - anchor[0]
+        const top = pt.y - anchor[1]
+        return { left: left, top: top, right: left + w, bottom: top + h }
+      }
+      function hits(b) {
+        return placed.some((o) => !(b.right < o.left - 6 || b.left > o.right + 6 || b.bottom < o.top - 4 || b.top > o.bottom + 4))
+      }
+      let anchor = options[0]
+      let chosen = box(anchor)
+      for (let i = 0; i < options.length; i++) {
+        const candidate = box(options[i])
+        if (!hits(candidate)) {
+          anchor = options[i]
+          chosen = candidate
+          break
+        }
+      }
+      placed.push(chosen)
       const icon = L.divIcon({
         className: "ce-map-label",
         html: `<span style="display:inline-block;padding:1px 5px;background:#fbf6ec;border:1px solid #d0c0a6;color:#16110c;font:600 ${size}px/1.15 Georgia,serif;white-space:nowrap;">${p.name}</span>`,
-        iconSize: [0, 0],
-        iconAnchor: [-8, 8],
+        iconSize: [w, h],
+        iconAnchor: anchor,
       })
-      L.marker([p.lat, p.lon], { icon, interactive: false }).addTo(layer)
+      L.marker([p.lat, p.lon], { icon, interactive: false, keyboard: false }).addTo(layer)
     })
   }
   const el = document.getElementById("journeys-map")
@@ -50,16 +85,25 @@
       maxBounds: [[-60, -170], [75, 190]],
       maxBoundsViscosity: 1,
       worldCopyJump: false,
-    }).setView([30, 10], 2)
+    })
+    const world = L.latLngBounds(cityPins.map((p) => [p.lat, p.lon]))
+    map.fitBounds(world.pad(0.35), { padding: [36, 36], maxZoom: 2, animate: false })
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
       minZoom: 2,
       maxZoom: 12,
     }).addTo(map)
     const labels = L.layerGroup().addTo(map)
-    paintLabels(map, labels)
-    map.on("zoomend", () => paintLabels(map, labels))
-    setTimeout(() => map.invalidateSize(), 250)
+    function redraw() {
+      paintLabels(map, labels)
+    }
+    map.on("zoomend", redraw)
+    map.on("moveend", redraw)
+    setTimeout(() => {
+      map.invalidateSize()
+      map.fitBounds(world.pad(0.35), { padding: [36, 36], maxZoom: 2, animate: false })
+      redraw()
+    }, 250)
   }
 
   (function () {
