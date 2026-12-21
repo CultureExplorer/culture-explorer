@@ -1,59 +1,1057 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
-import HomeExtras from "../components/HomeExtras.astro"
-import NewsletterStrip from "../components/NewsletterStrip.astro"
-import { loadNewsletter } from "../lib/newsletter"
+import { OPEN_CITIES } from "../lib/cities"
+import { todaysMasterpiece } from "../lib/daily-masterpiece"
+import { pillarsFor } from "../lib/editorial"
+import { loadNews, loadVideo } from "../lib/home-feed"
+import { loadPopularEssays, loadRecentEssays } from "../lib/newsletter"
 import meta from "../live/index.json"
-import html from "../live/index.html?raw"
-import css from "../live/index.css?raw"
-import tail from "../live/index.tail.html?raw"
 
-const marker = '<section><div class="wrap"><div class="section-head"><div class="kicker">Weekly</div>'
-const at = html.indexOf(marker)
-const before = at === -1 ? html : html.slice(0, at)
-const after = at === -1 ? "" : html.slice(at)
+const work = todaysMasterpiece()
 
-let posts = []
+let news: Awaited<ReturnType<typeof loadNews>> = []
+let video: Awaited<ReturnType<typeof loadVideo>> = null
+let popularPool: Awaited<ReturnType<typeof loadPopularEssays>> = []
+let recentPool: Awaited<ReturnType<typeof loadRecentEssays>> = []
 try {
-  posts = await loadNewsletter()
+  ;[news, video, popularPool, recentPool] = await Promise.all([
+    loadNews(),
+    loadVideo(),
+    loadPopularEssays(10),
+    loadRecentEssays(10),
+  ])
 } catch {
-  posts = []
+  news = []
+  video = null
+  popularPool = []
+  recentPool = []
 }
 
-const gridAt = after.indexOf('<div class="grid-3">')
-const buttonAt = after.indexOf('<p style="margin-top:2rem">')
-const subscribeAt = after.indexOf('<div><div class="kicker" style="margin-bottom:0.75rem;">Subscribe</div>')
-const subscribeClose = "</iframe></div>"
-const subscribeEnd = subscribeAt === -1 ? -1 : after.indexOf(subscribeClose, subscribeAt)
-const weeklyHead = gridAt > 0 ? after.slice(0, gridAt) : ""
-const weeklyTail = buttonAt > gridAt ? after.slice(buttonAt) : ""
-const subscribeHtml =
-  subscribeAt >= 0 && subscribeEnd > subscribeAt ? after.slice(subscribeAt, subscribeEnd + subscribeClose.length) : ""
-const liveNewsletter = posts.length === 5 && weeklyHead && weeklyTail && subscribeHtml
+const homepageNews = news.filter((item) => item.image).slice(0, 5)
+const newsCount = homepageNews.length
+const filmPillars = video ? pillarsFor(`${video.title} ${video.summary}`) : []
+
+type EssayCard = {
+  title: string
+  href: string
+  date: string
+  image: string
+  subtitle: string
+  pillars: string[]
+  label: string
+}
+
+function essayCard(post: { title: string; href: string; date: string; image: string; subtitle: string }, label: string): EssayCard {
+  return {
+    title: post.title,
+    href: post.href,
+    date: post.date,
+    image: post.image,
+    subtitle: post.subtitle,
+    pillars: pillarsFor(`${post.title} ${post.subtitle}`),
+    label,
+  }
+}
+
+const usedEssays = new Set<string>()
+const latestEssay = recentPool[0] ? essayCard(recentPool[0], "Latest") : null
+if (latestEssay) usedEssays.add(latestEssay.href)
+const mostReadSource = popularPool.find((post) => !usedEssays.has(post.href))
+const mostReadEssay = mostReadSource ? essayCard(mostReadSource, "Most Read") : null
+if (mostReadEssay) usedEssays.add(mostReadEssay.href)
+const recentSource = recentPool.find((post) => !usedEssays.has(post.href))
+const recentEssay = recentSource ? essayCard(recentSource, "Recent") : null
+if (recentEssay) usedEssays.add(recentEssay.href)
+const spotlightEssays = [latestEssay, mostReadEssay].filter((post): post is EssayCard => Boolean(post))
+const popularDefaults = popularPool.filter((post) => !usedEssays.has(post.href)).slice(0, 2).map((post) => essayCard(post, "Popular"))
+const rowEssays = [recentEssay, ...popularDefaults].filter((post): post is EssayCard => Boolean(post))
+const popularEssays = popularPool.map((post) => ({
+  title: post.title,
+  href: post.href,
+  date: post.date,
+  image: post.image,
+  subtitle: post.subtitle,
+  pillars: pillarsFor(`${post.title} ${post.subtitle}`),
+}))
+const fallbackCitySlugs = new Set(["rome", "florence", "paris", "kyoto"])
+
+const guideWork = JSON.stringify({
+  slug: work.id,
+  title: work.title,
+  artist: work.artist,
+  year: work.year,
+  medium: "painting",
+  summary: work.blurb,
+  imageUrl: work.image,
+})
+
+const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
+const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
 ---
 <BaseLayout
   title={meta.title}
-  description={meta.description}
+  description="Look closely at one masterpiece a day, walk 10 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
   canonical={meta.canonical}
   image={meta.image}
   active={meta.active}
 >
-  {css && <style slot="head" is:inline set:html={css} />}
-  <Fragment set:html={before} />
-  <HomeExtras />
-  {liveNewsletter ? (
-    <>
-      <Fragment set:html={weeklyHead} />
-      <NewsletterStrip posts={posts}>
-        <Fragment slot="subscribe" set:html={subscribeHtml} />
-      </NewsletterStrip>
-      <style is:inline>
-        .newsletter-layout ~ p { display: none; }
-      </style>
-      <Fragment set:html={weeklyTail} />
-    </>
-  ) : (
-    after && <Fragment set:html={after} />
+  <section class="hero">
+    <img
+      src="https://cdn.sanity.io/images/s9zhmx70/production/98725cb67705c74199ca8585d17ac37064049d76-960x1280.png"
+      alt="Cellini’s Perseus, Piazza della Signoria"
+      style="object-position:center 18%"
+    />
+    <div class="hero-copy">
+      <div class="hero-pill">Today · Piazza della Signoria</div>
+      <h1>A field guide to beauty, memory, and civilization.</h1>
+      <p class="lede">Discover one masterpiece a day, walk ten of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="#masterpiece">See Today’s Painting</a>
+        <a class="btn" href="#city-guides">Walk 10 Great Cities</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="what-you-get">
+    <div class="wrap">
+      <div class="section-head offer-head">
+        <div class="kicker">What you get</div>
+        <h2>For people who want more than a quick scroll.</h2>
+        <p class="lede">Whether you have five minutes with your morning coffee or a week in Florence, start here.</p>
+      </div>
+      <div class="offer-grid">
+        <article>
+          <div class="num">01</div>
+          <h3>10 City Guides</h3>
+          <p>Rome, Florence, Paris, Kyoto, and six more — with 3-, 5-, and 7-day walking routes built around what truly deserves your time.</p>
+        </article>
+        <article>
+          <div class="num">02</div>
+          <h3>Today’s Masterpiece</h3>
+          <p>One great painting or sculpture each day, with a quiet clue that helps you see what most museum crowds walk right past.</p>
+        </article>
+        <article>
+          <div class="num">03</div>
+          <h3>Ask the Guide</h3>
+          <p>Your cultural and travel companion for art, history, and real city advice — 3 questions a day free, 30 on Paid, unlimited for Founding.</p>
+        </article>
+        <article>
+          <div class="num">04</div>
+          <h3>Films, Essays & News</h3>
+          <p>Short films from Culture Explorer Studios, occasional essays on Free and weekly articles on Paid, and the heritage stories worth following this week.</p>
+        </article>
+        <article>
+          <div class="num">05</div>
+          <h3>Book Club & Community</h3>
+          <p>Read the great books with thoughtful readers. Free subscribers get occasional access to select chats; Paid and Founding members get all four communities.</p>
+        </article>
+        <article>
+          <div class="num">06</div>
+          <h3>Dining Concierge</h3>
+          <p>Skip the tourist traps. Paid and Founding members get personal help booking memorable tables in every city we cover.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="masterpiece" id="masterpiece">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Today's Masterpiece</div>
+        <h2>Before you read the plaque, look closely.</h2>
+        <p class="lede">Take sixty quiet seconds with today’s work. Notice what pulls your eye first, then tap to see a detail most people miss.</p>
+      </div>
+      <div class="masterpiece-layout">
+        <figure class="masterpiece-art">
+          <img src={work.image} alt={`${work.artist}, ${work.title}`} style={`object-position:${work.focus}`} />
+        </figure>
+        <div class="masterpiece-panel">
+          <div class="meta">{work.artist} · {work.year}</div>
+          <h3>{work.title}</h3>
+          <p>{work.blurb}</p>
+          <button class="btn" type="button" data-reveal-look>Show me what to look for</button>
+          <div class="look-reveal" data-look-reveal hidden>
+            <p class="look-prompt">{work.prompt}</p>
+            <p class="muted">{work.detail}</p>
+          </div>
+          <p class="masterpiece-cta">
+            <a class="btn btn-green" href="/see">Open the full looking experience</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journeys" id="city-guides">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Cultural Journeys</div>
+        <h2>Walk ten great cities like you actually know them.</h2>
+        <p class="lede">Skip the rushed checklist. Each guide maps out 3, 5, or 7 unhurried days of art, architecture, neighborhood walks, and places worth lingering.</p>
+      </div>
+      <div class="badge-row">
+        <span>10 Cities</span>
+        <span>3 / 5 / 7-Day Tours</span>
+        <span>Interactive Maps</span>
+      </div>
+      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the ten Culture Explorer cities"></div>
+      <div class="city-grid" data-city-grid>
+        {OPEN_CITIES.map((city) => (
+          <a class="card" href={`/cities/${city.slug}/tour/`} data-city={city.slug} hidden={!fallbackCitySlugs.has(city.slug)}>
+            <div class="media wide">
+              <img src={city.image} alt={city.name} style={`object-position:${city.focus}`} />
+            </div>
+            <div class="body">
+              <div class="meta">{city.kicker}</div>
+              <h3>{city.name}</h3>
+              <p>{city.blurb}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <script is:inline>
+        (function () {
+          var grid = document.querySelector("[data-city-grid]");
+          if (!grid) return;
+          var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-city]"));
+          if (cards.length < 4) return;
+          for (var i = cards.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var swap = cards[i];
+            cards[i] = cards[j];
+            cards[j] = swap;
+          }
+          cards.forEach(function (card, index) {
+            card.hidden = index >= 4;
+            grid.appendChild(card);
+          });
+        })();
+      </script>
+      <p class="section-cta">
+        <a class="btn" href="/journeys">See all 10 city guides</a>
+      </p>
+      <p class="quiet-note">Want help with dinner? Paid and Founding members get our personal dining concierge in every city.</p>
+    </div>
+  </section>
+
+  <section class="guide-section" id="ask-the-guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Ask the Guide</div>
+        <h2>Curious about a painting, a city, or where to eat?</h2>
+        <p class="lede">Think of it as a well-traveled friend who knows art history, hidden neighborhoods, and where to eat near the museum. Tap a question to try it right now.</p>
+      </div>
+      <form class="guide-bar" data-guide-form>
+        <label class="sr-only" for="guide-prompt">Ask the Guide</label>
+        <input id="guide-prompt" name="q" type="text" placeholder="Ask about a painting, a city, or a table worth booking" />
+        <button class="btn btn-green" type="submit">Ask</button>
+      </form>
+      <div class="chip-row" data-guide-chips>
+        <button class="chip" type="button" data-guide-chip="Plan 3 unhurried days in Florence">Plan 3 unhurried days in Florence</button>
+        <button class="chip" type="button" data-guide-chip="What's the hidden story in today's painting?">What’s the hidden story in today’s painting?</button>
+        <button class="chip" type="button" data-guide-chip="Where should I eat near the Uffizi?">Where should I eat near the Uffizi?</button>
+      </div>
+      <div class="guide-slot">
+        <div
+          data-ce-guide
+          data-worker-url="https://ce-work-guide.misty-wind-15e1.workers.dev"
+          data-subscribe-url="https://thecultureexplorer.substack.com/subscribe"
+          data-work={guideWork}
+        ></div>
+        <link rel="stylesheet" href="/guide/work-guide.css" />
+        <script type="module" src="/guide/work-guide.js"></script>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial" id="films-essays">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Films, essays, and news</div>
+        <h2>Latest Films, Essays & Art & Culture News</h2>
+        <p class="lede">Short films and essays on the art, books, and traditions that still shape how we live.</p>
+      </div>
+      <div class="filters" data-pillar-filters>
+        <button class="chip is-on" type="button" data-pillar="all">All</button>
+        <button class="chip" type="button" data-pillar="art">Art</button>
+        <button class="chip" type="button" data-pillar="architecture">Architecture</button>
+        <button class="chip" type="button" data-pillar="travel">Travel</button>
+        <button class="chip" type="button" data-pillar="literature">Literature</button>
+        <button class="chip" type="button" data-pillar="philosophy">Philosophy</button>
+      </div>
+      <div class:list={["studio-top", video && "has-film"]}>
+        {video && (
+          <article class="card film-card" data-pillars={filmPillars.join(" ")}>
+            <div class="film-frame">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="body">
+              <div class="meta">Culture Explorer Studios{video.date ? ` · ${video.date}` : ""}</div>
+              <h3>{video.title}</h3>
+              {video.summary && <p>{video.summary}</p>}
+              <p class="film-links">
+                <a class="text-link" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch on YouTube</a>
+                <a class="text-link" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Visit the Studios</a>
+              </p>
+            </div>
+          </article>
+        )}
+        {spotlightEssays.length > 0 && (
+          <div class="spotlight-essays">
+            {spotlightEssays.map((post) => (
+              <a class="card" href={post.href} target="_blank" rel="noopener" data-essay-fixed data-pillars={post.pillars.join(" ")}>
+                <div class="media wide">
+                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+                <div class="body">
+                  <div class="meta">{post.label} · {post.date}</div>
+                  <h3>{post.title}</h3>
+                  {post.subtitle && <p>{post.subtitle}</p>}
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {rowEssays.length > 0 && (
+        <div class:list={["essay-row", `essay-count-${rowEssays.length}`]}>
+          {rowEssays.map((post) => (
+            <a
+              class="card"
+              href={post.href}
+              target="_blank"
+              rel="noopener"
+              data-pillars={post.pillars.join(" ")}
+              data-essay-fixed={post.label !== "Popular" ? "" : undefined}
+              data-essay-popular={post.label === "Popular" ? "" : undefined}
+            >
+              <div class="media wide">
+                <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <div class="body">
+                <div class="meta">{post.label} · {post.date}</div>
+                <h3>{post.title}</h3>
+                {post.subtitle && <p data-essay-hook>{post.subtitle}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+      {popularEssays.length >= 2 && (
+        <script is:inline define:vars={{ popularEssays }}>
+          (function () {
+            var cards = document.querySelectorAll("[data-essay-popular]");
+            if (!cards.length || !popularEssays.length) return;
+            var used = {};
+            document.querySelectorAll("[data-essay-fixed]").forEach(function (card) {
+              if (card.href) used[card.href] = true;
+            });
+            var pool = popularEssays.filter(function (post) { return post.href && !used[post.href]; });
+            for (var n = pool.length - 1; n > 0; n--) {
+              var swapAt = Math.floor(Math.random() * (n + 1));
+              var held = pool[n];
+              pool[n] = pool[swapAt];
+              pool[swapAt] = held;
+            }
+            for (var i = 0; i < cards.length && i < pool.length; i++) {
+              var post = pool[i];
+              var card = cards[i];
+              card.href = post.href;
+              card.setAttribute("data-pillars", (post.pillars || []).join(" "));
+              var img = card.querySelector("img");
+              if (img) {
+                img.src = post.image;
+                img.alt = post.title;
+              }
+              var meta = card.querySelector(".meta");
+              if (meta) meta.textContent = "Popular · " + post.date;
+              var heading = card.querySelector("h3");
+              if (heading) heading.textContent = post.title;
+              var hook = card.querySelector("[data-essay-hook]");
+              if (post.subtitle) {
+                if (!hook) {
+                  hook = document.createElement("p");
+                  hook.setAttribute("data-essay-hook", "");
+                  card.querySelector(".body").appendChild(hook);
+                }
+                hook.textContent = post.subtitle;
+              } else if (hook) {
+                hook.remove();
+              }
+            }
+          })();
+        </script>
+      )}
+      <p class="section-cta">
+        <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Read the essays</a>
+        <a class="btn" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Visit the Studios</a>
+      </p>
+    </div>
+  </section>
+
+  {homepageNews.length > 0 && (
+    <section class="news-section" id="art-culture-news">
+      <div class="wrap">
+        <div class="section-head news-head">
+          <div>
+            <div class="kicker">Art & Culture News</div>
+            <h2>What is worth noticing now.</h2>
+            <p class="lede">The discoveries, restorations, and heritage stories worth five minutes of your week.</p>
+          </div>
+          <a class="text-link news-archive-link" href="/news">Previous news →</a>
+        </div>
+        <div class:list={["news-grid", `news-count-${newsCount}`]}>
+          {homepageNews.map((item) => (
+            <article class="card">
+              <a class="media wide" href={item.href} target="_blank" rel="noopener">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </a>
+              <div class="body">
+                <div class="meta">{item.source} · {item.date}</div>
+                <h3>{item.title}</h3>
+                <a class="text-link" href={item.href} target="_blank" rel="noopener">Read the original →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="section-cta">
+          <a class="btn" href="/news">View previous news</a>
+        </p>
+      </div>
+    </section>
   )}
-  <Fragment slot="end" set:html={tail} />
+
+  <section class="community-home" id="community">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The Culture Explorer Community</div>
+        <h2>Great books and great art are better with good company.</h2>
+        <p class="lede">Four member chats are waiting: The Explorer’s Journal, The Beauty Debate, Culture Explorer Studios, and the Book Club.</p>
+      </div>
+      <div class="community-grid">
+        <article class="card">
+          <div class="media wide">
+            <img src="/images/libraries/congress.jpg" alt="Library of Congress" />
+          </div>
+          <div class="body">
+            <div class="meta">Book Club</div>
+            <h3>Read across civilizations</h3>
+            <p>Read Plato beside Confucius, Augustine beside Al-Ghazali, and Dostoevsky beside Ibn Khaldun — one shared book at a time.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media wide">
+            <img src="/images/libraries/admont.jpg" alt="Admont Abbey Library" />
+          </div>
+          <div class="body">
+            <div class="meta">Member Discussions</div>
+            <h3>Talk about what moves you</h3>
+            <p>Share a painting that stopped you cold, a street you fell in love with, or a passage you couldn’t put down.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media wide">
+            <img src="/images/libraries/wiblingen.jpg" alt="Wiblingen Abbey library" />
+          </div>
+          <div class="body">
+            <div class="meta">Member Benefits</div>
+            <h3>A calmer corner of the internet</h3>
+            <p>Thoughtful people trading real cultural perspectives, travel finds, and honest questions — with zero noise.</p>
+          </div>
+        </article>
+      </div>
+      <p class="section-cta">
+        <a class="btn" href="/community">Enter the community</a>
+      </p>
+      <p class="quiet-note">Free subscribers get occasional access to select chats; Paid and Founding members get full access to all four communities.</p>
+    </div>
+  </section>
+
+  <section class="conviction" id="conviction">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Our Conviction</div>
+        <h2>Culture is what a people chooses to honor.</h2>
+        <p class="lede">The things that last — a fresco, a courtyard, a line of verse — weren’t made for experts. They were made to stop an ordinary person in their tracks and remind them what human hands can build.</p>
+      </div>
+      <div class="triad">
+        <article>
+          <div class="num">01</div>
+          <h3>Beauty forms judgment</h3>
+          <p>Great art teaches us to distinguish immediate pleasure from lasting worth. Sustained attention forms taste, shaping our judgment about what deserves admiration, care, and preservation.</p>
+        </article>
+        <article>
+          <div class="num">02</div>
+          <h3>Tradition guards memory</h3>
+          <p>Inheritance survives through practice. Each generation must understand what it received, repair what time has damaged, and carry its meaning forward.</p>
+        </article>
+        <article>
+          <div class="num">03</div>
+          <h3>Beauty is worth the cost</h3>
+          <p>A civilization shows faith in its future by creating works of beauty for generations it will never meet. Decline begins when immediate cost outweighs lasting worth.</p>
+        </article>
+      </div>
+      <blockquote class="scruton">
+        <p>“Beauty can be consoling, disturbing, sacred, profane; it can be exhilarating, appealing, inspiring, chilling. It can affect us in an unlimited variety of ways. Yet it is never viewed with indifference: beauty demands to be noticed; it speaks to us directly like the voice of an intimate friend. If there are people who are indifferent to beauty, then it is surely because they do not perceive it.”</p>
+        <cite>Roger Scruton, Beauty, A Short Introduction</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="member" id="become-a-member">
+    <div class="wrap">
+      <div class="section-head member-head">
+        <div class="kicker">Become a Member</div>
+        <h2>Start free. Go deeper when you’re ready.</h2>
+        <p class="lede">Start free with occasional essays and Today’s Masterpiece — or unlock weekly articles, the full archive, all ten city guides, all four member communities, and our personal dining concierge with a Paid or Founding Culture Explorer newsletter subscription.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="tier">
+          <div class="kicker">Free</div>
+          <h3>Start with a daily moment of beauty</h3>
+          <ul>
+            <li>Occasional newsletter articles</li>
+            <li>Today’s Masterpiece, every day</li>
+            <li>Previews of all 10 city guides</li>
+            <li>3 Ask the Guide questions per day</li>
+            <li>Occasional access to select subscriber chats and community threads</li>
+          </ul>
+          <a class="btn" href={subscribeFree} target="_blank" rel="noopener">Start Free</a>
+        </article>
+        <article class="tier tier-paid">
+          <div class="kicker">Paid</div>
+          <h3>The complete guide, community, and concierge</h3>
+          <ul>
+            <li>Weekly articles and the complete essay archive</li>
+            <li>Full access to all four existing member communities (including Book Club)</li>
+            <li>Full access to all 10 city guides with 3-, 5-, and 7-day mapped routes</li>
+            <li>30 Ask the Guide questions per day</li>
+            <li>Personal Dining Booking Concierge in every city</li>
+          </ul>
+          <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Join as a Paid Member</a>
+        </article>
+        <article class="tier">
+          <div class="kicker">Founding</div>
+          <h3>For patrons who want priority concierge and unlimited access</h3>
+          <ul>
+            <li>Everything in Paid</li>
+            <li>Unlimited Ask the Guide questions</li>
+            <li>Priority and expanded Dining Booking Concierge</li>
+            <li>Direct-access support for Culture Explorer Studios</li>
+          </ul>
+          <a class="btn" href={subscribePaid} target="_blank" rel="noopener">Become a Founding Member</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="end">
+    <script is:inline>
+      (function () {
+        var slides = [
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/98725cb67705c74199ca8585d17ac37064049d76-960x1280.png", alt:"Cellini’s Perseus, Piazza della Signoria", place:"Piazza della Signoria", focus:"center 18%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/5f27401ed2f48153c7947730e94d439160671979-1800x1200.jpg", alt:"St. Peter’s Basilica above the Tiber, Rome", place:"St. Peter’s, Rome", focus:"76% 32%", tone:"dark"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/713752c58ef1268c8ce4e29ce4ed23950c88fd04-1280x857.png", alt:"Brunelleschi’s dome of Florence Cathedral", place:"Florence Cathedral, Florence", focus:"74% 28%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/934e2f213beed41600dccaeb0c60e2721f12ea44-1800x1197.jpg", alt:"The Eiffel Tower above the Seine, Paris", place:"The Eiffel Tower, Paris", focus:"70% 22%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/9ee33b2a7223d9abe811a6cd352d0fda481e6483-1280x853.png", alt:"The stained glass of Sainte-Chapelle, Paris", place:"Sainte-Chapelle, Paris", focus:"center 32%", tone:"dark"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/5c4be59d7d49078b8c2240578f64c1ca8cc5674f-1800x1200.jpg", alt:"Santa Maria della Salute on the Grand Canal, Venice", place:"Grand Canal, Venice", focus:"64% 30%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/69e1f1779ad2108ed3588a1bfbfca4e4711e6afc-1280x883.jpg", alt:"Kinkaku, the Golden Pavilion, Kyoto", place:"Kinkaku-ji, Kyoto", focus:"center 36%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/7f15750e206c4797c76eb5c735274e868189a9c9-1400x977.jpg", alt:"Palace of Westminster and Elizabeth Tower, London", place:"Westminster, London", focus:"72% 8%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/45a9f1bf625afbc458e3ec8c6a76a07bb320392d-1400x928.jpg", alt:"The dome of St. Paul’s Cathedral, London", place:"St. Paul’s Cathedral, London", focus:"center 28%", tone:"dark"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/39db3b7b2f76facce544a076c1f0bffea886a5dd-1023x628.jpg", alt:"Hagia Sophia, Istanbul", place:"Hagia Sophia, Istanbul", focus:"center 34%"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/e2a3525718326696e585da8ec44552d6828d833e-1023x725.jpg", alt:"The celestial ceiling of Grand Central Terminal, New York", place:"Grand Central Terminal, New York", focus:"18% 24%", tone:"dark"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/8105882d1b873470036db4e99857371ab2b24fa0-1024x818.jpg", alt:"The Rose Main Reading Room, New York Public Library", place:"The Rose Main Reading Room, New York", focus:"center 38%", tone:"dark"},
+          {src:"https://cdn.sanity.io/images/s9zhmx70/production/8fd7e072a3ac6cf0d57d7d91db77241f612a52f9-1024x742.jpg", alt:"J. M. W. Turner, The Fighting Temeraire", place:"The National Gallery, London", focus:"16% 50%"}
+        ];
+        var params = new URLSearchParams(location.search);
+        var forced = params.get("hero");
+        var index;
+        if (forced !== null && /^\d+$/.test(forced)) {
+          index = Number(forced) % slides.length;
+        } else {
+          var now = new Date();
+          var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+          index = day % slides.length;
+        }
+        var slide = slides[index];
+        var hero = document.querySelector(".hero");
+        var img = document.querySelector(".hero img");
+        var pill = document.querySelector(".hero-pill");
+        if (hero && slide) {
+          if (slide.tone) hero.setAttribute("data-tone", slide.tone);
+          else hero.removeAttribute("data-tone");
+        }
+        if (img && slide) {
+          img.src = slide.src;
+          img.alt = slide.alt;
+          img.style.objectPosition = slide.focus;
+        }
+        if (pill && slide) pill.textContent = "Today · " + slide.place;
+      })();
+    </script>
+    <script is:inline>
+      document.querySelector("[data-reveal-look]")?.addEventListener("click", function () {
+        var panel = document.querySelector("[data-look-reveal]");
+        if (!panel) return;
+        panel.hidden = false;
+        this.hidden = true;
+      });
+      document.querySelectorAll("[data-embed]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          var frame = document.createElement("iframe");
+          frame.src = link.getAttribute("data-embed");
+          frame.title = link.querySelector("img")?.alt || "Video";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          link.replaceWith(frame);
+        });
+      });
+      document.querySelectorAll("[data-pillar-filters] .chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var pillar = chip.getAttribute("data-pillar");
+          document.querySelectorAll("[data-pillar-filters] .chip").forEach(function (other) {
+            other.classList.toggle("is-on", other === chip);
+          });
+          document.querySelectorAll("#films-essays [data-pillars]").forEach(function (card) {
+            var tags = (card.getAttribute("data-pillars") || "").split(/\s+/);
+            card.hidden = pillar !== "all" && tags.indexOf(pillar) === -1;
+          });
+        });
+      });
+      function queueGuideQuestion(question) {
+        var value = String(question || "").trim();
+        if (!value) return;
+        sessionStorage.setItem("ce_home_guide_q", value);
+        var mount = document.querySelector("[data-ce-guide]");
+        var area = mount && mount.querySelector("textarea[name='q']");
+        if (area) {
+          area.value = value;
+          area.form && area.form.requestSubmit();
+          sessionStorage.removeItem("ce_home_guide_q");
+          return;
+        }
+        var email = mount && mount.querySelector("#ce-email");
+        if (email) email.focus();
+        mount && mount.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      document.querySelector("[data-guide-form]")?.addEventListener("submit", function (event) {
+        event.preventDefault();
+        queueGuideQuestion(document.getElementById("guide-prompt")?.value);
+      });
+      document.querySelectorAll("[data-guide-chip]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var question = chip.getAttribute("data-guide-chip") || "";
+          var input = document.getElementById("guide-prompt");
+          if (input) input.value = question;
+          queueGuideQuestion(question);
+        });
+      });
+      setInterval(function () {
+        var pending = sessionStorage.getItem("ce_home_guide_q");
+        if (!pending) return;
+        var mount = document.querySelector("[data-ce-guide]");
+        var area = mount && mount.querySelector("textarea[name='q']");
+        if (!area) return;
+        area.value = pending;
+        area.form && area.form.requestSubmit();
+        sessionStorage.removeItem("ce_home_guide_q");
+      }, 700);
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js" crossorigin=""></script>
+    <script is:inline define:vars={{ pins: OPEN_CITIES.map((city) => ({ name: city.name, lat: city.lat, lon: city.lon, href: `/cities/${city.slug}/tour/` })) }}>
+      (function () {
+        var el = document.getElementById("home-journeys-map");
+        if (!el || !window.L) return;
+        var map = L.map(el, {
+          scrollWheelZoom: false,
+          dragging: true,
+          minZoom: 1,
+          maxZoom: 8,
+          worldCopyJump: false,
+        });
+        var world = L.latLngBounds(pins.map(function (p) { return [p.lat, p.lon]; }));
+        map.fitBounds(world.pad(0.28), { padding: [28, 28], maxZoom: 2, animate: false });
+        L.maplibreGL({
+          style: "/maps/english-positron.json",
+          attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+        }).addTo(map);
+        pins.forEach(function (p) {
+          var pin = L.marker([p.lat, p.lon]).addTo(map);
+          pin.bindPopup("<strong>" + p.name + "</strong><br><a href='" + p.href + "'>Open the city tour</a>");
+          pin.on("click", function () { window.location.href = p.href; });
+        });
+        setTimeout(function () {
+          map.invalidateSize();
+          map.fitBounds(world.pad(0.28), { padding: [28, 28], maxZoom: 2, animate: false });
+        }, 250);
+      })();
+    </script>
+  </Fragment>
+
+  <style>
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+    .offer { padding-top: 4.4rem; padding-bottom: 4.6rem; background: var(--cream); }
+    .offer-head, .member-head { max-width: 44rem; margin-left: auto; margin-right: auto; text-align: center; }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .offer-grid article {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.45rem 1.3rem 1.5rem;
+      min-height: 100%;
+    }
+    .offer-grid h3 { margin: 0.35rem 0 0.55rem; font-size: clamp(1.35rem, 2vw, 1.7rem); }
+    .offer-grid p { margin: 0; color: var(--ink-2); }
+    .masterpiece-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .masterpiece-art {
+      margin: 0;
+      background: #1a1510;
+      border: 1px solid var(--rule);
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+    .masterpiece-art img {
+      width: 100%;
+      height: 100%;
+      max-height: 640px;
+      object-fit: contain;
+      object-position: center center;
+    }
+    .masterpiece-panel {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 2rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .masterpiece-panel h3 { margin: 0.35rem 0 0.8rem; }
+    .masterpiece-panel .btn { align-self: flex-start; }
+    .look-reveal {
+      margin-top: 1.2rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .look-prompt { font-size: 1.15rem; color: var(--ink); }
+    .masterpiece-cta { margin-top: auto; padding-top: 1.4rem; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: -0.6rem 0 1.5rem;
+    }
+    .badge-row span {
+      border: 1px solid var(--rule);
+      background: var(--cream);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze-d);
+    }
+    .home-map {
+      height: min(420px, 62vh);
+      border: 1px solid var(--rule);
+      margin-bottom: 1.6rem;
+    }
+    .city-grid, .community-grid, .editorial-grid, .news-grid, .tier-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .community-grid, .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .studio-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .studio-top:not(.has-film) { grid-template-columns: 1fr; }
+    .film-card { height: 100%; }
+    .film-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111;
+    }
+    .film-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .spotlight-essays {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+    .spotlight-essays .card {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      min-width: 0;
+      min-height: 0;
+    }
+    .spotlight-essays .card .media.wide {
+      aspect-ratio: auto;
+      width: 112px;
+      height: 100%;
+      min-height: 96px;
+      overflow: hidden;
+    }
+    .essay-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .essay-row.essay-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .essay-row.essay-count-1 { grid-template-columns: minmax(0, 1fr); }
+    .essay-row .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+    .essay-row .card .media.wide {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      height: auto;
+    }
+    .spotlight-essays h3,
+    .essay-row h3 {
+      flex: none;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .spotlight-essays .body,
+    .essay-row .body { min-width: 0; }
+    .spotlight-essays p,
+    .essay-row p { overflow-wrap: break-word; }
+    .film-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      margin: 0.2rem 0 0;
+    }
+    .film-links .text-link { margin-top: 0.6rem; }
+    .popular-essays .body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .popular-essays h3 { flex: 1; }
+    .popular-essays .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .editorial-grid .is-lead { grid-column: 1 / -1; }
+    .editorial-grid .is-lead .now-thumb { aspect-ratio: 16 / 9; }
+    #what-you-get, #masterpiece, #city-guides, #ask-the-guide, #films-essays, #art-culture-news, #community, #conviction, #become-a-member {
+      scroll-margin-top: 5.5rem;
+    }
+    .news-grid.news-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .news-grid.news-count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .news-grid.news-count-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .news-grid.news-count-5 .card:nth-child(-n+3) { grid-column: span 2; }
+    .news-grid.news-count-5 .card:nth-child(n+4) { grid-column: span 3; }
+    .news-grid.news-count-1,
+    .news-grid.news-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .city-grid .card, .community-grid .card, .editorial-grid .card, .news-grid .card, .film-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .city-grid .body, .community-grid .body, .editorial-grid .body, .news-grid .body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .city-grid h3, .news-grid h3, .editorial-grid h3 { flex: 1; }
+    .news-grid .media img, .editorial-grid .media img, .community-grid .media img, .city-grid .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .editorial-grid .film-card .now-thumb img {
+      object-fit: contain;
+      object-position: center center;
+      background: #111;
+    }
+    .section-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.8rem 0 0;
+    }
+    .quiet-note {
+      text-align: center;
+      color: var(--ink-3);
+      margin: 1rem auto 0;
+      max-width: 46rem;
+    }
+    .guide-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .guide-bar input {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 0.9rem 1rem;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.4rem; }
+    .guide-slot .ce-guide { max-width: none; }
+    .news-head {
+      max-width: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 1.2rem;
+      align-items: end;
+    }
+    .news-archive-link { white-space: nowrap; margin-bottom: 0.4rem; }
+    .text-link {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze-d);
+    }
+    .film-card .now-thumb { position: relative; aspect-ratio: 16 / 9; display: block; }
+    .play {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(22, 17, 12, 0.58);
+      border: 1px solid rgba(244, 234, 216, 0.45);
+    }
+    .play::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      border-style: solid;
+      border-width: 8px 0 8px 12px;
+      border-color: transparent transparent transparent #f4ead8;
+    }
+    .film-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+    }
+    .conviction .section-head { max-width: 44rem; }
+    .scruton {
+      margin: 2.4rem auto 0;
+      max-width: 46rem;
+      text-align: center;
+    }
+    .scruton p {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.35;
+      font-style: italic;
+    }
+    .scruton cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-d);
+    }
+    .tier {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 1.7rem 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .tier-paid { background: #efe4cf; }
+    .tier h3 { margin: 0.4rem 0 1rem; }
+    .tier ul { margin: 0 0 1.4rem; padding-left: 1.1rem; color: var(--ink-2); flex: 1; }
+    .tier li { margin-bottom: 0.45rem; }
+    .tier .btn { align-self: flex-start; }
+    .hero { min-height: 92vh; }
+    @media (max-width: 1100px) {
+      .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .offer-grid, .masterpiece-layout, .community-grid, .editorial-grid, .studio-top,
+      .essay-row, .essay-row.essay-count-2, .tier-grid,
+      .news-grid.news-count-3, .news-grid.news-count-4, .news-grid.news-count-5,
+      .news-grid.news-count-1, .news-grid.news-count-2, .city-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-grid.news-count-5 .card:nth-child(-n+3),
+      .news-grid.news-count-5 .card:nth-child(n+4) { grid-column: auto; }
+      .masterpiece-art { min-height: 360px; }
+      .guide-bar { grid-template-columns: 1fr; }
+      .news-head { flex-direction: column; align-items: flex-start; }
+      .spotlight-essays { grid-template-rows: none; }
+      .spotlight-essays .card { grid-template-columns: 1fr; }
+      .spotlight-essays .card .media.wide {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+      }
+      .hero { min-height: 88vh; }
+    }
+  </style>
 </BaseLayout>
