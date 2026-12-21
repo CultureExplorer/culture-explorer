@@ -1,3 +1,5 @@
+import popularFallback from "../data/popular-essays.json"
+
 export type NewsletterPost = {
   title: string
   href: string
@@ -84,8 +86,8 @@ function publicPost(post: Record<string, unknown>): RawPost | null {
   }
 }
 
-async function archive(sort: "new" | "top"): Promise<RawPost[] | null> {
-  const text = await getText(`${ARCHIVE}?sort=${sort}&limit=20`, "application/json")
+async function archive(sort: "new" | "top", limit = 20): Promise<RawPost[] | null> {
+  const text = await getText(`${ARCHIVE}?sort=${sort}&limit=${limit}`, "application/json")
   if (!text) return null
   try {
     const data = JSON.parse(text) as { posts?: Record<string, unknown>[] }
@@ -166,6 +168,18 @@ export async function loadNewsletter(): Promise<NewsletterPost[]> {
   }
   if (chosen.length < 3 || popularPicks.length < 2) return []
   return [...chosen.map((post) => toCard(post, false)), ...popularPicks.map((post) => toCard(post, true))]
+}
+
+export async function loadPopularEssays(limit = 10): Promise<NewsletterPost[]> {
+  const top = await archive("top", limit)
+  if (top && top.length >= 2) return top.slice(0, limit).map((post) => toCard(post, true))
+  return popularFallback.slice(0, limit).map((post) => toCard({
+    title: post.title,
+    href: post.href,
+    time: Date.parse(post.date) || Date.now(),
+    image: post.image,
+    subtitle: post.subtitle,
+  }, true))
 }
 
 export async function loadRecentEssays(limit = 8): Promise<NewsletterPost[]> {
