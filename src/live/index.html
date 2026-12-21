@@ -2,17 +2,17 @@
 (function () {
   var slides = [
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/98725cb67705c74199ca8585d17ac37064049d76-960x1280.png", alt:"Cellini’s Perseus, Piazza della Signoria", place:"Piazza della Signoria", focus:"center 20%"},
-    {src:"https://cdn.sanity.io/images/s9zhmx70/production/5f27401ed2f48153c7947730e94d439160671979-1800x1200.jpg", alt:"St. Peter’s Basilica above the Tiber, Rome", place:"St. Peter’s, Rome", focus:"76% 32%"},
+    {src:"https://cdn.sanity.io/images/s9zhmx70/production/5f27401ed2f48153c7947730e94d439160671979-1800x1200.jpg", alt:"St. Peter’s Basilica above the Tiber, Rome", place:"St. Peter’s, Rome", focus:"76% 32%", tone:"dark"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/713752c58ef1268c8ce4e29ce4ed23950c88fd04-1280x857.png", alt:"Brunelleschi’s dome of Florence Cathedral", place:"Florence Cathedral, Florence", focus:"74% 28%"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/934e2f213beed41600dccaeb0c60e2721f12ea44-1800x1197.jpg", alt:"The Eiffel Tower above the Seine, Paris", place:"The Eiffel Tower, Paris", focus:"70% 22%"},
-    {src:"https://cdn.sanity.io/images/s9zhmx70/production/9ee33b2a7223d9abe811a6cd352d0fda481e6483-1280x853.png", alt:"The stained glass of Sainte-Chapelle, Paris", place:"Sainte-Chapelle, Paris", focus:"center 32%"},
+    {src:"https://cdn.sanity.io/images/s9zhmx70/production/9ee33b2a7223d9abe811a6cd352d0fda481e6483-1280x853.png", alt:"The stained glass of Sainte-Chapelle, Paris", place:"Sainte-Chapelle, Paris", focus:"center 32%", tone:"dark"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/5c4be59d7d49078b8c2240578f64c1ca8cc5674f-1800x1200.jpg", alt:"Santa Maria della Salute on the Grand Canal, Venice", place:"Grand Canal, Venice", focus:"64% 30%"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/69e1f1779ad2108ed3588a1bfbfca4e4711e6afc-1280x883.jpg", alt:"Kinkaku, the Golden Pavilion, Kyoto", place:"Kinkaku-ji, Kyoto", focus:"center 36%"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/7f15750e206c4797c76eb5c735274e868189a9c9-1400x977.jpg", alt:"Palace of Westminster and Elizabeth Tower, London", place:"Westminster, London", focus:"72% 8%"},
-    {src:"https://cdn.sanity.io/images/s9zhmx70/production/45a9f1bf625afbc458e3ec8c6a76a07bb320392d-1400x928.jpg", alt:"The dome of St. Paul’s Cathedral, London", place:"St. Paul’s Cathedral, London", focus:"center 28%"},
+    {src:"https://cdn.sanity.io/images/s9zhmx70/production/45a9f1bf625afbc458e3ec8c6a76a07bb320392d-1400x928.jpg", alt:"The dome of St. Paul’s Cathedral, London", place:"St. Paul’s Cathedral, London", focus:"center 28%", tone:"dark"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/39db3b7b2f76facce544a076c1f0bffea886a5dd-1023x628.jpg", alt:"Hagia Sophia, Istanbul", place:"Hagia Sophia, Istanbul", focus:"center 34%"},
-    {src:"https://cdn.sanity.io/images/s9zhmx70/production/e2a3525718326696e585da8ec44552d6828d833e-1023x725.jpg", alt:"The celestial ceiling of Grand Central Terminal, New York", place:"Grand Central Terminal, New York", focus:"18% 24%"},
-    {src:"https://cdn.sanity.io/images/s9zhmx70/production/8105882d1b873470036db4e99857371ab2b24fa0-1024x818.jpg", alt:"The Rose Main Reading Room, New York Public Library", place:"The Rose Main Reading Room, New York", focus:"center 38%"},
+    {src:"https://cdn.sanity.io/images/s9zhmx70/production/e2a3525718326696e585da8ec44552d6828d833e-1023x725.jpg", alt:"The celestial ceiling of Grand Central Terminal, New York", place:"Grand Central Terminal, New York", focus:"18% 24%", tone:"dark"},
+    {src:"https://cdn.sanity.io/images/s9zhmx70/production/8105882d1b873470036db4e99857371ab2b24fa0-1024x818.jpg", alt:"The Rose Main Reading Room, New York Public Library", place:"The Rose Main Reading Room, New York", focus:"center 38%", tone:"dark"},
     {src:"https://cdn.sanity.io/images/s9zhmx70/production/8fd7e072a3ac6cf0d57d7d91db77241f612a52f9-1024x742.jpg", alt:"J. M. W. Turner, The Fighting Temeraire", place:"The National Gallery, London", focus:"16% 50%"}
   ];
   var params = new URLSearchParams(location.search);
@@ -26,8 +26,13 @@
     index = day % slides.length;
   }
   var slide = slides[index];
+  var hero = document.querySelector(".hero");
   var img = document.querySelector(".hero img");
   var pill = document.querySelector(".hero-pill");
+  if (hero && slide) {
+    if (slide.tone) hero.setAttribute("data-tone", slide.tone);
+    else hero.removeAttribute("data-tone");
+  }
   if (img && slide) {
     img.src = slide.src;
     img.alt = slide.alt;
