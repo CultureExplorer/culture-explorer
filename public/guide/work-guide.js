@@ -5,7 +5,6 @@
   const workerUrl = mount.dataset.workerUrl.replace(/\/$/, "");
   const subscribeUrl = mount.dataset.subscribeUrl;
   const bookingUrl = "https://ce-dining-bookings.culture-explorer-concierge.workers.dev/api/dining-request";
-  const upgradeUrl = "https://newsletter.thecultureexplorer.com/subscribe";
   function workFromMount() {
     try { return JSON.parse(mount.dataset.work || "{}"); }
     catch { return {}; }
@@ -200,7 +199,6 @@
       return `
         <div class="ce-book-lock">
           <p>Table booking concierge is included with Paid and Founding Substack subscriptions.</p>
-          <p class="ce-guide__hint"><a href="${upgradeUrl}" target="_blank" rel="noreferrer">Upgrade on Substack</a></p>
           <button type="button" class="ce-guide__ghost" data-mode="ask">Back to Ask the Guide</button>
         </div>`;
     }
