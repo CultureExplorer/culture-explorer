@@ -401,7 +401,14 @@ textarea.notes {
   .compare img { height: 36vh; }
 }
 
-.on-ground { padding-top: 1.4rem; scroll-margin-top: 5.5rem; }
+section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
+.tour-ask { padding-top: 3.6rem; padding-bottom: 3.2rem; }
+.on-ground {
+  padding-top: 3.2rem;
+  padding-bottom: 5.2rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 5.5rem;
+}
 .on-ground .section-head { max-width: 40rem; }
 .on-ground-groups {
   display: grid;
@@ -473,6 +480,9 @@ textarea.notes {
 .on-ground-note a:hover { border-bottom-color: var(--bronze); }
 
 @media (max-width: 900px) {
+  section:has(+ .tour-ask) { padding-bottom: 2.6rem; }
+  .tour-ask { padding-top: 2.6rem; padding-bottom: 2.3rem; }
+  .on-ground { padding-top: 2.3rem; padding-bottom: 3.2rem; }
   .on-ground-groups { grid-template-columns: 1fr; }
   .on-ground-list[data-count="4"] { grid-template-columns: 1fr; }
   .on-ground-list[data-count="4"] .on-ground-card:nth-child(odd) { border-right: 0; }
