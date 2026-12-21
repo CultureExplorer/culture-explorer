@@ -105,7 +105,7 @@
       mount.innerHTML = shell(
         isCityGuide() ? "Ask about this city" : "Discuss this work",
         isCityGuide()
-          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding members can also request table bookings."
+          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding Culture Explorer members can also request table bookings."
           : "Subscribers can talk through the work with a guide. Free members get 3 questions a day.",
         `
         <form data-step="email">
@@ -198,7 +198,7 @@
     if (!canBookTable(state.quota)) {
       return `
         <div class="ce-book-lock">
-          <p>Table booking concierge is included with Paid and Founding Substack subscriptions.</p>
+          <p>Table booking concierge is included with Paid and Founding Culture Explorer newsletter subscriptions.</p>
           <button type="button" class="ce-guide__ghost" data-mode="ask">Back to Ask the Guide</button>
         </div>`;
     }
@@ -224,7 +224,7 @@
     }).join("");
 
     return `
-      <p class="ce-book__intro">Paid &amp; Founding member concierge — tell us where you'd like to dine in ${escapeHtml(city)} and we'll book and confirm your table.</p>
+      <p class="ce-book__intro">Paid and Founding Culture Explorer members — tell us where you'd like to dine in ${escapeHtml(city)} and we'll book and confirm your table.</p>
       <form data-step="book" class="ce-book">
         <div>
           <label for="ce-book-name">Your name</label>
