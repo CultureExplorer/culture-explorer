@@ -351,6 +351,16 @@ textarea.notes {
 .unlock { display: none; }
 .unlock.is-open { display: block; }
 .locked-note { border: 1px dashed var(--rule); padding: 1rem; color: var(--ink-3); }
+.look-layout aside p:has([data-start]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.look-extend-status {
+  margin: 0.15rem 0 0.7rem;
+  color: var(--ink-2);
+}
 
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .compare figure { margin: 0; }
