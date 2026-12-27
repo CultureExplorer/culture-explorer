@@ -21,7 +21,7 @@
         link.setAttribute("title", label);
         link.setAttribute("aria-label", label);
         link.innerHTML = email
-          ? '<span class="nav-session__text">Logged in as </span>' +
+          ? '<span class="nav-session__text">Logged in as</span>' +
             '<span class="nav-session__email">' + escapeHtml(email) + "</span>"
           : '<span class="nav-session__text">Logged in</span>';
       } else {

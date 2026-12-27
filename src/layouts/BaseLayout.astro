@@ -123,6 +123,7 @@ const {
       max-width: 12.75rem;
       min-width: 0;
       justify-content: flex-start;
+      gap: 0.35rem;
       overflow: hidden;
     }
     .nav a.nav-session .nav-session__text {
@@ -140,8 +141,11 @@ const {
     }
     .foot-steps a[data-ce-signin].is-signed-in {
       max-width: 100%;
-      white-space: normal;
-      overflow-wrap: anywhere;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-transform: none;
+      letter-spacing: 0.04em;
       text-align: left;
     }
     .foot-steps {
