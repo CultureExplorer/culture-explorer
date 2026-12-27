@@ -2,7 +2,7 @@
 export const OPEN_THREE_DAY_TOUR_CITIES = ["london", "paris", "rome"] as const
 
 export const TOUR_WORKER_URL = "https://ce-work-guide.misty-wind-15e1.workers.dev"
-export const TOUR_SUBSCRIBE_URL = "https://thecultureexplorer.substack.com/subscribe"
+export const TOUR_SUBSCRIBE_URL = "https://newsletter.thecultureexplorer.com/subscribe"
 
 export type OpenThreeDayTourCity = (typeof OPEN_THREE_DAY_TOUR_CITIES)[number]
 

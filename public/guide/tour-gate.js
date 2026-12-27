@@ -9,7 +9,7 @@
   const TOKEN_KEY = "ce_guide_token";
   const EMAIL_KEY = "ce_guide_email";
   const workerUrl = String(mount.dataset.workerUrl || "").replace(/\/$/, "");
-  const subscribeUrl = mount.dataset.subscribeUrl || "https://thecultureexplorer.substack.com/subscribe";
+  const subscribeUrl = mount.dataset.subscribeUrl || "https://newsletter.thecultureexplorer.com/subscribe";
   const citySlug = String(mount.dataset.city || cityFromPath());
   const cityName = cityLabel(citySlug);
   const openThreeDay = parseOpenCities(mount.dataset.openThreeDay);
@@ -18,8 +18,8 @@
     ready: false,
     signedIn: false,
     paid: false,
-    email: sessionStorage.getItem(EMAIL_KEY) || "",
-    token: sessionStorage.getItem(TOKEN_KEY) || "",
+    email: readAuth(EMAIL_KEY),
+    token: readAuth(TOKEN_KEY),
     quota: null,
     days: currentDays(),
     step: "email",
@@ -46,6 +46,23 @@
     tabWrap.insertAdjacentElement("afterend", note);
     note.insertAdjacentElement("afterend", pending);
     pending.insertAdjacentElement("afterend", gate);
+  }
+
+  function readAuth(key) {
+    try { return sessionStorage.getItem(key) || localStorage.getItem(key) || ""; }
+    catch { return ""; }
+  }
+
+  function writeAuth(key, value) {
+    try {
+      if (value) {
+        sessionStorage.setItem(key, value);
+        localStorage.setItem(key, value);
+      } else {
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+      }
+    } catch {}
   }
 
   bindTabs();
@@ -196,7 +213,7 @@
         <div class="ce-tour-gate__actions">
           <a class="btn btn-green" href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">See subscription options</a>
         </div>
-        <p class="ce-tour-gate__status">Signed in as ${escapeHtml(state.email || "a free subscriber")}.</p>`;
+        <p class="ce-tour-gate__status">Logged in as ${escapeHtml(state.email || "a free subscriber")}.</p>`;
       return;
     }
 
@@ -277,7 +294,7 @@
         });
         if (verified.token) {
           state.token = verified.token;
-          sessionStorage.setItem(TOKEN_KEY, verified.token);
+          writeAuth(TOKEN_KEY, verified.token);
         }
         rememberEmail(verified.email || state.email);
         state.quota = verified.quota || null;
@@ -316,7 +333,7 @@
     const value = String(email || "").trim();
     if (!value) return;
     state.email = value;
-    sessionStorage.setItem(EMAIL_KEY, value);
+    writeAuth(EMAIL_KEY, value);
   }
 
   async function api(path, options) {
