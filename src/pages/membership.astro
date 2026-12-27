@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import MembershipMatrix from "../components/MembershipMatrix.astro"
+
+const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
+---
+<BaseLayout
+  title="Membership — Culture Explorer"
+  description="See what is open to everyone, what a free Culture Explorer newsletter subscription adds, and what Paid and Founding Culture Explorer newsletter subscriptions include. Sign in with your newsletter email."
+  canonical="https://thecultureexplorer.com/membership/"
+  active="membership"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker">Membership</div>
+      <h1>Know what is open, and how to sign in.</h1>
+      <p class="lede">Culture Explorer is a field guide first. Some of it is open to every visitor. A free newsletter subscription opens more. Paid and Founding Culture Explorer newsletter subscriptions open the longer walks, the archive, and the dining concierge.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head member-head">
+        <div class="kicker">What each circle includes</div>
+        <h2>The difference, before you subscribe.</h2>
+        <p class="lede">Read this once, then choose the pace that fits. You can start free and go deeper later.</p>
+      </div>
+      <MembershipMatrix />
+    </div>
+  </section>
+
+  <section id="sign-in" class="sign-in-band">
+    <div class="wrap-narrow">
+      <div class="kicker">Already a subscriber?</div>
+      <h2>Sign in with your Culture Explorer newsletter email.</h2>
+      <p class="lede">Use the same address that receives the newsletter. We will send a short code. After that you can ask the Guide, and keep your Inheritance with that email.</p>
+      <p id="member-status" class="muted"></p>
+      <form id="member-gate" class="member-form">
+        <label for="member-email">Newsletter email</label>
+        <input id="member-email" type="email" autocomplete="email" required placeholder="the email on your subscription" />
+        <button class="btn btn-green" type="submit">Send a code</button>
+      </form>
+      <form id="member-code" class="member-form" hidden>
+        <label for="member-code-input">Code from your email</label>
+        <input id="member-code-input" inputmode="numeric" maxlength="6" required placeholder="000000" />
+        <button class="btn btn-green" type="submit">Sign in</button>
+      </form>
+      <p class="quiet-note">Not subscribed yet? <a href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>.</p>
+    </div>
+  </section>
+
+  <Fragment slot="end">
+    <script is:inline src="/guide/ce-memory.js"></script>
+    <script is:inline>
+      (function () {
+        var status = document.getElementById("member-status");
+        var gate = document.getElementById("member-gate");
+        var codeForm = document.getElementById("member-code");
+        var emailInput = document.getElementById("member-email");
+        if (!window.ceMemory || !gate) return;
+        window.ceMemory.signedIn().then(function (session) {
+          if (!session) return;
+          status.textContent = "You are signed in as " + session.email + ".";
+          gate.hidden = true;
+        }).catch(function () {});
+        gate.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          status.textContent = "Sending a code…";
+          try {
+            var res = await window.ceMemory.requestCode(emailInput.value);
+            codeForm.hidden = false;
+            status.textContent = res.devCode ? ("Local test code: " + res.devCode) : "Check your email for the code.";
+          } catch (err) {
+            status.textContent = err.message;
+          }
+        });
+        codeForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          status.textContent = "Signing in…";
+          try {
+            await window.ceMemory.verify(emailInput.value, document.getElementById("member-code-input").value);
+            status.textContent = "You are signed in. You can ask the Guide, and your Inheritance will stay with this email.";
+            gate.hidden = true;
+            codeForm.hidden = true;
+          } catch (err) {
+            status.textContent = err.message;
+          }
+        });
+      })();
+    </script>
+  </Fragment>
+
+  <style>
+    .member-head { max-width: 44rem; margin-left: auto; margin-right: auto; text-align: center; }
+    .sign-in-band { background: var(--cream); }
+    .member-form { display: grid; gap: 0.55rem; max-width: 28rem; margin: 1.2rem 0; }
+    .member-form input {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.8rem 0.9rem;
+    }
+    .quiet-note { color: var(--ink-3); }
+    .quiet-note a { border-bottom: 1px solid var(--rule); }
+  </style>
+</BaseLayout>

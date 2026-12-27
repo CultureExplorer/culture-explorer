@@ -121,10 +121,10 @@ const {
       color: #16110c;
       background: #f4ead8;
     }
-    @media (width <= 1180px) {
+    @media (width <= 1280px) {
       .nav a.btn {
-        padding: 0.48rem 0.62rem;
-        font-size: 0.72rem;
+        padding: 0.48rem 0.58rem;
+        font-size: 0.7rem;
       }
     }
     @media (width <= 900px) {
@@ -167,6 +167,8 @@ const {
         <a class:list={["btn", active === "guide" && "is-active"]} href="/#ask-the-guide">Ask the Guide</a>
         <a class:list={["btn", active === "editorial" && "is-active"]} href="/#films-essays">Essays & Films</a>
         <a class:list={["btn", active === "community" && "is-active"]} href="/community">Community</a>
+        <a class:list={["btn", active === "membership" && "is-active"]} href="/membership">Membership</a>
+        <a class="btn" href="/membership#sign-in">Sign In</a>
         <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
@@ -194,6 +196,8 @@ const {
             <a class="btn" href="/news">Art & Culture News</a>
             <a class="btn" href="/atlas">The Art Gallery</a>
             <a class="btn" href="/inheritance">Inheritance</a>
+            <a class="btn" href="/membership">Membership</a>
+            <a class="btn" href="/membership#sign-in">Sign In</a>
           </div>
         </div>
         <div>
@@ -260,6 +264,8 @@ const {
     window.addEventListener("storage", paintInheritanceCount);
     window.addEventListener("ce-inheritance", paintInheritanceCount);
   </script>
+  <script is:inline src="/guide/earn-confirm.js"></script>
+  <script is:inline src="/js/tour-boot.js"></script>
   <slot name="end" />
 </body>
 </html>

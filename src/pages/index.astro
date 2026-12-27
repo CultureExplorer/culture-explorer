@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import MembershipMatrix from "../components/MembershipMatrix.astro"
 import { OPEN_CITIES } from "../lib/cities"
 import { todaysMasterpiece } from "../lib/daily-masterpiece"
 import { pillarsFor } from "../lib/editorial"
@@ -53,8 +54,90 @@ function essayCard(post: { title: string; href: string; date: string; image: str
   }
 }
 
-const usedEssays = new Set<string>()
-const latestEssay = recentPool[0] ? essayCard(recentPool[0], "Latest") : null
+const PILLAR_THEME: Record<string, string> = {
+  art: "Art and lasting beauty",
+  architecture: "Architecture and civic memory",
+  travel: "Travel and living cities",
+  literature: "Literature and moral imagination",
+  philosophy: "Philosophy and clear judgment",
+}
+
+function essayTheme(post: { title: string; subtitle: string; pillars: string[] }): string {
+  const words = String(post.subtitle || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean)
+  if (words.length >= 3 && words.length <= 5) return words.join(" ")
+  if (post.pillars.length >= 2) {
+    const first = post.pillars[0]
+    const second = post.pillars[1]
+    const firstLabel = first.charAt(0).toUpperCase() + first.slice(1)
+    return `${firstLabel} and ${second}`
+  }
+  return PILLAR_THEME[post.pillars[0]] || "Original essays worth keeping"
+}
+
+function essayFocus(post: { imageWidth?: number; imageHeight?: number }): string {
+  if (post.imageWidth && post.imageHeight && post.imageHeight > post.imageWidth * 1.05) return "center 18%"
+  return "center 28%"
+}
+
+type FeaturedEssay = {
+  title: string
+  href: string
+  image: string
+  theme: string
+  focus: string
+}
+
+function featuredEssay(post: { title: string; href: string; date: string; image: string; subtitle: string; imageWidth?: number; imageHeight?: number }): FeaturedEssay {
+  const card = essayCard(post, "Featured")
+  return {
+    title: card.title,
+    href: card.href,
+    image: card.image,
+    theme: essayTheme(card),
+    focus: essayFocus(post),
+  }
+}
+
+function calendarDate(now = new Date()): string {
+  return now.toISOString().slice(0, 10)
+}
+
+function hashSeed(text: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function pickDailyFeatured(popular: FeaturedEssay[], recent: FeaturedEssay[], dateKey: string): FeaturedEssay[] {
+  const picks: FeaturedEssay[] = []
+  if (popular.length) picks.push(popular[hashSeed(`${dateKey}:popular`) % popular.length])
+  const recentChoices = recent.filter((post) => !picks.some((pick) => pick.href === post.href))
+  if (recentChoices.length) picks.push(recentChoices[hashSeed(`${dateKey}:recent`) % recentChoices.length])
+  else if (!picks.length && recent.length) picks.push(recent[hashSeed(`${dateKey}:recent`) % recent.length])
+  return picks
+}
+
+const popularFeaturedPool = popularPool.filter((post) => post.href && post.image && post.title).slice(0, 5).map(featuredEssay)
+const recentFeaturedPool = recentPool.filter((post) => post.href && post.image && post.title).slice(0, 5).map(featuredEssay)
+const featuredEssayPools = { popular: popularFeaturedPool, recent: recentFeaturedPool }
+const featuredEssays = pickDailyFeatured(popularFeaturedPool, recentFeaturedPool, calendarDate())
+const essaySwapPool = [...recentPool, ...popularPool]
+  .filter((post, index, list) => post.href && post.image && post.title && list.findIndex((item) => item.href === post.href) === index)
+  .map((post) => ({
+    title: post.title,
+    href: post.href,
+    date: post.date,
+    image: post.image,
+    subtitle: post.subtitle,
+    pillars: pillarsFor(`${post.title} ${post.subtitle}`),
+  }))
+
+const usedEssays = new Set<string>(featuredEssays.map((post) => post.href))
+const latestSource = recentPool.find((post) => !usedEssays.has(post.href))
+const latestEssay = latestSource ? essayCard(latestSource, "Latest") : null
 if (latestEssay) usedEssays.add(latestEssay.href)
 const mostReadSource = popularPool.find((post) => !usedEssays.has(post.href))
 const mostReadEssay = mostReadSource ? essayCard(mostReadSource, "Most Read") : null
@@ -90,7 +173,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
 ---
 <BaseLayout
   title={meta.title}
-  description="Look closely at one masterpiece a day, walk 10 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
+  description="Look closely at one masterpiece a day, walk 14 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
   canonical={meta.canonical}
   image={meta.image}
   active={meta.active}
@@ -104,10 +187,10 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="hero-copy">
       <div class="hero-pill">Today · Piazza della Signoria</div>
       <h1>A field guide to beauty, memory, and civilization.</h1>
-      <p class="lede">Discover one masterpiece a day, walk ten of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
+      <p class="lede">Discover one masterpiece a day, walk fourteen of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href="#masterpiece">See Today’s Painting</a>
-        <a class="btn" href="#city-guides">Walk 10 Great Cities</a>
+        <a class="btn" href="#city-guides">Walk 14 Great Cities</a>
       </div>
     </div>
   </section>
@@ -122,8 +205,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="offer-grid">
         <article>
           <div class="num">01</div>
-          <h3>10 City Guides</h3>
-          <p>Rome, Florence, Paris, Kyoto, and six more. London, Paris, and Rome offer a 3-day walk to everyone; other 3-day tours are free for newsletter subscribers; 5- and 7-day itineraries come with Paid and Founding Culture Explorer newsletter subscriptions.</p>
+          <h3>14 City Guides</h3>
+          <p>London, Paris, and Rome 3-day tours are open to everyone. Free newsletter subscribers can walk every city’s 3-day route. Paid and Founding Culture Explorer newsletter subscriptions open the 5-day and 7-day walks.</p>
         </article>
         <article>
           <div class="num">02</div>
@@ -133,7 +216,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         <article>
           <div class="num">03</div>
           <h3>Ask the Guide</h3>
-          <p>Your cultural and travel companion for art, history, and real city advice — 3 questions a day free, 30 on Paid, unlimited for Founding.</p>
+          <p>Your cultural and travel companion for art, history, and real city advice. Free newsletter subscribers get 3 questions a day, Paid 30, and Founding unlimited.</p>
         </article>
         <article>
           <div class="num">04</div>
@@ -176,8 +259,129 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           </div>
           <p class="masterpiece-cta">
             <a class="btn btn-green" href="/see">Open the full looking experience</a>
+            <a class="btn" href="/atlas">Open the Art Gallery</a>
+            <a class="btn" href="/inheritance">Your Inheritance</a>
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-invite" id="newsletter">
+    <div class="wrap">
+      <div class="newsletter-invite__card">
+        <div class="kicker">The Culture Explorer newsletter</div>
+        <h2>Great art. Great books. Ideas worth keeping.</h2>
+        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a> exploring art, architecture, history, faith and philosophy through original essays.</p>
+        {featuredEssays.length > 0 && (
+          <div class="newsletter-invite__essays" data-featured-essays>
+            {featuredEssays.map((post) => (
+              <a class="newsletter-essay" href={post.href} target="_blank" rel="noopener" data-newsletter-featured>
+                <span class="newsletter-essay__thumb">
+                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" style={`object-position:${post.focus}`} />
+                </span>
+                <span class="newsletter-essay__copy">
+                  <strong>{post.title}</strong>
+                  <span>{post.theme}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+        {(popularFeaturedPool.length > 0 || recentFeaturedPool.length > 0) && (
+          <script is:inline define:vars={{ featuredEssayPools, essaySwapPool }}>
+            (function () {
+              function todayKey() {
+                var now = new Date();
+                var month = String(now.getMonth() + 1).padStart(2, "0");
+                var day = String(now.getDate()).padStart(2, "0");
+                return now.getFullYear() + "-" + month + "-" + day;
+              }
+              function hashSeed(text) {
+                var hash = 2166136261;
+                for (var i = 0; i < text.length; i++) {
+                  hash ^= text.charCodeAt(i);
+                  hash = Math.imul(hash, 16777619);
+                }
+                return hash >>> 0;
+              }
+              function pickDaily(popular, recent, dateKey) {
+                var picks = [];
+                if (popular.length) picks.push(popular[hashSeed(dateKey + ":popular") % popular.length]);
+                var recentChoices = recent.filter(function (post) {
+                  return !picks.some(function (pick) { return pick.href === post.href; });
+                });
+                if (recentChoices.length) picks.push(recentChoices[hashSeed(dateKey + ":recent") % recentChoices.length]);
+                else if (!picks.length && recent.length) picks.push(recent[hashSeed(dateKey + ":recent") % recent.length]);
+                return picks;
+              }
+              function applyFeatured(row, post) {
+                row.href = post.href;
+                var img = row.querySelector("img");
+                if (img) {
+                  img.src = post.image;
+                  img.alt = post.title;
+                  img.style.objectPosition = post.focus || "center 28%";
+                }
+                var title = row.querySelector("strong");
+                if (title) title.textContent = post.title;
+                var theme = row.querySelector(".newsletter-essay__copy span");
+                if (theme) theme.textContent = post.theme;
+              }
+              function applyLower(card, post) {
+                card.href = post.href;
+                card.setAttribute("data-pillars", (post.pillars || []).join(" "));
+                var img = card.querySelector("img");
+                if (img) {
+                  img.src = post.image;
+                  img.alt = post.title;
+                }
+                var meta = card.querySelector(".meta");
+                if (meta) {
+                  var label = (meta.textContent || "").split("·")[0].trim() || "Essay";
+                  meta.textContent = label + " · " + post.date;
+                }
+                var heading = card.querySelector("h3");
+                if (heading) heading.textContent = post.title;
+                var hook = card.querySelector("p");
+                if (post.subtitle) {
+                  if (!hook) {
+                    hook = document.createElement("p");
+                    card.querySelector(".body").appendChild(hook);
+                  }
+                  hook.textContent = post.subtitle;
+                } else if (hook) {
+                  hook.remove();
+                }
+              }
+              var picks = pickDaily(featuredEssayPools.popular || [], featuredEssayPools.recent || [], todayKey());
+              var rows = document.querySelectorAll("[data-newsletter-featured]");
+              for (var i = 0; i < rows.length && i < picks.length; i++) applyFeatured(rows[i], picks[i]);
+              function reconcileLower() {
+                var used = {};
+                picks.forEach(function (post) { if (post.href) used[post.href] = true; });
+                var lowerCards = document.querySelectorAll("#films-essays a.card[href*='newsletter.thecultureexplorer.com']");
+                lowerCards.forEach(function (card) {
+                  if (!used[card.href]) {
+                    used[card.href] = true;
+                    return;
+                  }
+                  var replacement = (essaySwapPool || []).find(function (post) { return post.href && !used[post.href]; });
+                  if (!replacement) return;
+                  applyLower(card, replacement);
+                  used[replacement.href] = true;
+                });
+              }
+              if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reconcileLower);
+              else reconcileLower();
+            })();
+          </script>
+        )}
+        <div class="newsletter-invite__actions">
+          <a class="btn btn-solid" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
+          <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Explore the essays</a>
+        </div>
+        <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in</a> or see <a href="/membership">membership benefits</a>.</p>
       </div>
     </div>
   </section>
@@ -186,15 +390,15 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Cultural Journeys</div>
-        <h2>Walk ten great cities like you actually know them.</h2>
+        <h2>Walk fourteen great cities like you actually know them.</h2>
         <p class="lede">Skip the rushed checklist. London, Paris, and Rome open with a 3-day route for anyone. Other 3-day tours are free for Culture Explorer newsletter subscribers. The 5- and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions.</p>
       </div>
       <div class="badge-row">
-        <span>10 Cities</span>
+        <span>14 Cities</span>
         <span>3 / 5 / 7-Day Tours</span>
         <span>Interactive Maps</span>
       </div>
-      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the ten Culture Explorer cities"></div>
+      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the fourteen Culture Explorer cities"></div>
       <div class="city-grid" data-city-grid>
         {OPEN_CITIES.map((city) => (
           <a class="card" href={`/cities/${city.slug}/tour/`} data-city={city.slug} hidden={!fallbackCitySlugs.has(city.slug)}>
@@ -228,7 +432,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         })();
       </script>
       <p class="section-cta">
-        <a class="btn" href="/journeys">See all 10 city guides</a>
+        <a class="btn" href="/journeys">See all 14 city guides</a>
       </p>
       <p class="quiet-note">Want help with dinner? Paid and Founding members get our personal dining concierge in every city.</p>
     </div>
@@ -239,7 +443,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Ask the Guide</div>
         <h2>Curious about a painting, a city, or where to eat?</h2>
-        <p class="lede">Think of it as a well-traveled friend who knows art history, hidden neighborhoods, and where to eat near the museum. Tap a question to try it right now.</p>
+        <p class="lede">Think of it as a well-traveled friend who knows art history, hidden neighborhoods, and where to eat near the museum. Tap a question to see a sample answer, then sign in with your newsletter email to ask your own.</p>
       </div>
       <form class="guide-bar" data-guide-form>
         <label class="sr-only" for="guide-prompt">Ask the Guide</label>
@@ -255,7 +459,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         <div
           data-ce-guide
           data-worker-url="https://ce-work-guide.misty-wind-15e1.workers.dev"
-          data-subscribe-url="https://thecultureexplorer.substack.com/subscribe"
+          data-subscribe-url="https://newsletter.thecultureexplorer.com/subscribe"
           data-work={guideWork}
         ></div>
         <link rel="stylesheet" href="/guide/work-guide.css" />
@@ -269,7 +473,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Films, essays, and news</div>
         <h2>Latest Films, Essays & Art & Culture News</h2>
-        <p class="lede">Short films and essays on the art, books, and traditions that still shape how we live.</p>
+        <p class="lede">A wider selection of films, essays, and news around the art, books, and traditions that still shape how we live.</p>
       </div>
       <div class="filters" data-pillar-filters>
         <button class="chip is-on" type="button" data-pillar="all">All</button>
@@ -347,10 +551,11 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       {popularEssays.length >= 2 && (
         <script is:inline define:vars={{ popularEssays }}>
           (function () {
+            function shufflePopular() {
             var cards = document.querySelectorAll("[data-essay-popular]");
             if (!cards.length || !popularEssays.length) return;
             var used = {};
-            document.querySelectorAll("[data-essay-fixed]").forEach(function (card) {
+            document.querySelectorAll("[data-essay-fixed], [data-newsletter-featured]").forEach(function (card) {
               if (card.href) used[card.href] = true;
             });
             var pool = popularEssays.filter(function (post) { return post.href && !used[post.href]; });
@@ -386,6 +591,9 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
                 hook.remove();
               }
             }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shufflePopular);
+            else shufflePopular();
           })();
         </script>
       )}
@@ -516,48 +724,12 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
   <section class="member" id="become-a-member">
     <div class="wrap">
       <div class="section-head member-head">
-        <div class="kicker">Become a Member</div>
+        <div class="kicker">Membership</div>
         <h2>Start free. Go deeper when you’re ready.</h2>
-        <p class="lede">Start free with occasional essays, Today’s Masterpiece, and 3-day tours in London, Paris, and Rome. A free Culture Explorer newsletter subscription opens every 3-day city tour. Paid and Founding Culture Explorer newsletter subscriptions include the 5- and 7-day itineraries, weekly articles, the full archive, all four member communities, and our personal dining concierge.</p>
+        <p class="lede">Everyone can look at Today’s Masterpiece, the Art Gallery, How to See, selected essays, and the London, Paris, and Rome 3-day tours. A free Culture Explorer newsletter subscription opens the other cities’ 3-day tours and Ask the Guide. Paid and Founding Culture Explorer newsletter subscriptions open the longer walks, the archive, Dining Concierge, and the communities.</p>
       </div>
-      <div class="tier-grid">
-        <article class="tier">
-          <div class="kicker">Free</div>
-          <h3>Start with a daily moment of beauty</h3>
-          <ul>
-            <li>Occasional newsletter articles</li>
-            <li>Today’s Masterpiece, every day</li>
-            <li>3-day tours in London, Paris, and Rome, open to everyone</li>
-            <li>3-day tours in every other city, free with a Culture Explorer newsletter subscription</li>
-            <li>3 Ask the Guide questions per day</li>
-            <li>Occasional access to select subscriber chats and community threads</li>
-          </ul>
-          <a class="btn" href={subscribeFree} target="_blank" rel="noopener">Start Free</a>
-        </article>
-        <article class="tier tier-paid">
-          <div class="kicker">Paid</div>
-          <h3>The complete guide, community, and concierge</h3>
-          <ul>
-            <li>Weekly articles and the complete essay archive</li>
-            <li>Full access to all four existing member communities (including Book Club)</li>
-            <li>5-day and 7-day mapped routes in all 10 cities, plus every 3-day tour</li>
-            <li>30 Ask the Guide questions per day</li>
-            <li>Personal Dining Booking Concierge in every city</li>
-          </ul>
-          <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Join as a Paid Member</a>
-        </article>
-        <article class="tier">
-          <div class="kicker">Founding</div>
-          <h3>For patrons who want priority concierge and unlimited access</h3>
-          <ul>
-            <li>Everything in Paid</li>
-            <li>Unlimited Ask the Guide questions</li>
-            <li>Priority and expanded Dining Booking Concierge</li>
-            <li>Direct-access support for Culture Explorer Studios</li>
-          </ul>
-          <a class="btn" href={subscribePaid} target="_blank" rel="noopener">Become a Founding Member</a>
-        </article>
-      </div>
+      <MembershipMatrix subscribeFree={subscribeFree} subscribePaid={subscribePaid} />
+      <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in with your newsletter email</a>.</p>
     </div>
   </section>
 
@@ -648,9 +820,10 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           sessionStorage.removeItem("ce_home_guide_q");
           return;
         }
-        var email = mount && mount.querySelector("#ce-email");
-        if (email) email.focus();
-        mount && mount.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.dispatchEvent(new CustomEvent("ce-guide-demo", { detail: { question: value } }));
+        window.setTimeout(function () {
+          mount && mount.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
       }
       document.querySelector("[data-guide-form]")?.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -669,10 +842,16 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         if (!pending) return;
         var mount = document.querySelector("[data-ce-guide]");
         var area = mount && mount.querySelector("textarea[name='q']");
-        if (!area) return;
-        area.value = pending;
-        area.form && area.form.requestSubmit();
-        sessionStorage.removeItem("ce_home_guide_q");
+        if (area) {
+          area.value = pending;
+          area.form && area.form.requestSubmit();
+          sessionStorage.removeItem("ce_home_guide_q");
+          return;
+        }
+        if (mount && mount.querySelector("#ce-email")) {
+          window.dispatchEvent(new CustomEvent("ce-guide-demo", { detail: { question: pending } }));
+          sessionStorage.removeItem("ce_home_guide_q");
+        }
       }, 700);
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -693,10 +872,17 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         });
         var world = L.latLngBounds(pins.map(function (p) { return [p.lat, p.lon]; }));
         map.fitBounds(world.pad(0.28), { padding: [28, 28], maxZoom: 2, animate: false });
-        L.maplibreGL({
-          style: "/maps/english-positron.json",
-          attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
-        }).addTo(map);
+        try {
+          L.maplibreGL({
+            style: "/maps/english-positron.json",
+            attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          }).addTo(map);
+        } catch (err) {
+          L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+            attribution: "© OpenStreetMap © CARTO",
+            maxZoom: 18,
+          }).addTo(map);
+        }
         pins.forEach(function (p) {
           var pin = L.marker([p.lat, p.lon]).addTo(map);
           pin.bindPopup("<strong>" + p.name + "</strong><br><a href='" + p.href + "'>Open the city tour</a>");
@@ -773,7 +959,101 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       border-top: 1px solid var(--rule);
     }
     .look-prompt { font-size: 1.15rem; color: var(--ink); }
-    .masterpiece-cta { margin-top: auto; padding-top: 1.4rem; }
+    .masterpiece-cta {
+      margin-top: auto;
+      padding-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .newsletter-invite { padding-top: 1.2rem; padding-bottom: 3.4rem; }
+    .newsletter-invite__card {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 2.2rem 1.8rem 2rem;
+      text-align: center;
+      max-width: 46rem;
+      margin: 0 auto;
+    }
+    .newsletter-invite__card h2 { margin: 0.45rem 0 0.8rem; }
+    .newsletter-invite__join {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      text-decoration-thickness: 1px;
+    }
+    .newsletter-invite .quiet-note { margin-top: 1.05rem; }
+    .newsletter-invite .quiet-note a {
+      text-decoration: underline;
+      text-underline-offset: 0.14em;
+    }
+    .newsletter-invite__essays {
+      margin: 1.5rem 0 0;
+      text-align: left;
+      border-top: 1px solid var(--rule);
+    }
+    .newsletter-essay {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      color: inherit;
+    }
+    .newsletter-essay__thumb {
+      display: block;
+      width: 148px;
+      height: 92px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #efe4cf;
+      border: 1px solid var(--rule);
+    }
+    .newsletter-essay__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .newsletter-essay__copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      min-width: 0;
+    }
+    .newsletter-essay__copy strong {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .newsletter-essay__copy span {
+      color: var(--ink-3);
+      font-size: 0.98rem;
+    }
+    .newsletter-invite__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.4rem;
+    }
+    @media (max-width: 640px) {
+      .newsletter-invite__card { padding: 1.7rem 1.15rem 1.5rem; }
+      .newsletter-essay {
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 0.85rem;
+      }
+      .newsletter-essay__thumb {
+        width: 112px;
+        height: 78px;
+      }
+      .newsletter-invite__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .newsletter-invite__actions .btn { width: 100%; }
+    }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
@@ -797,12 +1077,12 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       border: 1px solid var(--rule);
       margin-bottom: 1.6rem;
     }
-    .city-grid, .community-grid, .editorial-grid, .news-grid, .tier-grid {
+    .city-grid, .community-grid, .editorial-grid, .news-grid {
       display: grid;
       gap: 18px;
     }
     .city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .community-grid, .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .community-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .studio-top {
       display: grid;
@@ -893,7 +1173,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     }
     .editorial-grid .is-lead { grid-column: 1 / -1; }
     .editorial-grid .is-lead .now-thumb { aspect-ratio: 16 / 9; }
-    #what-you-get, #masterpiece, #city-guides, #ask-the-guide, #films-essays, #art-culture-news, #community, #conviction, #become-a-member {
+    #what-you-get, #masterpiece, #newsletter, #city-guides, #ask-the-guide, #films-essays, #art-culture-news, #community, #conviction, #become-a-member {
       scroll-margin-top: 5.5rem;
     }
     .news-grid.news-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -949,7 +1229,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       padding: 0.9rem 1rem;
     }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.4rem; }
-    .guide-slot .ce-guide { max-width: none; }
+    .guide-slot .ce-guide { max-width: none; width: 100%; }
+    .guide-slot { max-width: 46rem; }
     .news-head {
       max-width: none;
       display: flex;
@@ -1034,7 +1315,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     }
     @media (max-width: 900px) {
       .offer-grid, .masterpiece-layout, .community-grid, .editorial-grid, .studio-top,
-      .essay-row, .essay-row.essay-count-2, .tier-grid,
+      .essay-row, .essay-row.essay-count-2,
       .news-grid.news-count-3, .news-grid.news-count-4, .news-grid.news-count-5,
       .news-grid.news-count-1, .news-grid.news-count-2, .city-grid {
         grid-template-columns: 1fr;

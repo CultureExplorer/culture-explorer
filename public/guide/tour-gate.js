@@ -365,14 +365,18 @@
     const names = {
       agra: "Agra",
       bangkok: "Bangkok",
+      boston: "Boston",
+      edinburgh: "Edinburgh",
       florence: "Florence",
       istanbul: "Istanbul",
+      jerusalem: "Jerusalem",
       kyoto: "Kyoto",
       london: "London",
       "new-york-city": "New York",
       paris: "Paris",
       prague: "Prague",
       rome: "Rome",
+      "san-francisco": "San Francisco",
       venice: "Venice",
     };
     return names[slug] || "this city";
