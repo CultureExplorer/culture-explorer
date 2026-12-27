@@ -272,7 +272,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="newsletter-invite__card">
         <div class="kicker">The Culture Explorer newsletter</div>
         <h2>Great art. Great books. Ideas worth keeping.</h2>
-        <p class="lede">Join over 21,000 readers exploring art, architecture, history, faith and philosophy through original essays.</p>
+        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a> exploring art, architecture, history, faith and philosophy through original essays.</p>
         {featuredEssays.length > 0 && (
           <div class="newsletter-invite__essays" data-featured-essays>
             {featuredEssays.map((post) => (
@@ -381,6 +381,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <a class="btn btn-solid" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
           <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Explore the essays</a>
         </div>
+        <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in</a> or see <a href="/membership">membership benefits</a>.</p>
       </div>
     </div>
   </section>
@@ -975,6 +976,16 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       margin: 0 auto;
     }
     .newsletter-invite__card h2 { margin: 0.45rem 0 0.8rem; }
+    .newsletter-invite__join {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      text-decoration-thickness: 1px;
+    }
+    .newsletter-invite .quiet-note { margin-top: 1.05rem; }
+    .newsletter-invite .quiet-note a {
+      text-decoration: underline;
+      text-underline-offset: 0.14em;
+    }
     .newsletter-invite__essays {
       margin: 1.5rem 0 0;
       text-align: left;
