@@ -1,0 +1,395 @@
+(() => {
+  const mount = document.querySelector("[data-ce-tour-gate]");
+  const tabs = document.querySelectorAll(".tour-tab");
+  if (!mount || !tabs.length) {
+    document.documentElement.classList.remove("ce-tour-pending");
+    return;
+  }
+
+  const TOKEN_KEY = "ce_guide_token";
+  const EMAIL_KEY = "ce_guide_email";
+  const workerUrl = String(mount.dataset.workerUrl || "").replace(/\/$/, "");
+  const subscribeUrl = mount.dataset.subscribeUrl || "https://thecultureexplorer.substack.com/subscribe";
+  const citySlug = String(mount.dataset.city || cityFromPath());
+  const cityName = cityLabel(citySlug);
+  const openThreeDay = parseOpenCities(mount.dataset.openThreeDay);
+
+  const state = {
+    ready: false,
+    signedIn: false,
+    paid: false,
+    email: sessionStorage.getItem(EMAIL_KEY) || "",
+    token: sessionStorage.getItem(TOKEN_KEY) || "",
+    quota: null,
+    days: currentDays(),
+    step: "email",
+    code: "",
+    error: "",
+    sending: false,
+    applying: false,
+  };
+
+  const note = document.createElement("p");
+  note.className = "ce-tour-note";
+  const pending = document.createElement("p");
+  pending.className = "ce-tour-pending-msg";
+  pending.textContent = "Checking your subscription…";
+  const gate = document.createElement("div");
+  gate.className = "ce-tour-gate";
+  gate.hidden = true;
+  gate.setAttribute("role", "region");
+  gate.setAttribute("aria-live", "polite");
+
+  pending.hidden = !document.documentElement.classList.contains("ce-tour-pending");
+  const tabWrap = document.querySelector(".tour-tabs");
+  if (tabWrap) {
+    tabWrap.insertAdjacentElement("afterend", note);
+    note.insertAdjacentElement("afterend", pending);
+    pending.insertAdjacentElement("afterend", gate);
+  }
+
+  bindTabs();
+  window.addEventListener("ce-guide-session", (event) => {
+    const detail = event.detail || {};
+    if (detail.source === "tour") return;
+    refreshSession().then(applyAccess);
+  });
+
+  boot();
+
+  async function boot() {
+    await refreshSession();
+    state.ready = true;
+    document.documentElement.dataset.ceTourReady = "1";
+    applyAccess();
+  }
+
+  function bindTabs() {
+    tabs.forEach((btn) => {
+      btn.addEventListener(
+        "click",
+        (event) => {
+          const days = btn.getAttribute("data-days") || "3";
+          if (state.applying) {
+            state.days = days;
+            return;
+          }
+          if (!state.ready) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return;
+          }
+          if (!canOpen(days)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            state.days = days;
+            paintTabs();
+            applyAccess();
+            return;
+          }
+          state.days = days;
+          applyAccess();
+        },
+        true,
+      );
+    });
+  }
+
+  async function refreshSession() {
+    try {
+      const session = await api("/api/guide/session", { method: "GET" });
+      state.signedIn = Boolean(session.ok);
+      state.quota = session.quota || null;
+      state.paid = isPaidQuota(session.quota);
+      if (session.email) rememberEmail(session.email);
+      if (!session.ok) {
+        state.paid = false;
+      }
+    } catch {
+      state.signedIn = false;
+      state.paid = false;
+    }
+  }
+
+  function applyAccess() {
+    const wasLocked =
+      document.documentElement.classList.contains("ce-tour-pending") ||
+      document.documentElement.classList.contains("ce-tour-gated");
+    document.documentElement.classList.remove("ce-tour-pending");
+    pending.hidden = true;
+    paintNote();
+    paintTabs();
+
+    if (canOpen(state.days)) {
+      document.documentElement.classList.remove("ce-tour-gated");
+      gate.hidden = true;
+      gate.innerHTML = "";
+      if (wasLocked) revealItinerary();
+      else window.dispatchEvent(new Event("resize"));
+      return;
+    }
+
+    document.documentElement.classList.add("ce-tour-gated");
+    gate.hidden = false;
+    renderGate();
+  }
+
+  function revealItinerary() {
+    const active = document.querySelector(`.tour-tab[data-days="${state.days}"]`);
+    if (!active) return;
+    state.applying = true;
+    active.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    state.applying = false;
+    window.dispatchEvent(new Event("resize"));
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 280);
+  }
+
+  function canOpen(days) {
+    const length = String(days);
+    if (length === "5" || length === "7") return state.signedIn && state.paid;
+    if (openThreeDay.has(citySlug)) return true;
+    return state.signedIn;
+  }
+
+  function paintTabs() {
+    tabs.forEach((btn) => {
+      btn.classList.toggle("is-on", btn.getAttribute("data-days") === String(state.days));
+    });
+  }
+
+  function paintNote() {
+    if (openThreeDay.has(citySlug)) {
+      note.textContent =
+        "The 3-day tour is open to everyone. The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions.";
+      return;
+    }
+    note.textContent =
+      "The 3-day tour is free for Culture Explorer newsletter subscribers. The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions.";
+  }
+
+  function renderGate() {
+    const paidGate = state.days === "5" || state.days === "7";
+    if (state.step === "code") {
+      gate.innerHTML = `
+        <p class="ce-tour-gate__kicker">Culture Explorer</p>
+        <h2 class="ce-tour-gate__title">Enter the code</h2>
+        <p class="ce-tour-gate__copy">We sent a six-digit code to ${escapeHtml(state.email)}. It expires in ten minutes.</p>
+        <form data-step="code">
+          <label for="ce-tour-code">Six-digit code</label>
+          <input id="ce-tour-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required
+            placeholder="000000" value="${escapeAttr(state.code)}" autocomplete="one-time-code">
+          <div class="ce-tour-gate__actions">
+            <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Checking…" : "Open the tour"}</button>
+            <button class="btn" type="button" data-back>Use another email</button>
+          </div>
+          ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
+        </form>`;
+      bindCode();
+      return;
+    }
+
+    if (paidGate && state.signedIn && !state.paid) {
+      gate.innerHTML = `
+        <p class="ce-tour-gate__kicker">Paid and Founding</p>
+        <h2 class="ce-tour-gate__title">A longer walk through ${escapeHtml(cityName)}</h2>
+        <p class="ce-tour-gate__copy">The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
+        <div class="ce-tour-gate__actions">
+          <a class="btn btn-green" href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">See subscription options</a>
+        </div>
+        <p class="ce-tour-gate__status">Signed in as ${escapeHtml(state.email || "a free subscriber")}.</p>`;
+      return;
+    }
+
+    const title = paidGate
+      ? `The ${state.days}-day ${cityName} itinerary`
+      : `The 3-day ${cityName} tour`;
+    const copy = paidGate
+      ? "The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
+      : `The 3-day tour is free for Culture Explorer newsletter subscribers. Sign in with the email on your subscription, and we will send a short code.`;
+
+    gate.innerHTML = `
+      <p class="ce-tour-gate__kicker">${paidGate ? "Paid and Founding" : "For subscribers"}</p>
+      <h2 class="ce-tour-gate__title">${escapeHtml(title)}</h2>
+      <p class="ce-tour-gate__copy">${escapeHtml(copy)}</p>
+      <form data-step="email">
+        <label for="ce-tour-email">Subscription email</label>
+        <input id="ce-tour-email" type="email" autocomplete="email" required
+          placeholder="the email on your subscription" value="${escapeAttr(state.email)}">
+        <div class="ce-tour-gate__actions">
+          <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
+        </div>
+        ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
+      </form>
+      <p class="ce-tour-gate__hint">
+        Use the address on your Culture Explorer subscription.
+        Not subscribed?
+        <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.
+      </p>`;
+    bindEmail();
+  }
+
+  function bindEmail() {
+    const form = gate.querySelector("form");
+    if (!form) return;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      rememberEmail(gate.querySelector("#ce-tour-email").value);
+      state.error = "";
+      state.sending = true;
+      renderGate();
+      try {
+        const res = await api("/api/guide/request-access", {
+          method: "POST",
+          body: JSON.stringify({ email: state.email }),
+        });
+        if (res.devCode) state.error = `Local test code: ${res.devCode}`;
+        state.step = "code";
+      } catch (err) {
+        state.error = err.message;
+        state.step = "email";
+      }
+      state.sending = false;
+      renderGate();
+    });
+  }
+
+  function bindCode() {
+    const back = gate.querySelector("[data-back]");
+    if (back) {
+      back.addEventListener("click", () => {
+        state.step = "email";
+        state.error = "";
+        renderGate();
+      });
+    }
+    const form = gate.querySelector("form");
+    if (!form) return;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      state.code = gate.querySelector("#ce-tour-code").value.trim();
+      state.error = "";
+      state.sending = true;
+      renderGate();
+      try {
+        const verified = await api("/api/guide/verify", {
+          method: "POST",
+          body: JSON.stringify({ email: state.email, code: state.code }),
+        });
+        if (verified.token) {
+          state.token = verified.token;
+          sessionStorage.setItem(TOKEN_KEY, verified.token);
+        }
+        rememberEmail(verified.email || state.email);
+        state.quota = verified.quota || null;
+        state.signedIn = true;
+        state.paid = isPaidQuota(verified.quota);
+        state.step = "email";
+        state.code = "";
+        publishSession();
+        await refreshSession();
+        applyAccess();
+      } catch (err) {
+        state.error = err.message;
+        state.step = "code";
+        state.sending = false;
+        renderGate();
+        return;
+      }
+      state.sending = false;
+    });
+  }
+
+  function publishSession() {
+    window.dispatchEvent(
+      new CustomEvent("ce-guide-session", {
+        detail: {
+          source: "tour",
+          ok: state.signedIn,
+          email: state.email,
+          quota: state.quota,
+        },
+      }),
+    );
+  }
+
+  function rememberEmail(email) {
+    const value = String(email || "").trim();
+    if (!value) return;
+    state.email = value;
+    sessionStorage.setItem(EMAIL_KEY, value);
+  }
+
+  async function api(path, options) {
+    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+    if (state.token) headers.Authorization = `Bearer ${state.token}`;
+    const res = await fetch(workerUrl + path, {
+      credentials: "include",
+      ...options,
+      headers,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Request failed");
+    return data;
+  }
+
+  function isPaidQuota(quota) {
+    if (!quota) return false;
+    if (quota.founding === true) return true;
+    const tier = String(quota.tier || "").toLowerCase();
+    if (tier === "paid" || tier === "founding" || tier === "comp") return true;
+    if (tier === "free") return false;
+    if (quota.limit == null) return true;
+    return Number(quota.limit) >= 30;
+  }
+
+  function currentDays() {
+    const on = document.querySelector(".tour-tab.is-on");
+    return (on && on.getAttribute("data-days")) || "3";
+  }
+
+  function cityFromPath() {
+    const match = location.pathname.match(/\/cities\/([^/]+)\/tour\/?/);
+    return match ? match[1] : "";
+  }
+
+  function parseOpenCities(raw) {
+    try {
+      const list = JSON.parse(raw || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch {
+      return new Set(["london", "paris", "rome"]);
+    }
+  }
+
+  function cityLabel(slug) {
+    const names = {
+      agra: "Agra",
+      bangkok: "Bangkok",
+      boston: "Boston",
+      edinburgh: "Edinburgh",
+      florence: "Florence",
+      istanbul: "Istanbul",
+      jerusalem: "Jerusalem",
+      kyoto: "Kyoto",
+      london: "London",
+      "new-york-city": "New York",
+      paris: "Paris",
+      prague: "Prague",
+      rome: "Rome",
+      "san-francisco": "San Francisco",
+      venice: "Venice",
+    };
+    return names[slug] || "this city";
+  }
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/"/g, "&quot;");
+  }
+})();
