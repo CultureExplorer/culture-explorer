@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import {
+  OPEN_THREE_DAY_TOUR_CITIES,
+  TOUR_SUBSCRIBE_URL,
+  TOUR_WORKER_URL,
+  isOpenThreeDayTourCity,
+} from "../lib/tour-access"
+
+interface TourMeta {
+  title: string
+  description?: string
+  canonical?: string
+  image?: string
+  active?: string
+}
+
+interface Props {
+  slug: string
+  meta: TourMeta
+  html: string
+  css?: string
+  tail?: string
+}
+
+const { slug, meta, html, css = "", tail = "" } = Astro.props
+const openThreeDay = isOpenThreeDayTourCity(slug)
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  image={meta.image}
+  active={meta.active}
+>
+  {css && <style slot="head" is:inline set:html={css} />}
+  <link slot="head" rel="stylesheet" href="/guide/tour-gate.css" />
+  <script slot="head" is:inline define:vars={{ openThreeDay }}>
+    if (!openThreeDay) document.documentElement.classList.add("ce-tour-pending")
+    document.addEventListener("click", function (event) {
+      var btn = event.target && event.target.closest && event.target.closest(".tour-tab")
+      if (!btn || document.documentElement.dataset.ceTourReady === "1") return
+      var days = btn.getAttribute("data-days")
+      var gated = days === "5" || days === "7" || !openThreeDay
+      if (!gated) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }, true)
+  </script>
+  <Fragment set:html={html} />
+  <div
+    hidden
+    data-ce-tour-gate
+    data-city={slug}
+    data-open-three-day={JSON.stringify([...OPEN_THREE_DAY_TOUR_CITIES])}
+    data-worker-url={TOUR_WORKER_URL}
+    data-subscribe-url={TOUR_SUBSCRIBE_URL}
+  ></div>
+  <Fragment slot="end">
+    <Fragment set:html={tail} />
+    <script is:inline src="/guide/tour-gate.js"></script>
+  </Fragment>
+</BaseLayout>
