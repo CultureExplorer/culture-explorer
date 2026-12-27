@@ -16,6 +16,12 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thecultureexplorer.com/membership/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecultureexplorer.com/cities/bangkok/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
