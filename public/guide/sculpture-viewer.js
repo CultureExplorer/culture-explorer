@@ -40,20 +40,16 @@
   function mountViewer(config) {
     const photos = config.photos;
     const title = config.title || img.alt || "Sculpture";
+    const hasScan = !!(config.scan && config.scan.uid);
     let index = 0;
     let mode = "photos";
     let scanMounted = false;
+    let photosBtn = null;
+    let scanBtn = null;
 
     img.setAttribute("data-sv-ready", "1");
     ritual.classList.add("sculpture-viewer");
-
-    const toggle = el("div", "sv-toggle");
-    toggle.setAttribute("role", "tablist");
-    toggle.setAttribute("aria-label", "View mode");
-    const photosBtn = toggleBtn("Photos (" + photos.length + ")", true);
-    const scanBtn = toggleBtn("3D View", false);
-    scanBtn.insertAdjacentHTML("afterbegin", rotateIcon());
-    toggle.append(photosBtn, scanBtn);
+    if (!hasScan) ritual.classList.add("sv-photos-only");
 
     const photoPane = el("div", "sv-photo-pane");
     const frame = el("div", "sv-frame");
@@ -68,6 +64,7 @@
     const thumbs = el("div", "sv-thumbs");
     thumbs.setAttribute("role", "listbox");
     thumbs.setAttribute("aria-label", "Photograph angles");
+    thumbs.style.setProperty("--sv-thumb-cols", String(Math.min(photos.length, 4)));
 
     photos.forEach(function (photo, i) {
       const btn = el("button", "sv-thumb");
@@ -84,26 +81,41 @@
       thumbs.appendChild(btn);
     });
 
-    const scanPane = el("div", "sv-scan-pane");
-    scanPane.hidden = true;
-    const scanFrame = el("div", "sv-scan-frame");
-    const placeholder = el("p", "sv-scan-placeholder");
-    placeholder.textContent = "Loading 3D scan…";
-    scanFrame.appendChild(placeholder);
-    const scanNote = el("p", "sv-scan-note");
-    scanNote.textContent = (config.scan && config.scan.note) || "";
-    scanPane.append(scanFrame, scanNote);
+    let scanPane = null;
+    let scanFrame = null;
+    if (hasScan) {
+      const toggle = el("div", "sv-toggle");
+      toggle.setAttribute("role", "tablist");
+      toggle.setAttribute("aria-label", "View mode");
+      photosBtn = toggleBtn("Photos (" + photos.length + ")", true);
+      scanBtn = toggleBtn("3D View", false);
+      scanBtn.insertAdjacentHTML("afterbegin", rotateIcon());
+      toggle.append(photosBtn, scanBtn);
+      ritual.insertBefore(toggle, img);
 
-    ritual.insertBefore(toggle, img);
+      scanPane = el("div", "sv-scan-pane");
+      scanPane.hidden = true;
+      scanFrame = el("div", "sv-scan-frame");
+      const placeholder = el("p", "sv-scan-placeholder");
+      placeholder.textContent = "Loading 3D scan…";
+      scanFrame.appendChild(placeholder);
+      const scanNote = el("p", "sv-scan-note");
+      scanNote.textContent = config.scan.note || "";
+      scanPane.append(scanFrame, scanNote);
+    }
+
     frame.append(img, zoomBtn);
     photoPane.append(frame, caption, thumbs);
-    ritual.append(photoPane, scanPane);
+    ritual.append(photoPane);
+    if (scanPane) ritual.append(scanPane);
 
     const lightbox = buildLightbox();
     document.body.appendChild(lightbox.root);
 
-    photosBtn.addEventListener("click", function () { setMode("photos"); });
-    scanBtn.addEventListener("click", function () { setMode("scan"); });
+    if (photosBtn && scanBtn) {
+      photosBtn.addEventListener("click", function () { setMode("photos"); });
+      scanBtn.addEventListener("click", function () { setMode("scan"); });
+    }
     zoomBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       openLightbox();
@@ -124,6 +136,7 @@
     }
 
     function setMode(next) {
+      if (!hasScan || !photosBtn || !scanBtn || !scanPane) return;
       mode = next;
       const photosOn = mode === "photos";
       photosBtn.setAttribute("aria-pressed", photosOn ? "true" : "false");
@@ -134,7 +147,7 @@
     }
 
     function mountScan() {
-      if (scanMounted || !config.scan || !config.scan.uid) return;
+      if (scanMounted || !hasScan || !scanFrame) return;
       scanMounted = true;
       const iframe = document.createElement("iframe");
       iframe.title = title + " 3D scan";

@@ -1,0 +1,27 @@
+{
+  "slug": "pieta-michelangelo",
+  "title": "Pietà",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view",
+      "credit": "Dennis Jarvis",
+      "license": "CC BY-SA 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a46a830882547f11225c66e2e78b6b98782062c8-1594x2400.jpg"
+    },
+    {
+      "label": "Faces",
+      "caption": "Detail of the faces",
+      "credit": "mia nonna",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/bca98dd342e79e7acba110317d1fcf2d84b9b3e5-2400x1607.jpg"
+    },
+    {
+      "label": "Signature",
+      "caption": "Mary's sash, where Michelangelo carved his signature",
+      "credit": "Nux",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a4340a19b065dd770e9dc45af3846816d77334b6-2400x1800.jpg"
+    }
+  ]
+}

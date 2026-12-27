@@ -1,0 +1,34 @@
+{
+  "slug": "ecstasy-teresa",
+  "title": "Ecstasy of Saint Teresa",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view in the chapel",
+      "credit": "Alvesgaspar",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/1e3fb58a4731b0c2d7e4c4e8e206344a3b4b1b45-1515x2400.jpg"
+    },
+    {
+      "label": "Closer View",
+      "caption": "Closer view of the angel and Saint Teresa",
+      "credit": "Bradley Weber",
+      "license": "CC BY 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/200ca6f48995391816d596ecc680b5365104f73a-1600x2400.jpg"
+    },
+    {
+      "label": "Side",
+      "caption": "Side view of the group",
+      "credit": "Sailko",
+      "license": "CC BY 2.5",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/680c8abd63563582d904fda6fffbc87b505d5417-1536x2048.jpg"
+    },
+    {
+      "label": "Head Detail",
+      "caption": "Detail of the angel's head",
+      "credit": "Benjamín Núñez González",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/1b8832c9421c0bbea53505ed8fc9cd4d8e8547e8-2400x1800.jpg"
+    }
+  ]
+}

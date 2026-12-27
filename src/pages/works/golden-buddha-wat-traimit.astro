@@ -13,6 +13,8 @@ import tail from "../../live/works/golden-buddha-wat-traimit.tail.html?raw"
   active={meta.active}
 >
   {css && <style slot="head" is:inline set:html={css} />}
+  <link slot="head" rel="stylesheet" href="/guide/sculpture-viewer.css" />
   <Fragment set:html={html} />
   <Fragment slot="end" set:html={tail} />
+  <script slot="end" is:inline src="/guide/sculpture-viewer.js"></script>
 </BaseLayout>

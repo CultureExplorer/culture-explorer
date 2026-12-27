@@ -1,0 +1,38 @@
+{
+  "slug": "parthenon-sculptures",
+  "title": "The Parthenon Sculptures",
+  "photos": [
+    {
+      "label": "Frieze",
+      "caption": "Frieze, seated figures",
+      "credit": "Mike Peel",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/067a4dd55bcc8b8e5bb9ff386819b725fa86f6b1-2400x1600.jpg"
+    },
+    {
+      "label": "Frieze Figures",
+      "caption": "Frieze, standing figures",
+      "credit": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/e70146248096b8d45853431bb27d3c87cee17187-2400x1800.jpg"
+    },
+    {
+      "label": "Horsemen",
+      "caption": "Two horsemen from the south frieze",
+      "credit": "Sanjay ach",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/caba5b0b22f1cee5dc4eb902ed3a00f4ad19d78c-2400x2012.jpg"
+    },
+    {
+      "label": "East Pediment",
+      "caption": "East pediment figures",
+      "credit": "Brian Jeffery Beggerly",
+      "license": "CC BY 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/e5918ac97f903df6e6d3d5a19cbe49eb03f9a515-2400x1600.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "805b4bec22c54c78bb6ef0124e8695b8",
+    "note": "3D scan of the east pediment (artfletch, CC BY). The sections sit closer together than in the museum, and the top was cleaned up because it could not be photographed. Drag to rotate, scroll or pinch to zoom."
+  }
+}

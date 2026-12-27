@@ -1,0 +1,38 @@
+{
+  "slug": "winged-victory",
+  "title": "Winged Victory of Samothrace",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view",
+      "credit": "Diego Delso",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/e68ca4902fb5adefd207685f753012f4e88ca799-1600x2400.jpg"
+    },
+    {
+      "label": "Front Right",
+      "caption": "Front right view",
+      "credit": "Livioandronico2013",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/ad993eb89c5bbe79103407bbf2f8ffb79b78db9d-1675x2400.jpg"
+    },
+    {
+      "label": "Left Side",
+      "caption": "Left side view",
+      "credit": "Lyokoï88",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/adeb7d89b1e3610a3826ef8dd46cccafac47a028-1800x2400.jpg"
+    },
+    {
+      "label": "Right Side",
+      "caption": "Right side view",
+      "credit": "Lyokoï88",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/00123286106582bb9e6b0b3e15117a8aeec0cb05-1800x2400.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "4edd6459f2834e7ab0b395e71cee2513",
+    "note": "3D scan of a plaster cast (Cosmo Wenman, CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

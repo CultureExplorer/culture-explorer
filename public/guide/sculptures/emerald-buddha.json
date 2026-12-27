@@ -1,0 +1,27 @@
+{
+  "slug": "emerald-buddha",
+  "title": "The Emerald Buddha",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, in the gold seasonal robe",
+      "credit": "กสิณธร ราชโอรส",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/2cabfbe59df56fa75e1c90838fe08fcbac84296b-1600x2400.jpg"
+    },
+    {
+      "label": "Jeweled Front",
+      "caption": "Front, in the jeweled seasonal dress",
+      "credit": "กสิณธร ราชโอรส",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/8f34cde4414c5c896d992964cb9a3c405f8735cf-1600x2400.jpg"
+    },
+    {
+      "label": "Side",
+      "caption": "Side profile",
+      "credit": "Kriengsak Jirasirirojanakorn",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/b841c7ba7dc2198378c4c97337e8ce025c3fa787-1920x2400.jpg"
+    }
+  ]
+}
