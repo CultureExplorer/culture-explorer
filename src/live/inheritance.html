@@ -43,7 +43,7 @@
       const bundle = await window.ceMemory.load();
       paint(bundle.items || []);
       if (bundle.signedIn) {
-        status.innerHTML = "Showing works saved to " + bundle.email + ' · <button type="button" class="btn" id="mem-out" style="margin-left:0.4rem">Sign out</button>';
+        status.innerHTML = "Logged in as " + String(bundle.email || "").replace(/</g, "&lt;") + ' · <button type="button" class="btn" id="mem-out" style="margin-left:0.4rem">Sign out</button>';
         gate.style.display = "none";
         codeForm.style.display = "none";
         const out = document.getElementById("mem-out");

@@ -13,14 +13,31 @@
   const TOKEN_KEY = "ce_guide_token";
   const EMAIL_KEY = "ce_guide_email";
 
+  function readAuth(key) {
+    try { return sessionStorage.getItem(key) || localStorage.getItem(key) || ""; }
+    catch { return ""; }
+  }
+
+  function writeAuth(key, value) {
+    try {
+      if (value) {
+        sessionStorage.setItem(key, value);
+        localStorage.setItem(key, value);
+      } else {
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+      }
+    } catch {}
+  }
+
   const state = {
     view: "loading",
-    email: sessionStorage.getItem(EMAIL_KEY) || "",
+    email: readAuth(EMAIL_KEY),
     code: "",
     error: "",
     sending: false,
     messages: [],
-    token: sessionStorage.getItem(TOKEN_KEY) || "",
+    token: readAuth(TOKEN_KEY),
     quota: null,
     mode: "ask",
     booking: emptyBooking(),
@@ -68,7 +85,10 @@
     const value = String(email || "").trim();
     if (!value) return;
     state.email = value;
-    sessionStorage.setItem(EMAIL_KEY, value);
+    writeAuth(EMAIL_KEY, value);
+    if (window.ceMemory && typeof window.ceMemory.rememberEmail === "function") {
+      window.ceMemory.rememberEmail(value);
+    }
   }
 
   function prompts() {
@@ -224,7 +244,10 @@
       city ? "" : [workFromMount().artist, workFromMount().year].filter(Boolean).join(", "),
       `
       <div class="ce-guide__bar">
-        <span>${quotaLabel(state.quota)}</span>
+        <div class="ce-guide__who">
+          ${state.email ? `<span>Logged in as ${escapeHtml(state.email)}</span>` : ""}
+          <span>${quotaLabel(state.quota)}</span>
+        </div>
         <button type="button" class="ce-guide__ghost" data-logout>Sign out</button>
       </div>
       ${modes}
@@ -390,10 +413,13 @@
         });
         if (verified.token) {
           state.token = verified.token;
-          sessionStorage.setItem(TOKEN_KEY, verified.token);
+          writeAuth(TOKEN_KEY, verified.token);
         }
         if (verified.quota) state.quota = verified.quota;
         rememberEmail(verified.email || state.email);
+        if (window.ceMemory && typeof window.ceMemory.signedIn === "function") {
+          try { await window.ceMemory.signedIn(true); } catch {}
+        }
         state.view = "chat";
         state.mode = "ask";
         publishSession();
@@ -407,10 +433,13 @@
 
   function bindChat() {
     mount.querySelector("[data-logout]").addEventListener("click", async () => {
-      try { await api("/api/guide/logout", { method: "POST", body: "{}" }); } catch {}
-      sessionStorage.removeItem(TOKEN_KEY);
-      sessionStorage.removeItem(EMAIL_KEY);
-      try { localStorage.removeItem(TOKEN_KEY); } catch {}
+      if (window.ceMemory && typeof window.ceMemory.signOut === "function") {
+        await window.ceMemory.signOut();
+      } else {
+        try { await api("/api/guide/logout", { method: "POST", body: "{}" }); } catch {}
+      }
+      writeAuth(TOKEN_KEY, "");
+      writeAuth(EMAIL_KEY, "");
       state.token = "";
       state.quota = null;
       state.email = "";

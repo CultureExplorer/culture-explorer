@@ -11,7 +11,7 @@
           '<a class="btn btn-green" href="/inheritance">View your collection</a>' +
           '<a class="btn" href="' + SUBSCRIBE + '" target="_blank" rel="noopener">Subscribe for free</a>' +
         "</div>" +
-        '<p class="earn-confirm__signin">Already a subscriber? <a href="' + SIGN_IN + '">Sign in</a>.</p>' +
+        '<p class="earn-confirm__signin" data-ce-earn-session>Already a subscriber? <a href="' + SIGN_IN + '">Sign in</a>.</p>' +
       "</div>"
     );
   }
@@ -25,6 +25,11 @@
     var anchor = btn.parentElement || btn;
     anchor.insertAdjacentElement("afterend", card);
     card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (window.ceMemory && typeof window.ceMemory.signedIn === "function") {
+      window.ceMemory.signedIn().then(function (session) {
+        window.dispatchEvent(new CustomEvent("ce-session", { detail: session }));
+      }).catch(function () {});
+    }
   }
 
   document.addEventListener("click", function (event) {
