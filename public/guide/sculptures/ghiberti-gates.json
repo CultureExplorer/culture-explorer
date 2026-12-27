@@ -1,0 +1,34 @@
+{
+  "slug": "ghiberti-gates",
+  "title": "Gates of Paradise",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "The doors, full view",
+      "credit": "Sailko",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/37da089b364b3553bc2aefd9e254a6cb18af93e2-1558x2400.jpg"
+    },
+    {
+      "label": "Panels",
+      "caption": "Detail of the upper panels",
+      "credit": "Sailko",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/fe469ee4eee17a7ec22e49ec41bc53ee24f3921c-2248x2079.jpg"
+    },
+    {
+      "label": "Border Figures",
+      "caption": "Figures along the borders",
+      "credit": "Sailko",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6772697ec418abf6b7eb8d39b4d45c3232d9786b-1800x2400.jpg"
+    },
+    {
+      "label": "Self-Portrait",
+      "caption": "Ghiberti's self-portrait in the border",
+      "credit": "Yair Haklai",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6cde6f0687db8ba17bde12e880dd7697078f9414-1350x2400.jpg"
+    }
+  ]
+}

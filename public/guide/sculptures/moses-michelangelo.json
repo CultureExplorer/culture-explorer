@@ -1,0 +1,38 @@
+{
+  "slug": "moses-michelangelo",
+  "title": "Moses",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, full figure",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/65eaa268a26ce6c3e7713cd2ffbec02772aed984-1600x2400.jpg"
+    },
+    {
+      "label": "Three-Quarter",
+      "caption": "Closer three-quarter view",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/2e098ff02fccb7bf182303ed9a0f0c647828b688-1600x2400.jpg"
+    },
+    {
+      "label": "Angled View",
+      "caption": "Three-quarter view from the other side",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/79fdda29ff82b427f494fef21710773874af2d5c-1600x2400.jpg"
+    },
+    {
+      "label": "Head Detail",
+      "caption": "Head and beard detail",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6bd7f89e88c73ea63ed5d4cc088ae12b8b6e2c55-1600x2400.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "0285f6b21ed545918511f4ee0fcd40ff",
+    "note": "3D scan of a bronze cast (jerryfisher, CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "golden-buddha-wat-traimit",
+  "title": "The Golden Buddha of Wat Traimit",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, full figure",
+      "credit": "Ddalbiez",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/884f56f61dfd67663b8964a1d27a0802258d3df9-1920x2400.jpg"
+    },
+    {
+      "label": "Profile",
+      "caption": "Profile view",
+      "credit": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/ecae4786ef3ecaf391f97be340d062f1e0681636-1491x2400.jpg"
+    },
+    {
+      "label": "Closer Profile",
+      "caption": "Closer profile of the head and shoulders",
+      "credit": "Midhun Subhash",
+      "license": "CC0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/cab2f72a071972ed2ff00017b5f4dff719e8d329-2260x2400.jpg"
+    },
+    {
+      "label": "Upper Body",
+      "caption": "Closer frontal view of the upper body",
+      "credit": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a809818ee28a0e12bead9022a02fef3e96ac23d9-1648x2400.jpg"
+    }
+  ]
+}

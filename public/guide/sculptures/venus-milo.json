@@ -1,0 +1,38 @@
+{
+  "slug": "venus-milo",
+  "title": "Venus de Milo",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view",
+      "credit": "Jean-Pol GRANDMONT",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/70f61e5169621d8cac4e5187adcac79d8984212a-1558x2400.jpg"
+    },
+    {
+      "label": "Left Side",
+      "caption": "Left side view",
+      "credit": "smerikal",
+      "license": "CC BY-SA 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/cf7b98dd195861f5d6b90bc509edc612eae29e70-1519x2400.jpg"
+    },
+    {
+      "label": "Back",
+      "caption": "Back view",
+      "credit": "Caeciliusinhorto",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a8caf00bdb772d3bed385058f7b8e1a3170bd2d6-1178x2400.jpg"
+    },
+    {
+      "label": "Profile",
+      "caption": "Head in profile",
+      "credit": "Bradley Weber",
+      "license": "CC BY 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/7529c60b7474aaa453840a628ac3f257f7fa2b84-2400x1600.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "53082b5d6cef4c34a9701a2a24f58075",
+    "note": "3D scan of a plaster cast (SMK – National Gallery of Denmark, CC0). Drag to rotate, scroll or pinch to zoom."
+  }
+}

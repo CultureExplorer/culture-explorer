@@ -9,6 +9,10 @@
   width: 100%;
 }
 
+.sculpture-viewer.sv-photos-only {
+  gap: 0;
+}
+
 .sculpture-viewer .sv-toggle {
   display: inline-flex;
   align-items: stretch;
@@ -137,7 +141,7 @@
 
 .sculpture-viewer .sv-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--sv-thumb-cols, 4), minmax(0, 1fr));
   gap: 0.55rem;
   width: 100%;
   margin: 0 auto;
