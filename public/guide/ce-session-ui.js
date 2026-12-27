@@ -51,6 +51,18 @@
     });
   }
 
+  function paintGuideLede(session) {
+    const email = emailOf(session);
+    const signedIn = Boolean(session && session.ok);
+    document.querySelectorAll("[data-ce-guide-lede]").forEach(function (lede) {
+      lede.textContent = signedIn
+        ? (email
+            ? "Logged in as " + email + ". Ask about a painting, a city, or a table worth booking."
+            : "You are signed in. Ask about a painting, a city, or a table worth booking.")
+        : "Think of it as a well-traveled friend who knows art history, hidden neighborhoods, and where to eat near the museum. Tap a question to see a sample answer, then sign in with your newsletter email to ask your own.";
+    });
+  }
+
   function paintEarnNotes(session) {
     const email = emailOf(session);
     const signedIn = Boolean(session && session.ok && email);
@@ -67,6 +79,7 @@
   function paint(session) {
     paintSignInLinks(session);
     paintHomeNotes(session);
+    paintGuideLede(session);
     paintEarnNotes(session);
   }
 

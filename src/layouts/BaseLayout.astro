@@ -43,10 +43,19 @@ const {
     }
     .header-inner {
       width: min(1440px, calc(100% - 32px));
+      min-width: 0;
+    }
+    .brand {
+      flex-shrink: 0;
     }
     .nav {
       gap: 6px;
       flex-wrap: nowrap;
+      min-width: 0;
+      justify-content: flex-end;
+    }
+    .nav a.btn {
+      flex-shrink: 0;
     }
     .social-links {
       gap: 0.7rem;
@@ -110,17 +119,27 @@ const {
       max-width: 16.5rem;
     }
     .nav a.nav-session.is-signed-in {
-      max-width: min(18.5rem, 24vw);
+      flex: 0 1 12.75rem;
+      max-width: 12.75rem;
+      min-width: 0;
+      justify-content: flex-start;
       overflow: hidden;
     }
     .nav-session__text {
       flex-shrink: 0;
     }
     .nav-session__email {
+      flex: 1 1 auto;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .foot-steps a[data-ce-signin].is-signed-in {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
     }
     .foot-steps {
       flex-wrap: wrap;
@@ -143,6 +162,10 @@ const {
         padding: 0.48rem 0.58rem;
         font-size: 0.7rem;
       }
+      .nav a.nav-session.is-signed-in {
+        flex-basis: 11.5rem;
+        max-width: 11.5rem;
+      }
     }
     @media (width <= 900px) {
       .site-header { position: sticky; }
@@ -159,12 +182,22 @@ const {
         font-size: 0.92rem;
         letter-spacing: 0.02em;
       }
+      .nav a.btn {
+        flex-shrink: 1;
+      }
       .nav a.nav-session,
       .nav a.nav-session.is-signed-in {
+        flex: 1 1 auto;
         max-width: none;
+        overflow: visible;
+      }
+      .nav a.nav-session.is-signed-in .nav-session__text {
+        display: inline;
       }
       .nav-session__email {
         white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
         overflow-wrap: anywhere;
       }
     }

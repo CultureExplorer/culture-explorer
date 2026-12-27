@@ -52,7 +52,8 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
 
       <div id="member-signed-in" class="member-signed-in" hidden>
         <div class="kicker">Your subscription</div>
-        <h2>Logged in as <span id="member-email-display"></span></h2>
+        <h2>Logged in as</h2>
+        <p id="member-email-display" class="member-email"></p>
         <p id="member-tier" class="lede" hidden></p>
         <p class="lede">You can ask the Guide, and your Inheritance stays with this email.</p>
         <div class="member-signed-in__actions">
@@ -173,6 +174,13 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       margin: 1.2rem auto;
       text-align: left;
     }
+    .member-form[hidden],
+    #member-signed-out[hidden],
+    #member-signed-in[hidden],
+    #member-checking[hidden],
+    #member-tier[hidden] {
+      display: none !important;
+    }
     .member-form input {
       background: var(--paper);
       border: 1px solid var(--rule);
@@ -181,7 +189,13 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     .quiet-note { color: var(--ink-3); }
     .quiet-note a { border-bottom: 1px solid var(--rule); }
     .member-signed-in h2 {
-      margin: 0.45rem 0 0.8rem;
+      margin: 0.45rem 0 0.35rem;
+    }
+    .member-email {
+      margin: 0 0 0.85rem;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.2;
       overflow-wrap: anywhere;
     }
     .member-signed-in__actions {
