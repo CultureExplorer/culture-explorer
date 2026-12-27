@@ -30,39 +30,100 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
   </section>
 
   <section id="sign-in" class="sign-in-band">
-    <div class="wrap-narrow">
-      <div class="kicker">Already a subscriber?</div>
-      <h2>Sign in with your Culture Explorer newsletter email.</h2>
-      <p class="lede">Use the same address that receives the newsletter. We will send a short code. After that you can ask the Guide, and keep your Inheritance with that email.</p>
-      <p id="member-status" class="muted"></p>
-      <form id="member-gate" class="member-form">
-        <label for="member-email">Newsletter email</label>
-        <input id="member-email" type="email" autocomplete="email" required placeholder="the email on your subscription" />
-        <button class="btn btn-green" type="submit">Send a code</button>
-      </form>
-      <form id="member-code" class="member-form" hidden>
-        <label for="member-code-input">Code from your email</label>
-        <input id="member-code-input" inputmode="numeric" maxlength="6" required placeholder="000000" />
-        <button class="btn btn-green" type="submit">Sign in</button>
-      </form>
-      <p class="quiet-note">Not subscribed yet? <a href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>.</p>
+    <div class="wrap-narrow sign-in-panel">
+      <p id="member-checking" class="muted">Checking your subscription…</p>
+      <div id="member-signed-out" hidden>
+        <div class="kicker">Already a subscriber?</div>
+        <h2>Sign in with your Culture Explorer newsletter email.</h2>
+        <p class="lede">Use the same address that receives the newsletter. We will send a short code. After that you can ask the Guide, and keep your Inheritance with that email.</p>
+        <p id="member-status" class="muted"></p>
+        <form id="member-gate" class="member-form">
+          <label for="member-email">Newsletter email</label>
+          <input id="member-email" type="email" autocomplete="email" required placeholder="the email on your subscription" />
+          <button class="btn btn-green" type="submit">Send a code</button>
+        </form>
+        <form id="member-code" class="member-form" hidden>
+          <label for="member-code-input">Code from your email</label>
+          <input id="member-code-input" inputmode="numeric" maxlength="6" required placeholder="000000" />
+          <button class="btn btn-green" type="submit">Sign in</button>
+        </form>
+        <p class="quiet-note">Not subscribed yet? <a href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>.</p>
+      </div>
+
+      <div id="member-signed-in" class="member-signed-in" hidden>
+        <div class="kicker">Your subscription</div>
+        <h2>Logged in as <span id="member-email-display"></span></h2>
+        <p id="member-tier" class="lede" hidden></p>
+        <p class="lede">You can ask the Guide, and your Inheritance stays with this email.</p>
+        <div class="member-signed-in__actions">
+          <a class="btn btn-green" href="/#ask-the-guide">Ask the Guide</a>
+          <button class="btn" type="button" id="member-sign-out">Sign out</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <Fragment slot="end">
-    <script is:inline src="/guide/ce-memory.js"></script>
     <script is:inline>
       (function () {
+        var checking = document.getElementById("member-checking");
+        var signedOut = document.getElementById("member-signed-out");
+        var signedIn = document.getElementById("member-signed-in");
         var status = document.getElementById("member-status");
         var gate = document.getElementById("member-gate");
         var codeForm = document.getElementById("member-code");
         var emailInput = document.getElementById("member-email");
-        if (!window.ceMemory || !gate) return;
-        window.ceMemory.signedIn().then(function (session) {
-          if (!session) return;
-          status.textContent = "You are signed in as " + session.email + ".";
-          gate.hidden = true;
-        }).catch(function () {});
+        var emailDisplay = document.getElementById("member-email-display");
+        var tierDisplay = document.getElementById("member-tier");
+        var signOut = document.getElementById("member-sign-out");
+        if (!window.ceMemory || !gate || !signedOut || !signedIn) return;
+
+        function hideChecking() {
+          if (checking) checking.hidden = true;
+        }
+
+        function showSignedIn(session) {
+          var email = String((session && session.email) || window.ceMemory.storedEmail() || "").trim();
+          if (!session || !session.ok) {
+            showSignedOut();
+            return;
+          }
+          emailDisplay.textContent = email || "your newsletter email";
+          var tier = session.tierLabel || window.ceMemory.tierLabel(session);
+          if (tier) {
+            tierDisplay.hidden = false;
+            tierDisplay.textContent = tier + " subscription.";
+          } else {
+            tierDisplay.hidden = true;
+            tierDisplay.textContent = "";
+          }
+          hideChecking();
+          signedOut.hidden = true;
+          signedIn.hidden = false;
+        }
+
+        function showSignedOut() {
+          hideChecking();
+          signedIn.hidden = true;
+          signedOut.hidden = false;
+          gate.hidden = false;
+          codeForm.hidden = true;
+          status.textContent = "";
+        }
+
+        function refresh() {
+          window.ceMemory.signedIn(true).then(function (session) {
+            if (session && session.ok) showSignedIn(session);
+            else showSignedOut();
+          }).catch(showSignedOut);
+        }
+
+        refresh();
+        window.addEventListener("ce-session", function (event) {
+          if (event.detail && event.detail.ok) showSignedIn(event.detail);
+          else if (event.detail === null) showSignedOut();
+        });
+
         gate.addEventListener("submit", async function (event) {
           event.preventDefault();
           status.textContent = "Sending a code…";
@@ -79,12 +140,22 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
           status.textContent = "Signing in…";
           try {
             await window.ceMemory.verify(emailInput.value, document.getElementById("member-code-input").value);
-            status.textContent = "You are signed in. You can ask the Guide, and your Inheritance will stay with this email.";
-            gate.hidden = true;
-            codeForm.hidden = true;
+            var session = await window.ceMemory.signedIn(true);
+            if (session && session.ok) showSignedIn(session);
+            else {
+              status.textContent = "You are signed in. You can ask the Guide, and your Inheritance will stay with this email.";
+              gate.hidden = true;
+              codeForm.hidden = true;
+            }
           } catch (err) {
             status.textContent = err.message;
           }
+        });
+        signOut?.addEventListener("click", async function () {
+          signOut.disabled = true;
+          await window.ceMemory.signOut();
+          signOut.disabled = false;
+          showSignedOut();
         });
       })();
     </script>
@@ -93,7 +164,15 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
   <style>
     .member-head { max-width: 44rem; margin-left: auto; margin-right: auto; text-align: center; }
     .sign-in-band { background: var(--cream); }
-    .member-form { display: grid; gap: 0.55rem; max-width: 28rem; margin: 1.2rem 0; }
+    .sign-in-panel { text-align: center; }
+    .sign-in-panel .lede { margin-left: auto; margin-right: auto; }
+    .member-form {
+      display: grid;
+      gap: 0.55rem;
+      max-width: 28rem;
+      margin: 1.2rem auto;
+      text-align: left;
+    }
     .member-form input {
       background: var(--paper);
       border: 1px solid var(--rule);
@@ -101,5 +180,16 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     }
     .quiet-note { color: var(--ink-3); }
     .quiet-note a { border-bottom: 1px solid var(--rule); }
+    .member-signed-in h2 {
+      margin: 0.45rem 0 0.8rem;
+      overflow-wrap: anywhere;
+    }
+    .member-signed-in__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.3rem;
+    }
   </style>
 </BaseLayout>

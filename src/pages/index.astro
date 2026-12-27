@@ -381,7 +381,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <a class="btn btn-solid" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
           <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Explore the essays</a>
         </div>
-        <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in</a> or see <a href="/membership">membership benefits</a>.</p>
+        <p class="quiet-note" data-ce-home-session>Already a subscriber? <a href="/membership#sign-in">Sign in</a> or see <a href="/membership">membership benefits</a>.</p>
       </div>
     </div>
   </section>
@@ -729,7 +729,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         <p class="lede">Everyone can look at Today’s Masterpiece, the Art Gallery, How to See, selected essays, and the London, Paris, and Rome 3-day tours. A free Culture Explorer newsletter subscription opens the other cities’ 3-day tours and Ask the Guide. Paid and Founding Culture Explorer newsletter subscriptions open the longer walks, the archive, Dining Concierge, and the communities.</p>
       </div>
       <MembershipMatrix subscribeFree={subscribeFree} subscribePaid={subscribePaid} />
-      <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in with your newsletter email</a>.</p>
+      <p class="quiet-note" data-ce-home-session="footer">Already a subscriber? <a href="/membership#sign-in">Sign in with your newsletter email</a>.</p>
     </div>
   </section>
 
@@ -1216,6 +1216,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       color: var(--ink-3);
       margin: 1rem auto 0;
       max-width: 46rem;
+      overflow-wrap: anywhere;
     }
     .guide-bar {
       display: grid;

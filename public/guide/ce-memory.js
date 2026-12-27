@@ -1,11 +1,51 @@
 (() => {
+  if (window.ceMemory) return;
+
   const WORKER = "https://ce-work-guide.misty-wind-15e1.workers.dev";
   const TOKEN_KEY = "ce_guide_token";
+  const EMAIL_KEY = "ce_guide_email";
   const LOCAL_KEY = "ce_inheritance";
 
-  function token() {
-    try { return sessionStorage.getItem(TOKEN_KEY) || ""; }
+  let cachedSession;
+
+  function readStore(store, key) {
+    try { return store.getItem(key) || ""; }
     catch { return ""; }
+  }
+
+  function writeStore(store, key, value) {
+    try {
+      if (value) store.setItem(key, value);
+      else store.removeItem(key);
+    } catch {}
+  }
+
+  function token() {
+    return readStore(sessionStorage, TOKEN_KEY) || readStore(localStorage, TOKEN_KEY);
+  }
+
+  function storedEmail() {
+    return readStore(sessionStorage, EMAIL_KEY) || readStore(localStorage, EMAIL_KEY);
+  }
+
+  function rememberToken(value) {
+    const next = String(value || "").trim();
+    writeStore(sessionStorage, TOKEN_KEY, next);
+    writeStore(localStorage, TOKEN_KEY, next);
+  }
+
+  function rememberEmail(email) {
+    const value = String(email || "").trim();
+    if (!value) return;
+    writeStore(sessionStorage, EMAIL_KEY, value);
+    writeStore(localStorage, EMAIL_KEY, value);
+  }
+
+  function clearAuth() {
+    writeStore(sessionStorage, TOKEN_KEY, "");
+    writeStore(localStorage, TOKEN_KEY, "");
+    writeStore(sessionStorage, EMAIL_KEY, "");
+    writeStore(localStorage, EMAIL_KEY, "");
   }
 
   function localItems() {
@@ -22,6 +62,33 @@
     window.dispatchEvent(new Event("ce-inheritance"));
   }
 
+  function tierLabel(session) {
+    const quota = session && session.quota ? session.quota : {};
+    const tier = String((session && session.tier) || quota.tier || "").toLowerCase();
+    if (quota.founding || tier === "founding") return "Founding newsletter";
+    if (tier === "paid" || tier === "comp") return "Paid newsletter";
+    if (tier === "free" || quota.limit === 3) return "Free newsletter";
+    return "";
+  }
+
+  function normalizeSession(session) {
+    if (!session || !session.ok) return null;
+    const email = String(session.email || storedEmail() || "").trim();
+    if (email) rememberEmail(email);
+    return {
+      ...session,
+      ok: true,
+      email,
+      tierLabel: tierLabel(session),
+    };
+  }
+
+  function publish(session) {
+    cachedSession = session;
+    window.dispatchEvent(new CustomEvent("ce-session", { detail: session }));
+    return session;
+  }
+
   async function api(path, options = {}) {
     const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
     const t = token();
@@ -34,26 +101,35 @@
 
   window.ceMemory = {
     worker: WORKER,
-    signedIn: async function () {
+    token,
+    storedEmail,
+    rememberEmail,
+    tierLabel,
+    signedIn: async function (force) {
+      if (!force && cachedSession !== undefined) return cachedSession;
       try {
-        const s = await api("/api/guide/session", { method: "GET" });
-        return s.ok ? s : null;
+        const session = normalizeSession(await api("/api/guide/session", { method: "GET" }));
+        return publish(session);
       } catch {
-        return null;
+        return publish(null);
       }
     },
     requestCode: function (email) {
+      rememberEmail(email);
       return api("/api/guide/request-access", { method: "POST", body: JSON.stringify({ email }) });
     },
     verify: async function (email, code) {
       const verified = await api("/api/guide/verify", { method: "POST", body: JSON.stringify({ email, code }) });
-      if (verified.token) sessionStorage.setItem(TOKEN_KEY, verified.token);
+      if (verified.token) rememberToken(verified.token);
+      rememberEmail(verified.email || email);
+      cachedSession = undefined;
+      await window.ceMemory.signedIn(true);
       return verified;
     },
     signOut: async function () {
       try { await api("/api/guide/logout", { method: "POST", body: "{}" }); } catch {}
-      try { sessionStorage.removeItem(TOKEN_KEY); } catch {}
-      try { localStorage.removeItem(TOKEN_KEY); } catch {}
+      clearAuth();
+      publish(null);
     },
     load: async function () {
       const session = await window.ceMemory.signedIn();

@@ -105,6 +105,23 @@ const {
       background: #16110c;
       border-color: #16110c;
     }
+    .nav a.nav-session {
+      min-width: 0;
+      max-width: 16.5rem;
+    }
+    .nav a.nav-session.is-signed-in {
+      max-width: min(18.5rem, 24vw);
+      overflow: hidden;
+    }
+    .nav-session__text {
+      flex-shrink: 0;
+    }
+    .nav-session__email {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .foot-steps {
       flex-wrap: wrap;
       gap: 10px;
@@ -142,6 +159,14 @@ const {
         font-size: 0.92rem;
         letter-spacing: 0.02em;
       }
+      .nav a.nav-session,
+      .nav a.nav-session.is-signed-in {
+        max-width: none;
+      }
+      .nav-session__email {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
     }
   </style>
 </head>
@@ -168,7 +193,7 @@ const {
         <a class:list={["btn", active === "editorial" && "is-active"]} href="/#films-essays">Essays & Films</a>
         <a class:list={["btn", active === "community" && "is-active"]} href="/community">Community</a>
         <a class:list={["btn", active === "membership" && "is-active"]} href="/membership">Membership</a>
-        <a class="btn" href="/membership#sign-in">Sign In</a>
+        <a class="btn nav-session" href="/membership#sign-in" data-ce-signin aria-label="Sign In">Sign In</a>
         <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
@@ -197,7 +222,7 @@ const {
             <a class="btn" href="/atlas">The Art Gallery</a>
             <a class="btn" href="/inheritance">Inheritance</a>
             <a class="btn" href="/membership">Membership</a>
-            <a class="btn" href="/membership#sign-in">Sign In</a>
+            <a class="btn" href="/membership#sign-in" data-ce-signin>Sign In</a>
           </div>
         </div>
         <div>
@@ -264,6 +289,8 @@ const {
     window.addEventListener("storage", paintInheritanceCount);
     window.addEventListener("ce-inheritance", paintInheritanceCount);
   </script>
+  <script is:inline src="/guide/ce-memory.js"></script>
+  <script is:inline src="/guide/ce-session-ui.js"></script>
   <script is:inline src="/guide/earn-confirm.js"></script>
   <script is:inline src="/js/tour-boot.js"></script>
   <slot name="end" />
