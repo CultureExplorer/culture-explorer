@@ -1,0 +1,38 @@
+{
+  "slug": "laocoon",
+  "title": "Laocoön and His Sons",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view",
+      "credit": "Wilfredo Rodríguez",
+      "license": "CC0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/c65d96421a4f892ea5e507204fc43442d0b1a736-2209x2400.jpg"
+    },
+    {
+      "label": "Side",
+      "caption": "Lateral view",
+      "credit": "Livioandronico2013",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/c32f38b55299f5b532a8201a2d6f50834d50c5d1-1527x2400.jpg"
+    },
+    {
+      "label": "Rear",
+      "caption": "Rear three-quarter view",
+      "credit": "Jerzy Strzelecki",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/ad4f14ce7e6f7ac7541925560ba631ba2dc33c7e-1936x2400.jpg"
+    },
+    {
+      "label": "Face Detail",
+      "caption": "Laocoön's face and raised arm",
+      "credit": "Livioandronico2013",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a38bd01b2018498be82b5496ce84bbebe142b11b-2400x1558.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "4e253a98bfc842cabfe7610c38daa7ab",
+    "note": "3D scan of a historic plaster cast (Bonn Center for Digital Humanities, CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

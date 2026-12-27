@@ -1,0 +1,385 @@
+(function () {
+  const img = document.getElementById("work-image");
+  const ritual = img && img.closest(".ritual-art");
+  if (!img || !ritual) return;
+
+  const slug = slugFromPath();
+  if (!slug) return;
+
+  loadConfig(slug).then(function (config) {
+    if (!config || !Array.isArray(config.photos) || !config.photos.length) return;
+    mountViewer(config);
+  }).catch(function () {});
+
+  function slugFromPath() {
+    const parts = location.pathname.replace(/\/+$/, "").split("/");
+    const i = parts.lastIndexOf("works");
+    return i >= 0 ? decodeURIComponent(parts[i + 1] || "") : "";
+  }
+
+  function loadConfig(id) {
+    const inline = document.getElementById("sculpture-viewer-config");
+    if (inline && inline.textContent) {
+      try { return Promise.resolve(JSON.parse(inline.textContent)); }
+      catch (err) { /* fall through to fetch */ }
+    }
+    return fetch("/guide/sculptures/" + encodeURIComponent(id) + ".json").then(function (res) {
+      if (!res.ok) throw new Error("missing config");
+      return res.json();
+    });
+  }
+
+  function creditLine(photo) {
+    return photo.label + " · Photo: " + photo.credit + " (" + photo.license + ")";
+  }
+
+  function embedUrl(uid) {
+    return "https://sketchfab.com/models/" + uid + "/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0&ui_hint=2";
+  }
+
+  function mountViewer(config) {
+    const photos = config.photos;
+    const title = config.title || img.alt || "Sculpture";
+    let index = 0;
+    let mode = "photos";
+    let scanMounted = false;
+
+    img.setAttribute("data-sv-ready", "1");
+    ritual.classList.add("sculpture-viewer");
+
+    const toggle = el("div", "sv-toggle");
+    toggle.setAttribute("role", "tablist");
+    toggle.setAttribute("aria-label", "View mode");
+    const photosBtn = toggleBtn("Photos (" + photos.length + ")", true);
+    const scanBtn = toggleBtn("3D View", false);
+    scanBtn.insertAdjacentHTML("afterbegin", rotateIcon());
+    toggle.append(photosBtn, scanBtn);
+
+    const photoPane = el("div", "sv-photo-pane");
+    const frame = el("div", "sv-frame");
+    const zoomBtn = el("button", "sv-zoom");
+    zoomBtn.type = "button";
+    zoomBtn.textContent = "Zoom";
+    zoomBtn.setAttribute("aria-label", "Open zoom viewer");
+
+    const caption = el("p", "sv-caption");
+    caption.id = "sculpture-caption";
+
+    const thumbs = el("div", "sv-thumbs");
+    thumbs.setAttribute("role", "listbox");
+    thumbs.setAttribute("aria-label", "Photograph angles");
+
+    photos.forEach(function (photo, i) {
+      const btn = el("button", "sv-thumb");
+      btn.type = "button";
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-label", photo.label);
+      const thumbImg = document.createElement("img");
+      thumbImg.src = photo.url;
+      thumbImg.alt = "";
+      const label = document.createElement("span");
+      label.textContent = photo.label;
+      btn.append(thumbImg, label);
+      btn.addEventListener("click", function () { showPhoto(i); });
+      thumbs.appendChild(btn);
+    });
+
+    const scanPane = el("div", "sv-scan-pane");
+    scanPane.hidden = true;
+    const scanFrame = el("div", "sv-scan-frame");
+    const placeholder = el("p", "sv-scan-placeholder");
+    placeholder.textContent = "Loading 3D scan…";
+    scanFrame.appendChild(placeholder);
+    const scanNote = el("p", "sv-scan-note");
+    scanNote.textContent = (config.scan && config.scan.note) || "";
+    scanPane.append(scanFrame, scanNote);
+
+    ritual.insertBefore(toggle, img);
+    frame.append(img, zoomBtn);
+    photoPane.append(frame, caption, thumbs);
+    ritual.append(photoPane, scanPane);
+
+    const lightbox = buildLightbox();
+    document.body.appendChild(lightbox.root);
+
+    photosBtn.addEventListener("click", function () { setMode("photos"); });
+    scanBtn.addEventListener("click", function () { setMode("scan"); });
+    zoomBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      openLightbox();
+    });
+    frame.addEventListener("click", function () { openLightbox(); });
+
+    document.addEventListener("keydown", onKey);
+
+    showPhoto(0);
+
+    function toggleBtn(label, pressed) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+      btn.textContent = label;
+      return btn;
+    }
+
+    function setMode(next) {
+      mode = next;
+      const photosOn = mode === "photos";
+      photosBtn.setAttribute("aria-pressed", photosOn ? "true" : "false");
+      scanBtn.setAttribute("aria-pressed", photosOn ? "false" : "true");
+      photoPane.hidden = !photosOn;
+      scanPane.hidden = photosOn;
+      if (!photosOn) mountScan();
+    }
+
+    function mountScan() {
+      if (scanMounted || !config.scan || !config.scan.uid) return;
+      scanMounted = true;
+      const iframe = document.createElement("iframe");
+      iframe.title = title + " 3D scan";
+      iframe.src = embedUrl(config.scan.uid);
+      iframe.allow = "autoplay; fullscreen; xr-spatial-tracking";
+      iframe.setAttribute("loading", "eager");
+      scanFrame.innerHTML = "";
+      scanFrame.appendChild(iframe);
+    }
+
+    function showPhoto(next) {
+      index = (next + photos.length) % photos.length;
+      const photo = photos[index];
+      img.src = photo.url;
+      img.alt = title + " — " + photo.caption;
+      caption.textContent = creditLine(photo);
+      Array.prototype.forEach.call(thumbs.children, function (btn, i) {
+        const on = i === index;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (!lightbox.root.hidden) lightbox.show(photo);
+    }
+
+    function onKey(ev) {
+      if (lightbox.root.hidden) {
+        if (mode !== "photos") return;
+        if (ev.key === "ArrowLeft") { ev.preventDefault(); showPhoto(index - 1); }
+        if (ev.key === "ArrowRight") { ev.preventDefault(); showPhoto(index + 1); }
+        return;
+      }
+      if (ev.key === "Escape") { ev.preventDefault(); closeLightbox(); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); showPhoto(index - 1); }
+      if (ev.key === "ArrowRight") { ev.preventDefault(); showPhoto(index + 1); }
+      if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); lightbox.zoomBy(0.25); }
+      if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); lightbox.zoomBy(-0.25); }
+    }
+
+    function openLightbox() {
+      if (mode !== "photos") return;
+      lightbox.open(photos[index]);
+    }
+
+    function closeLightbox() {
+      lightbox.close();
+    }
+
+    function buildLightbox() {
+      const root = el("div", "sv-lightbox");
+      root.hidden = true;
+      root.setAttribute("role", "dialog");
+      root.setAttribute("aria-modal", "true");
+      root.setAttribute("aria-label", "Zoomed photograph");
+
+      const bar = el("div", "sv-lightbox__bar");
+      const tools = el("div", "sv-lightbox__tools");
+      const zoomOut = iconBtn("−", "Zoom out");
+      const zoomIn = iconBtn("+", "Zoom in");
+      tools.append(zoomOut, zoomIn);
+      const meta = el("p", "sv-lightbox__meta");
+      const closeBtn = iconBtn("×", "Close zoom viewer");
+      closeBtn.classList.add("sv-lightbox__close");
+      bar.append(tools, meta, closeBtn);
+
+      const stage = el("div", "sv-lightbox__stage");
+      const prev = iconBtn("‹", "Previous angle");
+      prev.classList.add("sv-lightbox__nav", "sv-lightbox__nav--prev");
+      const next = iconBtn("›", "Next angle");
+      next.classList.add("sv-lightbox__nav", "sv-lightbox__nav--next");
+      const view = document.createElement("img");
+      view.alt = "";
+      stage.append(prev, view, next);
+      root.append(bar, stage);
+
+      const state = {
+        scale: 1,
+        x: 0,
+        y: 0,
+        fit: 1,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        pinchStart: 0,
+        pinchScale: 1,
+      };
+
+      zoomIn.addEventListener("click", function () { zoomBy(0.35); });
+      zoomOut.addEventListener("click", function () { zoomBy(-0.35); });
+      closeBtn.addEventListener("click", closeLightbox);
+      prev.addEventListener("click", function () { showPhoto(index - 1); });
+      next.addEventListener("click", function () { showPhoto(index + 1); });
+      root.addEventListener("click", function (ev) {
+        if (ev.target === root) closeLightbox();
+      });
+
+      stage.addEventListener("wheel", function (ev) {
+        ev.preventDefault();
+        zoomBy(ev.deltaY < 0 ? 0.18 : -0.18);
+      }, { passive: false });
+
+      stage.addEventListener("dblclick", function (ev) {
+        ev.preventDefault();
+        if (state.scale > 1.05) resetView();
+        else {
+          state.scale = 2.4;
+          applyTransform();
+        }
+      });
+
+      stage.addEventListener("pointerdown", function (ev) {
+        if (ev.target.closest("button")) return;
+        stage.setPointerCapture(ev.pointerId);
+        state.dragging = state.scale > 1.01;
+        state.lastX = ev.clientX;
+        state.lastY = ev.clientY;
+        if (state.dragging) stage.classList.add("is-panning");
+      });
+      stage.addEventListener("pointermove", function (ev) {
+        if (!state.dragging) return;
+        state.x += ev.clientX - state.lastX;
+        state.y += ev.clientY - state.lastY;
+        state.lastX = ev.clientX;
+        state.lastY = ev.clientY;
+        applyTransform();
+      });
+      function endDrag() {
+        state.dragging = false;
+        stage.classList.remove("is-panning");
+      }
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
+      stage.addEventListener("touchstart", function (ev) {
+        if (ev.touches.length === 2) {
+          state.pinchStart = touchDist(ev.touches);
+          state.pinchScale = state.scale;
+        }
+      }, { passive: true });
+      stage.addEventListener("touchmove", function (ev) {
+        if (ev.touches.length === 2 && state.pinchStart) {
+          ev.preventDefault();
+          const dist = touchDist(ev.touches);
+          state.scale = clamp(state.pinchScale * (dist / state.pinchStart), 1, 6);
+          if (state.scale === 1) { state.x = 0; state.y = 0; }
+          applyTransform();
+        }
+      }, { passive: false });
+      stage.addEventListener("touchend", function () {
+        state.pinchStart = 0;
+      });
+
+      view.addEventListener("load", function () {
+        fitImage();
+        resetView();
+      });
+      window.addEventListener("resize", function () {
+        if (root.hidden) return;
+        fitImage();
+        applyTransform();
+      });
+
+      function iconBtn(text, label) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = text;
+        btn.setAttribute("aria-label", label);
+        return btn;
+      }
+
+      function fitImage() {
+        const sw = stage.clientWidth;
+        const sh = stage.clientHeight;
+        const nw = view.naturalWidth || 1;
+        const nh = view.naturalHeight || 1;
+        state.fit = Math.min(sw / nw, sh / nh, 1) * 0.92;
+        view.style.width = nw + "px";
+        view.style.height = nh + "px";
+      }
+
+      function resetView() {
+        state.scale = 1;
+        state.x = 0;
+        state.y = 0;
+        applyTransform();
+      }
+
+      function zoomBy(delta) {
+        state.scale = clamp(state.scale + delta, 1, 6);
+        if (state.scale === 1) { state.x = 0; state.y = 0; }
+        applyTransform();
+      }
+
+      function applyTransform() {
+        const s = state.fit * state.scale;
+        view.style.transform = "translate(-50%, -50%) translate(" + state.x + "px, " + state.y + "px) scale(" + s + ")";
+      }
+
+      function show(photo) {
+        meta.textContent = creditLine(photo);
+        view.alt = title + " — " + photo.caption;
+        if (view.getAttribute("src") !== photo.url) view.src = photo.url;
+        if (view.complete && view.naturalWidth) {
+          fitImage();
+          resetView();
+        }
+      }
+
+      return {
+        root: root,
+        zoomBy: zoomBy,
+        show: show,
+        open: function (photo) {
+          root.hidden = false;
+          document.body.classList.add("sv-lightbox-open");
+          show(photo);
+          closeBtn.focus();
+        },
+        close: function () {
+          root.hidden = true;
+          document.body.classList.remove("sv-lightbox-open");
+          resetView();
+        },
+      };
+    }
+  }
+
+  function el(tag, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  }
+
+  function rotateIcon() {
+    return '<svg class="sv-rotate-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.2-5.5"/><path d="M20 4v5h-5"/></svg>';
+  }
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function touchDist(touches) {
+    const a = touches[0];
+    const b = touches[1];
+    const dx = a.clientX - b.clientX;
+    const dy = a.clientY - b.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+})();
