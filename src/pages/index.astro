@@ -90,7 +90,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
 ---
 <BaseLayout
   title={meta.title}
-  description="Look closely at one masterpiece a day, walk 10 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
+  description="Look closely at one masterpiece a day, walk 14 cities with mapped guides, and ask a guide about art, travel, and where to eat. Films, essays, and a book club from Culture Explorer."
   canonical={meta.canonical}
   image={meta.image}
   active={meta.active}
@@ -104,10 +104,10 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="hero-copy">
       <div class="hero-pill">Today · Piazza della Signoria</div>
       <h1>A field guide to beauty, memory, and civilization.</h1>
-      <p class="lede">Discover one masterpiece a day, walk ten of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
+      <p class="lede">Discover one masterpiece a day, walk fourteen of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href="#masterpiece">See Today’s Painting</a>
-        <a class="btn" href="#city-guides">Walk 10 Great Cities</a>
+        <a class="btn" href="#city-guides">Walk 14 Great Cities</a>
       </div>
     </div>
   </section>
@@ -122,8 +122,8 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="offer-grid">
         <article>
           <div class="num">01</div>
-          <h3>10 City Guides</h3>
-          <p>Rome, Florence, Paris, Kyoto, and six more — with 3-, 5-, and 7-day walking routes built around what truly deserves your time.</p>
+          <h3>14 City Guides</h3>
+          <p>Rome, Florence, Paris, Kyoto, and ten more — with 3-, 5-, and 7-day walking routes built around what truly deserves your time.</p>
         </article>
         <article>
           <div class="num">02</div>
@@ -186,15 +186,15 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Cultural Journeys</div>
-        <h2>Walk ten great cities like you actually know them.</h2>
+        <h2>Walk fourteen great cities like you actually know them.</h2>
         <p class="lede">Skip the rushed checklist. Each guide maps out 3, 5, or 7 unhurried days of art, architecture, neighborhood walks, and places worth lingering.</p>
       </div>
       <div class="badge-row">
-        <span>10 Cities</span>
+        <span>14 Cities</span>
         <span>3 / 5 / 7-Day Tours</span>
         <span>Interactive Maps</span>
       </div>
-      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the ten Culture Explorer cities"></div>
+      <div id="home-journeys-map" class="home-map" role="img" aria-label="Map of the fourteen Culture Explorer cities"></div>
       <div class="city-grid" data-city-grid>
         {OPEN_CITIES.map((city) => (
           <a class="card" href={`/cities/${city.slug}/tour/`} data-city={city.slug} hidden={!fallbackCitySlugs.has(city.slug)}>
@@ -228,7 +228,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
         })();
       </script>
       <p class="section-cta">
-        <a class="btn" href="/journeys">See all 10 city guides</a>
+        <a class="btn" href="/journeys">See all 14 city guides</a>
       </p>
       <p class="quiet-note">Want help with dinner? Paid and Founding members get our personal dining concierge in every city.</p>
     </div>
@@ -518,7 +518,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head member-head">
         <div class="kicker">Become a Member</div>
         <h2>Start free. Go deeper when you’re ready.</h2>
-        <p class="lede">Start free with occasional essays and Today’s Masterpiece — or unlock weekly articles, the full archive, all ten city guides, all four member communities, and our personal dining concierge with a Paid or Founding Culture Explorer newsletter subscription.</p>
+        <p class="lede">Start free with occasional essays and Today’s Masterpiece — or unlock weekly articles, the full archive, all fourteen city guides, all four member communities, and our personal dining concierge with a Paid or Founding Culture Explorer newsletter subscription.</p>
       </div>
       <div class="tier-grid">
         <article class="tier">
@@ -527,7 +527,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <ul>
             <li>Occasional newsletter articles</li>
             <li>Today’s Masterpiece, every day</li>
-            <li>Previews of all 10 city guides</li>
+            <li>Previews of all 14 city guides</li>
             <li>3 Ask the Guide questions per day</li>
             <li>Occasional access to select subscriber chats and community threads</li>
           </ul>
@@ -539,7 +539,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
           <ul>
             <li>Weekly articles and the complete essay archive</li>
             <li>Full access to all four existing member communities (including Book Club)</li>
-            <li>Full access to all 10 city guides with 3-, 5-, and 7-day mapped routes</li>
+            <li>Full access to all 14 city guides with 3-, 5-, and 7-day mapped routes</li>
             <li>30 Ask the Guide questions per day</li>
             <li>Personal Dining Booking Concierge in every city</li>
           </ul>
