@@ -1,0 +1,85 @@
+---
+interface Props {
+  subscribeFree?: string
+  subscribePaid?: string
+  showActions?: boolean
+}
+
+const {
+  subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe",
+  subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe",
+  showActions = true,
+} = Astro.props
+---
+<div class="tier-grid tier-grid-4">
+  <article class="tier">
+    <div class="kicker">Everyone</div>
+    <h3>Look, walk, and begin without signing in</h3>
+    <ul>
+      <li>Today’s Masterpiece, every day</li>
+      <li>The Art Gallery and How to See</li>
+      <li>Selected essays</li>
+      <li>London, Paris, and Rome 3-day city tours</li>
+    </ul>
+    {showActions && <a class="btn" href="/see">Start with Today’s Masterpiece</a>}
+  </article>
+  <article class="tier">
+    <div class="kicker">Free newsletter</div>
+    <h3>A daily companion, still free</h3>
+    <ul>
+      <li>Everything open to everyone</li>
+      <li>All other cities’ 3-day tours</li>
+      <li>Ask the Guide, 3 questions a day</li>
+      <li>Occasional articles</li>
+      <li>Occasional subscriber community access</li>
+    </ul>
+    {showActions && <a class="btn" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>}
+  </article>
+  <article class="tier tier-paid">
+    <div class="kicker">Paid newsletter</div>
+    <h3>The full routes, archive, and concierge</h3>
+    <ul>
+      <li>Everything in the free newsletter</li>
+      <li>All 5-day and 7-day city tours</li>
+      <li>Ask the Guide, 30 questions a day</li>
+      <li>Dining Concierge</li>
+      <li>Weekly articles and the full archive</li>
+      <li>eBooks and all four communities</li>
+    </ul>
+    {showActions && <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Join with a paid subscription</a>}
+  </article>
+  <article class="tier">
+    <div class="kicker">Founding newsletter</div>
+    <h3>Patronage, with room to ask freely</h3>
+    <ul>
+      <li>Everything in Paid</li>
+      <li>Unlimited Ask the Guide</li>
+      <li>Priority Dining Concierge</li>
+      <li>Patronage that supports Culture Explorer’s work</li>
+    </ul>
+    {showActions && <a class="btn" href={subscribePaid} target="_blank" rel="noopener">Become a Founding subscriber</a>}
+  </article>
+</div>
+<style>
+  .tier-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .tier {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 1.7rem 1.4rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .tier-paid { background: #efe4cf; }
+  .tier h3 { margin: 0.4rem 0 1rem; }
+  .tier ul { margin: 0 0 1.4rem; padding-left: 1.1rem; color: var(--ink-2); flex: 1; }
+  .tier li { margin-bottom: 0.45rem; }
+  .tier .btn { align-self: flex-start; }
+  @media (max-width: 900px) {
+    .tier-grid-4 { grid-template-columns: 1fr; }
+  }
+</style>

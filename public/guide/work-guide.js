@@ -24,6 +24,12 @@
     quota: null,
     mode: "ask",
     booking: emptyBooking(),
+    demoQuestion: "",
+  };
+
+  const DEMO_FLORENCE = {
+    question: "Plan 3 unhurried days in Florence",
+    answer: "Give Florence three slow days, and let the city teach you in the order it was built.\n\nOn the first morning, stand in Piazza del Duomo before the crowds thicken. Walk around the Baptistery, look at the bronze doors, then step back far enough to see Brunelleschi’s dome rise behind the marble. After lunch, cross to Piazza della Signoria. Stay with the square: Palazzo Vecchio, the Loggia dei Lanzi, and the copy of David at the palace door. This is Florence as a public argument about beauty and power.\n\nOn the second day, give the Uffizi a morning, not a sprint. Choose a few rooms and stay with them. Botticelli’s Birth of Venus and Primavera reward a long look more than a checklist. In the afternoon, walk to the Accademia and meet Michelangelo’s David in the Tribune, then wander the streets toward Santa Croce if your feet still want stone and quiet.\n\nOn the third day, cross the Arno. Walk Ponte Vecchio, then climb through the Oltrarno toward Palazzo Pitti and the Boboli Gardens. End, if you can, at San Miniato al Monte, where the whole city sits below you in one view.\n\nEat near where you already are. A simple lunch by the river or in the Oltrarno will serve you better than chasing a famous table across town. Leave one hour each day with nothing planned. Florence is generous to people who linger.",
   };
 
   function emptyBooking() {
@@ -83,6 +89,13 @@
   }
 
   boot();
+  window.addEventListener("ce-guide-demo", function (event) {
+    if (state.view === "chat") return;
+    state.demoQuestion = DEMO_FLORENCE.question;
+    state.view = "demo";
+    state.error = "";
+    render();
+  });
 
   async function boot() {
     try {
@@ -101,27 +114,69 @@
       mount.innerHTML = shell("Work Guide", "Checking your subscription…", "");
       return;
     }
+    if (state.view === "demo") {
+      const asked = DEMO_FLORENCE.question;
+      const answer = DEMO_FLORENCE.answer;
+      mount.innerHTML = shell(
+        "A sample from the Guide",
+        "This is a written demonstration, so you can hear the voice before you sign in.",
+        `
+        <div class="ce-guide__thread" data-thread>
+          <div class="ce-guide__bubble ce-guide__bubble--user">${escapeHtml(asked)}</div>
+          <div class="ce-guide__bubble ce-guide__bubble--guide">${formatText(answer)}</div>
+        </div>
+        <div class="ce-guide__demo-note">
+          <p>To ask your own questions, sign in with your Culture Explorer newsletter email. Free subscribers may ask 3 questions a day. Paid subscribers may ask 30. Founding subscribers may ask without a daily limit.</p>
+          <p>
+            <a href="/membership#sign-in">Sign in</a>
+            ·
+            <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe for free</a>
+          </p>
+          <button type="button" class="ce-guide__ghost" data-demo-signin>Sign in with your newsletter email</button>
+        </div>`
+      );
+      const signin = mount.querySelector("[data-demo-signin]");
+      if (signin) {
+        signin.addEventListener("click", function () {
+          state.view = "gate";
+          render();
+          const email = mount.querySelector("#ce-email");
+          if (email) email.focus();
+        });
+      }
+      return;
+    }
     if (state.view === "gate") {
       mount.innerHTML = shell(
         isCityGuide() ? "Ask about this city" : "Discuss this work",
         isCityGuide()
-          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding Culture Explorer members can also request table bookings."
-          : "Subscribers can talk through the work with a guide. Free members get 3 questions a day.",
+          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding Culture Explorer newsletter subscriptions can also request table bookings."
+          : "Subscribers can talk through the work with a guide. Free newsletter subscribers get 3 questions a day.",
         `
         <form data-step="email">
-          <label for="ce-email">Substack email</label>
+          <label for="ce-email">Newsletter email</label>
           <input id="ce-email" type="email" autocomplete="email" required
-            placeholder="the email on your subscription" value="${escapeAttr(state.email)}">
+            placeholder="the email on your Culture Explorer subscription" value="${escapeAttr(state.email)}">
           <button type="submit">Send a code</button>
           <p class="ce-guide__msg">${escapeHtml(state.error)}</p>
           <p class="ce-guide__hint">
-            Use the address on your Culture Explorer subscription.
+            Use the address on your Culture Explorer newsletter subscription.
             Not subscribed?
-            <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Join on Substack</a>.
+            <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe for free</a>.
+            Already know the Guide?
+            <button type="button" class="ce-guide__textlink" data-show-demo>Read a sample answer</button>
           </p>
         </form>`
       );
       bindGate();
+      const demoBtn = mount.querySelector("[data-show-demo]");
+      if (demoBtn) {
+        demoBtn.addEventListener("click", function () {
+          state.demoQuestion = DEMO_FLORENCE.question;
+          state.view = "demo";
+          render();
+        });
+      }
       return;
     }
     if (state.view === "code") {

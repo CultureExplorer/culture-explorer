@@ -120,9 +120,29 @@
   margin: 0.75rem 0 0;
 }
 
-.ce-guide__hint a {
+.ce-guide__hint a,
+.ce-guide__demo-note a {
   color: var(--ce-ink);
 }
+.ce-guide__textlink {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ce-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+.ce-guide__demo-note {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ce-line);
+  color: var(--ce-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.ce-guide__demo-note p { margin: 0 0 0.7rem; }
 
 .ce-guide__thread {
   display: flex;
