@@ -1,0 +1,371 @@
+/* Museum-grade multi-angle photo viewer + click-to-load 3D scan.
+   Scoped to .sculpture-viewer so other work pages stay unchanged. */
+
+.sculpture-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.sculpture-viewer .sv-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 0 1px 0 rgba(22, 17, 12, 0.04);
+}
+
+.sculpture-viewer .sv-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1;
+}
+
+.sculpture-viewer .sv-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sculpture-viewer .sv-toggle button:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+.sculpture-viewer .sv-rotate-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.sculpture-viewer .sv-photo-pane,
+.sculpture-viewer .sv-scan-pane {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.sculpture-viewer .sv-photo-pane[hidden],
+.sculpture-viewer .sv-scan-pane[hidden] {
+  display: none;
+}
+
+.sculpture-viewer .sv-frame,
+.sculpture-viewer .sv-scan-frame {
+  position: relative;
+  width: 100%;
+  background: #efe6d4;
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sculpture-viewer .sv-frame {
+  cursor: zoom-in;
+}
+
+.look-layout .sculpture-viewer img#work-image,
+.ritual-art .sculpture-viewer img#work-image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(54vh, calc(100vh - 22rem));
+  object-fit: contain;
+  object-position: center center;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  margin: 0 auto;
+}
+
+.sculpture-viewer .sv-zoom {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: rgba(251, 246, 236, 0.92);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sculpture-viewer .sv-zoom:hover,
+.sculpture-viewer .sv-zoom:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.sculpture-viewer .sv-caption,
+.sculpture-viewer .sv-scan-note {
+  margin: 0;
+  max-width: 36rem;
+  text-align: center;
+  color: var(--ink-3);
+  font-family: var(--body);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.sculpture-viewer .sv-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sculpture-viewer .sv-thumb {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  padding: 0.28rem 0.28rem 0.4rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--ink-2);
+}
+
+.sculpture-viewer .sv-thumb.is-active {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.sculpture-viewer .sv-thumb:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+.look-layout .sculpture-viewer .sv-thumb img,
+.ritual-art .sculpture-viewer .sv-thumb img {
+  width: 100%;
+  height: 5.4rem;
+  max-height: none;
+  object-fit: contain;
+  object-position: center center;
+  border: 0;
+  background: #efe6d4;
+}
+
+.sculpture-viewer .sv-thumb span {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sculpture-viewer .sv-scan-frame {
+  aspect-ratio: 3 / 4;
+  min-height: min(54vh, 28rem);
+  max-height: min(70vh, 36rem);
+  background: #1a1612;
+}
+
+.sculpture-viewer .sv-scan-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sculpture-viewer .sv-scan-placeholder {
+  color: #e8dcc6;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Lightbox */
+.sv-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #16110c;
+  display: flex;
+  flex-direction: column;
+  color: #f4ead8;
+}
+
+.sv-lightbox[hidden] {
+  display: none;
+}
+
+.sv-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(208, 192, 166, 0.28);
+}
+
+.sv-lightbox__meta {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: #e8dcc6;
+  text-align: center;
+  flex: 1;
+}
+
+.sv-lightbox__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sv-lightbox__tools button,
+.sv-lightbox__close,
+.sv-lightbox__nav {
+  appearance: none;
+  border: 1px solid rgba(208, 192, 166, 0.45);
+  background: transparent;
+  color: #f4ead8;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.sv-lightbox__tools button:hover,
+.sv-lightbox__close:hover,
+.sv-lightbox__nav:hover,
+.sv-lightbox__tools button:focus-visible,
+.sv-lightbox__close:focus-visible,
+.sv-lightbox__nav:focus-visible {
+  background: #f4ead8;
+  color: #16110c;
+}
+
+.sv-lightbox__stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sv-lightbox__stage.is-panning {
+  cursor: grabbing;
+}
+
+.sv-lightbox__stage img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.sv-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.sv-lightbox__nav--prev { left: 0.8rem; }
+.sv-lightbox__nav--next { right: 0.8rem; }
+
+body.sv-lightbox-open {
+  overflow: hidden;
+}
+
+@media (width <= 900px) {
+  .look-layout .sculpture-viewer img#work-image,
+  .ritual-art .sculpture-viewer img#work-image {
+    width: 100%;
+    max-height: none;
+  }
+
+  .sculpture-viewer .sv-thumbs {
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .look-layout .sculpture-viewer .sv-thumb img,
+  .ritual-art .sculpture-viewer .sv-thumb img {
+    height: 5.2rem;
+  }
+
+  .sculpture-viewer .sv-scan-frame {
+    min-height: 22rem;
+    max-height: none;
+    aspect-ratio: 3 / 4;
+  }
+
+  .sv-lightbox__bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sv-lightbox__meta {
+    order: 3;
+    flex: 1 0 100%;
+    font-size: 0.82rem;
+  }
+
+  .sv-lightbox__nav--prev { left: 0.4rem; }
+  .sv-lightbox__nav--next { right: 0.4rem; }
+}
+
+@media (width <= 420px) {
+  .sculpture-viewer .sv-toggle button {
+    padding: 0.46rem 0.72rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .sculpture-viewer .sv-thumb span {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+}

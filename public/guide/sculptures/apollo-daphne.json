@@ -1,0 +1,38 @@
+{
+  "slug": "apollo-daphne",
+  "title": "Apollo and Daphne",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view",
+      "credit": "Architas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/445c28d06714f05761e90a194246b2f1a9aa8e2d-1553x2400.jpg"
+    },
+    {
+      "label": "Laurel Side",
+      "caption": "Side view from the laurel tree",
+      "credit": "Sailko",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/9b259b5dae7c0e896fc3be4982789f9a77a4367c-1623x2400.jpg"
+    },
+    {
+      "label": "Rear Side",
+      "caption": "Rear-side view, Daphne from behind",
+      "credit": "Antoine Taveneaux",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/0dabc72383dbe89969e028d36fa9f985843fe7aa-1275x2400.jpg"
+    },
+    {
+      "label": "Faces & Hands",
+      "caption": "Detail of the faces and Daphne's leaf hands",
+      "credit": "Antoine Taveneaux",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/c1293502afbda3c81455ca1bab950baba820c932-1590x2400.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "57333014332a49f4b3346bc73ef7fc16",
+    "note": "3D scan of Bernini's marble group (Andrew, CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

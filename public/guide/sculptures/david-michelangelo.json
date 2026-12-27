@@ -1,0 +1,38 @@
+{
+  "slug": "david-michelangelo",
+  "title": "David",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, full figure",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/d4fa0446de40950fcbe7fe50ffbd26b00f554860-1600x2400.jpg"
+    },
+    {
+      "label": "Profile",
+      "caption": "Left profile, full figure",
+      "credit": "Clara Polo Sabat",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/567e2528b4f28929d3371c6c9b2f8fac594b0200-1600x2400.jpg"
+    },
+    {
+      "label": "Back",
+      "caption": "Back, full figure",
+      "credit": "Francesco Bini",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/521814786909abff80f2df94643c3558ab03a9ff-1292x2400.jpg"
+    },
+    {
+      "label": "Head Detail",
+      "caption": "Head and upper body detail",
+      "credit": "Jörg Bittner Unna",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/e39a362b1a8d3e90099daa72a84b5c8ad2a673f0-1800x2400.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "8f4827cf36964a17b90bad11f48298ac",
+    "note": "3D scan of a bronze cast (jerryfisher, CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}
