@@ -7,6 +7,11 @@ html.ce-tour-gated #day-detail {
   display: none !important;
 }
 
+html.ce-tour-gated .ce-tour-note,
+html.ce-tour-pending .ce-tour-note {
+  display: none;
+}
+
 .ce-tour-note {
   max-width: 40rem;
   margin: 0 0 1.25rem;
@@ -23,7 +28,7 @@ html.ce-tour-gated #day-detail {
 
 .ce-tour-gate {
   max-width: 36rem;
-  margin: 1.5rem auto 0.4rem;
+  margin: 1.15rem auto 0.4rem;
   padding: 1.7rem 1.5rem 1.55rem;
   border: 1px solid var(--rule, #d0c0a6);
   background: var(--cream, #fbf6ec);
@@ -104,11 +109,14 @@ html.ce-tour-gated #day-detail {
 }
 
 .ce-tour-gate__msg {
-  min-height: 1.2em;
-  margin: 0.15rem 0 0;
+  margin: 0;
   color: #7a2e2e;
   font-size: 0.92rem;
   text-align: center;
+}
+
+.ce-tour-gate__msg:empty {
+  display: none;
 }
 
 .ce-tour-gate__hint {
@@ -123,6 +131,7 @@ html.ce-tour-gated #day-detail {
   color: var(--ink, #16110c);
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  white-space: nowrap;
 }
 
 .ce-tour-gate__status {

@@ -182,7 +182,7 @@
             <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Checking…" : "Open the tour"}</button>
             <button class="btn" type="button" data-back>Use another email</button>
           </div>
-          <p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>
+          ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
         </form>`;
       bindCode();
       return;
@@ -218,7 +218,7 @@
         <div class="ce-tour-gate__actions">
           <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
         </div>
-        <p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>
+        ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
       </form>
       <p class="ce-tour-gate__hint">
         Use the address on your Culture Explorer subscription.
