@@ -93,8 +93,26 @@
     } catch {
       state.view = "gate";
     }
+    publishSession();
     render();
   }
+
+  function publishSession() {
+    window.dispatchEvent(new CustomEvent("ce-guide-session", {
+      detail: {
+        source: "guide",
+        ok: state.view === "chat",
+        email: state.email,
+        quota: state.quota,
+      },
+    }));
+  }
+
+  window.addEventListener("ce-guide-session", (event) => {
+    const detail = event.detail || {};
+    if (!detail.source || detail.source === "guide") return;
+    boot();
+  });
 
   function render() {
     if (state.view === "loading") {
@@ -323,6 +341,7 @@
         rememberEmail(verified.email || state.email);
         state.view = "chat";
         state.mode = "ask";
+        publishSession();
       } catch (err) {
         state.error = err.message;
         state.view = "code";
@@ -345,6 +364,7 @@
       state.messages = [];
       state.mode = "ask";
       state.booking = emptyBooking();
+      publishSession();
       render();
     });
     mount.querySelectorAll("[data-mode]").forEach((btn) => {
