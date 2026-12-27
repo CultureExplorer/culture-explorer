@@ -125,12 +125,15 @@ const {
       justify-content: flex-start;
       overflow: hidden;
     }
-    .nav-session__text {
+    .nav a.nav-session .nav-session__text {
       flex-shrink: 0;
+      white-space: nowrap;
     }
-    .nav-session__email {
+    .nav a.nav-session .nav-session__email {
+      display: block;
       flex: 1 1 auto;
       min-width: 0;
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -188,13 +191,15 @@ const {
       .nav a.nav-session,
       .nav a.nav-session.is-signed-in {
         flex: 1 1 auto;
-        max-width: none;
+        max-width: 100%;
         overflow: visible;
+        white-space: normal;
       }
       .nav a.nav-session.is-signed-in .nav-session__text {
         display: inline;
       }
-      .nav-session__email {
+      .nav a.nav-session .nav-session__email {
+        display: inline;
         white-space: normal;
         overflow: visible;
         text-overflow: unset;
