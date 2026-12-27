@@ -54,8 +54,90 @@ function essayCard(post: { title: string; href: string; date: string; image: str
   }
 }
 
-const usedEssays = new Set<string>()
-const latestEssay = recentPool[0] ? essayCard(recentPool[0], "Latest") : null
+const PILLAR_THEME: Record<string, string> = {
+  art: "Art and lasting beauty",
+  architecture: "Architecture and civic memory",
+  travel: "Travel and living cities",
+  literature: "Literature and moral imagination",
+  philosophy: "Philosophy and clear judgment",
+}
+
+function essayTheme(post: { title: string; subtitle: string; pillars: string[] }): string {
+  const words = String(post.subtitle || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean)
+  if (words.length >= 3 && words.length <= 5) return words.join(" ")
+  if (post.pillars.length >= 2) {
+    const first = post.pillars[0]
+    const second = post.pillars[1]
+    const firstLabel = first.charAt(0).toUpperCase() + first.slice(1)
+    return `${firstLabel} and ${second}`
+  }
+  return PILLAR_THEME[post.pillars[0]] || "Original essays worth keeping"
+}
+
+function essayFocus(post: { imageWidth?: number; imageHeight?: number }): string {
+  if (post.imageWidth && post.imageHeight && post.imageHeight > post.imageWidth * 1.05) return "center 18%"
+  return "center 28%"
+}
+
+type FeaturedEssay = {
+  title: string
+  href: string
+  image: string
+  theme: string
+  focus: string
+}
+
+function featuredEssay(post: { title: string; href: string; date: string; image: string; subtitle: string; imageWidth?: number; imageHeight?: number }): FeaturedEssay {
+  const card = essayCard(post, "Featured")
+  return {
+    title: card.title,
+    href: card.href,
+    image: card.image,
+    theme: essayTheme(card),
+    focus: essayFocus(post),
+  }
+}
+
+function calendarDate(now = new Date()): string {
+  return now.toISOString().slice(0, 10)
+}
+
+function hashSeed(text: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function pickDailyFeatured(popular: FeaturedEssay[], recent: FeaturedEssay[], dateKey: string): FeaturedEssay[] {
+  const picks: FeaturedEssay[] = []
+  if (popular.length) picks.push(popular[hashSeed(`${dateKey}:popular`) % popular.length])
+  const recentChoices = recent.filter((post) => !picks.some((pick) => pick.href === post.href))
+  if (recentChoices.length) picks.push(recentChoices[hashSeed(`${dateKey}:recent`) % recentChoices.length])
+  else if (!picks.length && recent.length) picks.push(recent[hashSeed(`${dateKey}:recent`) % recent.length])
+  return picks
+}
+
+const popularFeaturedPool = popularPool.filter((post) => post.href && post.image && post.title).slice(0, 5).map(featuredEssay)
+const recentFeaturedPool = recentPool.filter((post) => post.href && post.image && post.title).slice(0, 5).map(featuredEssay)
+const featuredEssayPools = { popular: popularFeaturedPool, recent: recentFeaturedPool }
+const featuredEssays = pickDailyFeatured(popularFeaturedPool, recentFeaturedPool, calendarDate())
+const essaySwapPool = [...recentPool, ...popularPool]
+  .filter((post, index, list) => post.href && post.image && post.title && list.findIndex((item) => item.href === post.href) === index)
+  .map((post) => ({
+    title: post.title,
+    href: post.href,
+    date: post.date,
+    image: post.image,
+    subtitle: post.subtitle,
+    pillars: pillarsFor(`${post.title} ${post.subtitle}`),
+  }))
+
+const usedEssays = new Set<string>(featuredEssays.map((post) => post.href))
+const latestSource = recentPool.find((post) => !usedEssays.has(post.href))
+const latestEssay = latestSource ? essayCard(latestSource, "Latest") : null
 if (latestEssay) usedEssays.add(latestEssay.href)
 const mostReadSource = popularPool.find((post) => !usedEssays.has(post.href))
 const mostReadEssay = mostReadSource ? essayCard(mostReadSource, "Most Read") : null
@@ -189,13 +271,116 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="newsletter-invite__card">
         <div class="kicker">The Culture Explorer newsletter</div>
-        <h2>21,000+ readers exploring art, architecture, history, faith, and philosophy.</h2>
-        <p class="lede">Original essays arrive as a quiet companion: one work, one city, one idea worth keeping. Subscribe for free, or read a few pieces first.</p>
+        <h2>Great art. Great books. Ideas worth keeping.</h2>
+        <p class="lede">Join over 21,000 readers exploring art, architecture, history, faith and philosophy through original essays.</p>
+        {featuredEssays.length > 0 && (
+          <div class="newsletter-invite__essays" data-featured-essays>
+            {featuredEssays.map((post) => (
+              <a class="newsletter-essay" href={post.href} target="_blank" rel="noopener" data-newsletter-featured>
+                <span class="newsletter-essay__thumb">
+                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" style={`object-position:${post.focus}`} />
+                </span>
+                <span class="newsletter-essay__copy">
+                  <strong>{post.title}</strong>
+                  <span>{post.theme}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+        {(popularFeaturedPool.length > 0 || recentFeaturedPool.length > 0) && (
+          <script is:inline define:vars={{ featuredEssayPools, essaySwapPool }}>
+            (function () {
+              function todayKey() {
+                var now = new Date();
+                var month = String(now.getMonth() + 1).padStart(2, "0");
+                var day = String(now.getDate()).padStart(2, "0");
+                return now.getFullYear() + "-" + month + "-" + day;
+              }
+              function hashSeed(text) {
+                var hash = 2166136261;
+                for (var i = 0; i < text.length; i++) {
+                  hash ^= text.charCodeAt(i);
+                  hash = Math.imul(hash, 16777619);
+                }
+                return hash >>> 0;
+              }
+              function pickDaily(popular, recent, dateKey) {
+                var picks = [];
+                if (popular.length) picks.push(popular[hashSeed(dateKey + ":popular") % popular.length]);
+                var recentChoices = recent.filter(function (post) {
+                  return !picks.some(function (pick) { return pick.href === post.href; });
+                });
+                if (recentChoices.length) picks.push(recentChoices[hashSeed(dateKey + ":recent") % recentChoices.length]);
+                else if (!picks.length && recent.length) picks.push(recent[hashSeed(dateKey + ":recent") % recent.length]);
+                return picks;
+              }
+              function applyFeatured(row, post) {
+                row.href = post.href;
+                var img = row.querySelector("img");
+                if (img) {
+                  img.src = post.image;
+                  img.alt = post.title;
+                  img.style.objectPosition = post.focus || "center 28%";
+                }
+                var title = row.querySelector("strong");
+                if (title) title.textContent = post.title;
+                var theme = row.querySelector(".newsletter-essay__copy span");
+                if (theme) theme.textContent = post.theme;
+              }
+              function applyLower(card, post) {
+                card.href = post.href;
+                card.setAttribute("data-pillars", (post.pillars || []).join(" "));
+                var img = card.querySelector("img");
+                if (img) {
+                  img.src = post.image;
+                  img.alt = post.title;
+                }
+                var meta = card.querySelector(".meta");
+                if (meta) {
+                  var label = (meta.textContent || "").split("·")[0].trim() || "Essay";
+                  meta.textContent = label + " · " + post.date;
+                }
+                var heading = card.querySelector("h3");
+                if (heading) heading.textContent = post.title;
+                var hook = card.querySelector("p");
+                if (post.subtitle) {
+                  if (!hook) {
+                    hook = document.createElement("p");
+                    card.querySelector(".body").appendChild(hook);
+                  }
+                  hook.textContent = post.subtitle;
+                } else if (hook) {
+                  hook.remove();
+                }
+              }
+              var picks = pickDaily(featuredEssayPools.popular || [], featuredEssayPools.recent || [], todayKey());
+              var rows = document.querySelectorAll("[data-newsletter-featured]");
+              for (var i = 0; i < rows.length && i < picks.length; i++) applyFeatured(rows[i], picks[i]);
+              function reconcileLower() {
+                var used = {};
+                picks.forEach(function (post) { if (post.href) used[post.href] = true; });
+                var lowerCards = document.querySelectorAll("#films-essays a.card[href*='newsletter.thecultureexplorer.com']");
+                lowerCards.forEach(function (card) {
+                  if (!used[card.href]) {
+                    used[card.href] = true;
+                    return;
+                  }
+                  var replacement = (essaySwapPool || []).find(function (post) { return post.href && !used[post.href]; });
+                  if (!replacement) return;
+                  applyLower(card, replacement);
+                  used[replacement.href] = true;
+                });
+              }
+              if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reconcileLower);
+              else reconcileLower();
+            })();
+          </script>
+        )}
         <div class="newsletter-invite__actions">
-          <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
+          <a class="btn btn-solid" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
           <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Explore the essays</a>
         </div>
-        <p class="quiet-note">Already a subscriber? <a href="/membership#sign-in">Sign in</a> or see <a href="/membership">membership benefits</a>.</p>
       </div>
     </div>
   </section>
@@ -287,7 +472,7 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Films, essays, and news</div>
         <h2>Latest Films, Essays & Art & Culture News</h2>
-        <p class="lede">Short films and essays on the art, books, and traditions that still shape how we live.</p>
+        <p class="lede">A wider selection of films, essays, and news around the art, books, and traditions that still shape how we live.</p>
       </div>
       <div class="filters" data-pillar-filters>
         <button class="chip is-on" type="button" data-pillar="all">All</button>
@@ -365,10 +550,11 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       {popularEssays.length >= 2 && (
         <script is:inline define:vars={{ popularEssays }}>
           (function () {
+            function shufflePopular() {
             var cards = document.querySelectorAll("[data-essay-popular]");
             if (!cards.length || !popularEssays.length) return;
             var used = {};
-            document.querySelectorAll("[data-essay-fixed]").forEach(function (card) {
+            document.querySelectorAll("[data-essay-fixed], [data-newsletter-featured]").forEach(function (card) {
               if (card.href) used[card.href] = true;
             });
             var pool = popularEssays.filter(function (post) { return post.href && !used[post.href]; });
@@ -404,6 +590,9 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
                 hook.remove();
               }
             }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shufflePopular);
+            else shufflePopular();
           })();
         </script>
       )}
@@ -786,14 +975,74 @@ const subscribePaid = "https://newsletter.thecultureexplorer.com/subscribe"
       margin: 0 auto;
     }
     .newsletter-invite__card h2 { margin: 0.45rem 0 0.8rem; }
+    .newsletter-invite__essays {
+      margin: 1.5rem 0 0;
+      text-align: left;
+      border-top: 1px solid var(--rule);
+    }
+    .newsletter-essay {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      color: inherit;
+    }
+    .newsletter-essay__thumb {
+      display: block;
+      width: 148px;
+      height: 92px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #efe4cf;
+      border: 1px solid var(--rule);
+    }
+    .newsletter-essay__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .newsletter-essay__copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      min-width: 0;
+    }
+    .newsletter-essay__copy strong {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .newsletter-essay__copy span {
+      color: var(--ink-3);
+      font-size: 0.98rem;
+    }
     .newsletter-invite__actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-top: 1.3rem;
+      margin-top: 1.4rem;
     }
-    .newsletter-invite .quiet-note a { border-bottom: 1px solid var(--rule); }
+    @media (max-width: 640px) {
+      .newsletter-invite__card { padding: 1.7rem 1.15rem 1.5rem; }
+      .newsletter-essay {
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 0.85rem;
+      }
+      .newsletter-essay__thumb {
+        width: 112px;
+        height: 78px;
+      }
+      .newsletter-invite__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .newsletter-invite__actions .btn { width: 100%; }
+    }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
