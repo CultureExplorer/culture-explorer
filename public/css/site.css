@@ -924,7 +924,6 @@ body:has(#gallery-grid) .page-hero h1 {
   #gallery-grid .card .body { padding: 0.6rem 0.62rem 0.75rem; }
   #gallery-grid .story.is-clamped { display: none; }
   body:has(#gallery-grid) .page-hero { padding-top: 1.1rem; }
-}
   .member-compare,
   .member-compare tbody,
   .member-compare tr,
