@@ -29,10 +29,9 @@ const {
     <h3>A daily companion, still free</h3>
     <ul>
       <li>Everything open to everyone</li>
-      <li>3-day tours in every other city</li>
+      <li>3-day city guides across all cities</li>
       <li>Ask the Guide, 3 questions a day</li>
-      <li>Occasional articles</li>
-      <li>Occasional subscriber community access</li>
+      <li>Personal Inheritance log</li>
     </ul>
     {showActions && (
       <>
@@ -44,14 +43,15 @@ const {
   <article class="tier tier-paid">
     <div class="kicker">Paid newsletter</div>
     <p class="tier-price">$6 / month or $55 / year</p>
-    <h3>The full routes, archive, and concierge</h3>
+    <p class="tier-save">Save $17/year (24%) on the annual plan</p>
+    <h3>The full 5-day walks, archive, and concierge</h3>
     <ul>
       <li>Everything in the free newsletter</li>
-      <li>5-day and 7-day tours in every city</li>
+      <li>Full 5-day themed city tours across all cities</li>
       <li>Ask the Guide, 30 questions a day</li>
-      <li>Dining Concierge</li>
-      <li>Weekly articles and the full archive</li>
-      <li>eBooks and all four communities</li>
+      <li>Personal Dining Concierge</li>
+      <li>Book Club</li>
+      <li>Downloadable eBooks</li>
     </ul>
     {showActions && (
       <>
@@ -63,12 +63,13 @@ const {
   <article class="tier">
     <div class="kicker">Founding newsletter</div>
     <p class="tier-price">$100 / year</p>
-    <h3>Patronage, with room to ask freely</h3>
+    <h3>The 7-day walks, with room to ask freely</h3>
     <ul>
       <li>Everything in Paid</li>
-      <li>Unlimited Ask the Guide</li>
+      <li>Full 7-day themed city tours across all cities</li>
+      <li>Unlimited Ask the Guide questions</li>
+      <li>Topic recommendations</li>
       <li>Priority Dining Concierge</li>
-      <li>Patronage that supports Culture Explorer’s work</li>
     </ul>
     {showActions && (
       <>
@@ -91,14 +92,16 @@ const {
       </tr>
     </thead>
     <tbody>
-      <tr><td>Price</td><td>—</td><td>$0</td><td>$6 / month or $55 / year</td><td>$100 / year</td></tr>
+      <tr><td>Price</td><td>—</td><td>$0</td><td>$6 / month or $55 / year<br /><span class="tier-save">Save $17/year (24%)</span></td><td>$100 / year</td></tr>
       <tr><td>Masterpiece and gallery</td><td>Open</td><td>Included</td><td>Included</td><td>Included</td></tr>
-      <tr><td>3-day city routes</td><td>London, Paris, Rome</td><td>All 14</td><td>All 14</td><td>All 14</td></tr>
-      <tr><td>5- and 7-day routes</td><td>Locked</td><td>Locked</td><td>Included</td><td>Included</td></tr>
+      <tr><td>3-day city routes</td><td>London, Paris, Rome</td><td>All cities</td><td>All cities</td><td>All cities</td></tr>
+      <tr><td>5-day routes</td><td>Locked</td><td>Locked</td><td>Included</td><td>Included</td></tr>
+      <tr><td>7-day routes</td><td>Locked</td><td>Locked</td><td>Founding only</td><td>Included</td></tr>
       <tr><td>Ask the Guide</td><td>Written demo</td><td>3 a day</td><td>30 a day</td><td>Unlimited</td></tr>
-      <tr><td>Essays</td><td>Selected</td><td>Occasional</td><td>Weekly and archive</td><td>Paid benefits</td></tr>
-      <tr><td>Community</td><td>Public preview</td><td>Occasional access</td><td>All 4 chats</td><td>All 4 chats</td></tr>
+      <tr><td>Inheritance log</td><td>On this device</td><td>Personal log</td><td>Personal log</td><td>Personal log</td></tr>
+      <tr><td>Book Club and eBooks</td><td>Public preview</td><td>Occasional access</td><td>Included</td><td>Included</td></tr>
       <tr><td>Dining concierge</td><td>No</td><td>No</td><td>Included</td><td>Priority</td></tr>
+      <tr><td>Topic recommendations</td><td>No</td><td>No</td><td>No</td><td>Included</td></tr>
     </tbody>
   </table>
 )}
@@ -123,6 +126,12 @@ const {
     font-size: clamp(1.45rem, 2.4vw, 1.9rem);
     line-height: 1.15;
     color: var(--ink);
+  }
+  .tier-save {
+    margin: 0 0 0.35rem;
+    color: #3b5538;
+    font-size: 0.92rem;
+    font-weight: 600;
   }
   .tier h3 { margin: 0.4rem 0 1rem; }
   .tier ul { margin: 0 0 1.4rem; padding-left: 1.1rem; color: var(--ink-2); flex: 1; }

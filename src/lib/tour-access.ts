@@ -9,3 +9,11 @@ export type OpenThreeDayTourCity = (typeof OPEN_THREE_DAY_TOUR_CITIES)[number]
 export function isOpenThreeDayTourCity(slug: string): boolean {
   return (OPEN_THREE_DAY_TOUR_CITIES as readonly string[]).includes(slug)
 }
+
+/** 5-day tours: Paid, Founding, and Comp. 7-day tours: Founding only. */
+export const TOUR_TIER_COPY = {
+  threeOpen: "The 3-day tour is open to everyone.",
+  threeFree: "The 3-day tour is free for Culture Explorer newsletter subscribers.",
+  five: "The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions.",
+  seven: "The 7-day itinerary is open to Founding Members only.",
+} as const

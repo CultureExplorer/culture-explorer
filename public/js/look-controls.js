@@ -4,10 +4,11 @@
   if (!startBtn || !lookedBtn) return;
 
   var timer = document.querySelector("[data-timer]");
-  var seconds = timer ? Number(timer.getAttribute("data-seconds") || 0) : 0;
-  if (seconds === 180 || ((timer && timer.textContent) || "").trim() === "03:00") {
-    startBtn.textContent = "Start 3-minute look";
+  if (timer) {
+    timer.setAttribute("data-seconds", "180");
+    if (!timer.dataset.lookStarted) timer.textContent = "03:00";
   }
+  startBtn.textContent = "Start 3-minute look";
 
   lookedBtn.classList.add("look-skip");
   lookedBtn.style.display = "";

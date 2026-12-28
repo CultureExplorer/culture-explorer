@@ -44,6 +44,11 @@
     demoQuestion: "",
   };
 
+  const DEMO_ROME = {
+    question: "Plan 3 unhurried days in Rome",
+    answer: "Give Rome three slow days, with three stops a day, and let each day keep one clear subject.\n\nDay 1 is The civic body: Roman Forum, Colosseum, and Capitoline Museums. Start on the Forum from a raised viewpoint, find the Via Sacra, then walk the Colosseum as a machine for sorting a crowd. Finish on the Capitoline, where Michelangelo’s piazza holds the museums.\n\nDay 2 is The sacred machine: Pantheon, Piazza della Rotonda, and St. Peter’s Basilica. Enter the Pantheon and watch the oculus, then stand in the square long enough to see ordinary Roman life around the portico. Cross the river for St. Peter’s and take the nave slowly.\n\nDay 3 is Baroque persuasion: Santa Maria della Vittoria, Borghese Gallery, and San Carlo alle Quattro Fontane. In the Cornaro Chapel, look for Teresa, the angel, and the hidden window. Give the Borghese a timed visit. End at Borromini’s small church on the corner, where the walls seem to breathe.\n\nThis is a fixed illustrative sample of the public Rome 3-day pacing, not a live itinerary. Leave one unplanned hour each day. Rome is kinder to people who linger.",
+  };
+
   const DEMO_FLORENCE = {
     question: "Plan 3 unhurried days in Florence",
     answer: "Give Florence three slow days, and let the city teach you in the order it was built.\n\nOn the first morning, stand in Piazza del Duomo before the crowds thicken. Walk around the Baptistery, look at the bronze doors, then step back far enough to see Brunelleschi’s dome rise behind the marble. After lunch, cross to Piazza della Signoria. Stay with the square: Palazzo Vecchio, the Loggia dei Lanzi, and the copy of David at the palace door. This is Florence as a public argument about beauty and power.\n\nOn the second day, give the Uffizi a morning, not a sprint. Choose a few rooms and stay with them. Botticelli’s Birth of Venus and Primavera reward a long look more than a checklist. In the afternoon, walk to the Accademia and meet Michelangelo’s David in the Tribune, then wander the streets toward Santa Croce if your feet still want stone and quiet.\n\nOn the third day, cross the Arno. Walk Ponte Vecchio, then climb through the Oltrarno toward Palazzo Pitti and the Boboli Gardens. End, if you can, at San Miniato al Monte, where the whole city sits below you in one view.\n\nEat near where you already are. A simple lunch by the river or in the Oltrarno will serve you better than chasing a famous table across town. Leave one hour each day with nothing planned. Florence is generous to people who linger.",
@@ -51,7 +56,12 @@
 
   const DEMO_UFFIZI = {
     question: "Where should I eat near the Uffizi?",
-    answer: "Stay close to the museum and eat the way Florence still eats at midday: simply, without a performance.\n\nWhen you leave the Uffizi, do not chase a famous name across town. Walk a few streets behind the gallery, or toward the Arno, and look for a trattoria with a short handwritten menu and a room full of ordinary conversation. Order what the kitchen is already cooking — crostini, ribollita if the weather asks for it, a plate of vegetables, a glass of house wine.\n\nIf you want a quieter second hour, cross toward the Oltrarno. The streets there keep neighborhood tables, shorter waits, and a slower pace after the museum crowds. Sit long enough to taste the meal. Then walk the river instead of collecting another ticket.\n\nA Culture Explorer lunch near the Uffizi is less about the perfect reservation and more about staying in the same quarter that just asked you to look closely. Paid and Founding members can later ask the dining concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
+    answer: "This is a fixed illustrative sample, not a live availability check.\n\nStay within a short walk of the Uffizi and eat in the same quarter that just asked you to look closely.\n\nI Due Fratellini, Via dei Cimatori, is a tiny sandwich window a few minutes north of the gallery. Price band: inexpensive. Order a filled roll and eat standing if the counter is busy.\n\nCantinetta dei Verrazzano, Via dei Tavolini, is a wine bar and bakery in the same historic center streets. Price band: inexpensive to moderate. A glass of wine and a focaccia is enough if you want to keep walking.\n\nOsteria del Cinghiale Bianco, Borgo Santi Apostoli, sits between the Uffizi and the river. Price band: moderate. It is a classic trattoria for a sit-down lunch of Tuscan plates rather than a museum café.\n\nPaid and Founding members can later ask the Dining Concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
+  };
+
+  const DEMO_PRIMAVERA = {
+    question: "What's the hidden story in today's painting?",
+    answer: "Look first, and let Primavera keep its secret for a few quiet minutes.\n\nOn the right, Zephyrus, the blue-skinned wind, rushes in and seizes the nymph Chloris. Flowers leave her mouth as she turns, and the same passage becomes Flora, richly dressed, scattering roses on the ground. Read that right-hand group as one metamorphosis: pursuit, change, then spring walking forward.\n\nOn the left, Mercury raises his staff and disperses the clouds. The Three Graces dance in a linked circle between him and the center.\n\nVenus stands slightly behind the others, framed by the dark opening in the orange grove. Her quiet pose holds the picture while desire, dance, and weather move around her.\n\nThis sample is a written demonstration of the Guide’s voice, not a live answer. Signed-in members get a live reply tailored to the question they ask.",
   };
 
   function normalizeQuestion(value) {
@@ -64,12 +74,14 @@
 
   function paintingDemo() {
     const work = workFromMount();
-    const title = work.title || "today’s painting";
+    const slug = String(work.slug || "").toLowerCase();
+    const title = String(work.title || "");
+    if (slug === "botticelli-primavera" || /primavera/i.test(title)) return DEMO_PRIMAVERA;
     const artist = work.artist ? " by " + work.artist : "";
     const summary = work.summary || "";
     return {
       question: "What's the hidden story in today's painting?",
-      answer: "Look first, and let the picture keep its secret for a few quiet minutes.\n\nToday’s painting is " + title + artist + "." + (summary ? " " + summary : "") + "\n\nThe hidden story is rarely a code. It is usually a decision: where the light falls, what the hands are doing, how much empty space surrounds the figures, and which small object the painter refused to leave out. Start at the edges. A window, a fold of cloth, a distant road, or a shadow under a chair can tell you more than the title on the wall.\n\nThen return to the face, if there is one, and ask what the expression is doing while the rest of the picture stays still. Write only what you can see. The history can wait until after that slower looking. This sample is a written demonstration of the Guide’s voice, not a live answer.",
+      answer: "Look first, and let the picture keep its secret for a few quiet minutes.\n\nToday’s painting is " + (title || "today’s painting") + artist + "." + (summary ? " " + summary : "") + "\n\nThe hidden story is rarely a code. It is usually a decision: where the light falls, what the hands are doing, how much empty space surrounds the figures, and which small object the painter refused to leave out. Start at the edges. A window, a fold of cloth, a distant road, or a shadow under a chair can tell you more than the title on the wall.\n\nThen return to the face, if there is one, and ask what the expression is doing while the rest of the picture stays still. Write only what you can see. The history can wait until after that slower looking. This sample is a written demonstration of the Guide’s voice, not a live answer.",
     };
   }
 
@@ -77,7 +89,9 @@
     const key = normalizeQuestion(question);
     if (key === normalizeQuestion(DEMO_UFFIZI.question)) return DEMO_UFFIZI;
     if (key === normalizeQuestion("What's the hidden story in today's painting?")) return paintingDemo();
-    return DEMO_FLORENCE;
+    if (key === normalizeQuestion(DEMO_ROME.question) || key.indexOf("3 unhurried days in rome") !== -1) return DEMO_ROME;
+    if (key === normalizeQuestion(DEMO_FLORENCE.question) || key.indexOf("3 unhurried days in florence") !== -1) return DEMO_FLORENCE;
+    return DEMO_ROME;
   }
 
   function emptyBooking() {
@@ -190,7 +204,7 @@
       const answer = sample.answer;
       mount.innerHTML = shell(
         asked,
-        "Written sample from the Guide — a demonstration, not a live answer.",
+        "Fixed illustrative demo from the Guide — a written sample, not a live answer. Signed-in members get live tailored answers.",
         `
         <div class="ce-guide__thread" data-thread>
           <div class="ce-guide__bubble ce-guide__bubble--user">${escapeHtml(asked)}</div>
@@ -221,7 +235,7 @@
       mount.innerHTML = shell(
         isCityGuide() ? "Ask about this city" : "Discuss this work",
         isCityGuide()
-          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding Culture Explorer newsletter subscriptions can also request table bookings."
+          ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding members can use the Dining Concierge for neighborhood recommendations and reservation requests. Founding Members receive priority."
           : "Subscribers can talk through the work with a guide. Free newsletter subscribers get 3 questions a day.",
         `
         <form data-step="email">
@@ -327,7 +341,7 @@
     if (!canBookTable(state.quota)) {
       return `
         <div class="ce-book-lock">
-          <p>Table booking concierge is included with Paid and Founding Culture Explorer newsletter subscriptions.</p>
+          <p>The Dining Concierge is for Paid and Founding members, with priority for Founding Members. It covers neighborhood restaurant recommendations and reservation booking requests in Culture Explorer cities. Submit city, date, party size, and dining style here. Typical response is within 24 hours, with confirmation sent by email.</p>
           <button type="button" class="ce-guide__ghost" data-mode="ask">Back to Ask the Guide</button>
         </div>`;
     }
@@ -353,7 +367,7 @@
     }).join("");
 
     return `
-      <p class="ce-book__intro">Paid and Founding Culture Explorer members — tell us where you'd like to dine in ${escapeHtml(city)} and we'll book and confirm your table.</p>
+      <p class="ce-book__intro">Paid and Founding members — tell us the city, date, party size, and dining style for ${escapeHtml(city)}. Founding Members receive priority. Typical response is within 24 hours, with confirmation sent by email. A table is not booked until that confirmation arrives.</p>
       <form data-step="book" class="ce-book">
         <div>
           <label for="ce-book-name">Your name</label>

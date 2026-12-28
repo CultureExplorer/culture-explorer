@@ -361,6 +361,35 @@ body.sv-lightbox-open {
   .sv-lightbox__nav--next { right: 0.4rem; }
 }
 
+.sculpture-viewer .sv-scan-fallback {
+  width: min(36rem, calc(100% - 2rem));
+  margin: 2.4rem auto;
+  padding: 1.3rem 1.2rem;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  text-align: center;
+}
+
+.sculpture-viewer .sv-scan-fallback__copy {
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.sculpture-viewer .sv-scan-fallback a,
+.sculpture-viewer .sv-scan-external {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.sculpture-viewer .sv-scan-external {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+}
+
 @media (width <= 420px) {
   .sculpture-viewer .sv-toggle button {
     padding: 0.46rem 0.72rem;

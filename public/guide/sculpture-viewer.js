@@ -101,7 +101,13 @@
       scanFrame.appendChild(placeholder);
       const scanNote = el("p", "sv-scan-note");
       scanNote.textContent = config.scan.note || "";
-      scanPane.append(scanFrame, scanNote);
+      const scanLink = document.createElement("a");
+      scanLink.className = "sv-scan-external";
+      scanLink.href = "https://sketchfab.com/models/" + config.scan.uid;
+      scanLink.target = "_blank";
+      scanLink.rel = "noopener noreferrer";
+      scanLink.textContent = "Open the model on Sketchfab";
+      scanPane.append(scanFrame, scanNote, scanLink);
     }
 
     frame.append(img, zoomBtn);
@@ -146,9 +152,41 @@
       if (!photosOn) mountScan();
     }
 
+    function webglAvailable() {
+      try {
+        const canvas = document.createElement("canvas");
+        return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function sketchfabUrl(uid) {
+      return "https://sketchfab.com/models/" + uid;
+    }
+
+    function showScanFallback() {
+      if (!scanFrame) return;
+      scanFrame.innerHTML = "";
+      const notice = el("div", "sv-scan-fallback");
+      const copy = el("p", "sv-scan-fallback__copy");
+      copy.textContent = "3D view isn't available in this browser.";
+      const link = document.createElement("a");
+      link.href = sketchfabUrl(config.scan.uid);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open the model on Sketchfab";
+      notice.append(copy, link);
+      scanFrame.appendChild(notice);
+    }
+
     function mountScan() {
       if (scanMounted || !hasScan || !scanFrame) return;
       scanMounted = true;
+      if (!webglAvailable()) {
+        showScanFallback();
+        return;
+      }
       const iframe = document.createElement("iframe");
       iframe.title = title + " 3D scan";
       iframe.src = embedUrl(config.scan.uid);
@@ -156,6 +194,26 @@
       iframe.setAttribute("loading", "eager");
       scanFrame.innerHTML = "";
       scanFrame.appendChild(iframe);
+
+      let settled = false;
+      const failTimer = window.setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          showScanFallback();
+        }
+      }, 8000);
+
+      iframe.addEventListener("load", function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(failTimer);
+      });
+      iframe.addEventListener("error", function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(failTimer);
+        showScanFallback();
+      });
     }
 
     function showPhoto(next) {

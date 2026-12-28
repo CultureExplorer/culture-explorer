@@ -146,6 +146,16 @@ import tail from "../live/reading.tail.html?raw"
             "</div>";
           hero.insertAdjacentElement("afterend", section);
         }
+        var club = document.getElementById("current-book-club");
+        if (club && !document.getElementById("community-access-note")) {
+          var access = document.createElement("p");
+          access.id = "community-access-note";
+          access.className = "quiet";
+          access.style.marginTop = "1rem";
+          access.textContent = "The Book Club is included with Paid and Founding Culture Explorer newsletter subscriptions. Free subscribers receive 3-day city guides, 3 Ask the Guide questions a day, and a personal Inheritance log. Paid members open the 5-day tours. Founding Members also open the 7-day tours.";
+          var card = club.querySelector(".book-club-now__card > div");
+          if (card) card.appendChild(access);
+        }
         document.querySelectorAll(".lib-card").forEach(function (card) {
           if (card.querySelector(".lib-tier")) return;
           var note = document.createElement("span");
