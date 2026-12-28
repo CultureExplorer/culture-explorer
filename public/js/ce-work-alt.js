@@ -3,6 +3,11 @@
   if (!img) return;
 
   function applyAlt(map) {
+    var ritual = img.closest(".ritual-art");
+    if (ritual && ritual.getAttribute("data-sculpture-unnamed") === "1") {
+      img.alt = "A carved figure with its pose, surface, and surrounding space, shown before the work is named";
+      return;
+    }
     var src = img.getAttribute("src") || "";
     var slug = "";
     var path = location.pathname.replace(/\/$/, "");
