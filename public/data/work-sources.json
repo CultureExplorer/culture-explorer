@@ -1,0 +1,194 @@
+{
+  "monalisa": {
+    "links": [
+      { "href": "https://collections.louvre.fr/en/ark:/53355/cl010062370", "label": "Louvre collection record", "note": "Official museum page for the Mona Lisa" },
+      { "href": "https://smarthistory.org/leonardo-mona-lisa/", "label": "Smarthistory essay", "note": "A clear guide to looking at the portrait" }
+    ]
+  },
+  "birth-of-venus": {
+    "links": [
+      { "href": "https://www.uffizi.it/en/artworks/birth-of-venus", "label": "Uffizi collection record", "note": "Official museum page for The Birth of Venus" },
+      { "href": "https://smarthistory.org/sandro-botticelli-the-birth-of-venus/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "botticelli-primavera": {
+    "links": [
+      { "href": "https://www.uffizi.it/en/artworks/botticelli-spring", "label": "Uffizi collection record", "note": "Official museum page for Primavera" },
+      { "href": "https://smarthistory.org/sandro-botticelli-la-primavera-spring/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "titian-assumption": {
+    "links": [
+      { "href": "https://www.basilicadeifrari.it/assunta/", "label": "Basilica dei Frari", "note": "The church that still holds Titian’s Assumption" },
+      { "href": "https://smarthistory.org/titian-assumption-of-the-virgin/", "label": "Smarthistory essay", "note": "A clear guide to looking at the altarpiece" }
+    ]
+  },
+  "calling-matthew": {
+    "links": [
+      { "href": "https://saintlouis-rome.net/", "label": "San Luigi dei Francesi", "note": "The church that holds Caravaggio’s Saint Matthew paintings" },
+      { "href": "https://smarthistory.org/caravaggio-calling-of-st-matthew/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "sistine-creation": {
+    "links": [
+      { "href": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html", "label": "Vatican Museums record", "note": "Official page for The Creation of Adam" },
+      { "href": "https://smarthistory.org/michelangelo-ceiling-of-the-sistine-chapel/", "label": "Smarthistory essay", "note": "A clear guide to the Sistine Chapel ceiling" }
+    ]
+  },
+  "sistine-last-judgment": {
+    "links": [
+      { "href": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/giudizio-universale.html", "label": "Vatican Museums record", "note": "Official page for The Last Judgment" },
+      { "href": "https://smarthistory.org/michelangelo-last-judgment/", "label": "Smarthistory essay", "note": "A clear guide to looking at the fresco" }
+    ]
+  },
+  "school-of-athens": {
+    "links": [
+      { "href": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html", "label": "Vatican Museums record", "note": "Official page for The School of Athens" },
+      { "href": "https://smarthistory.org/raphael-school-of-athens/", "label": "Smarthistory essay", "note": "A clear guide to looking at the fresco" }
+    ]
+  },
+  "fighting-temeraire": {
+    "links": [
+      { "href": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire", "label": "National Gallery collection record", "note": "Official museum page for The Fighting Temeraire" },
+      { "href": "https://smarthistory.org/turner-the-fighting-temeraire/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "raphael-cartoons": {
+    "links": [
+      { "href": "https://www.vam.ac.uk/collections/raphael-cartoons", "label": "V&A collection record", "note": "Official museum page for the Raphael Cartoons" }
+    ]
+  },
+  "water-lilies-orangerie": {
+    "links": [
+      { "href": "https://www.musee-orangerie.fr/en/node/197502", "label": "Musée de l’Orangerie", "note": "Official museum page for Monet’s Water Lilies" },
+      { "href": "https://smarthistory.org/claude-monet-les-nympheas-the-water-lilies/", "label": "Smarthistory essay", "note": "A clear guide to looking at the cycle" }
+    ]
+  },
+  "tintoretto-san-rocco": {
+    "links": [
+      { "href": "https://www.scuolagrandesanrocco.org/en/tintoretto/", "label": "Scuola Grande di San Rocco", "note": "The rooms that still hold Tintoretto’s cycle" }
+    ]
+  },
+  "washington-crossing-the-delaware": {
+    "links": [
+      { "href": "https://www.metmuseum.org/art/collection/search/11417", "label": "Met collection record", "note": "Official museum page for Washington Crossing the Delaware" },
+      { "href": "https://smarthistory.org/leutze-washington-crossing-the-delaware/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "anastasis-fresco-chora": {
+    "links": [
+      { "href": "https://www.ktb.gov.tr/EN-113780/kariye-carie-museum.html", "label": "Turkish Ministry of Culture page", "note": "Official page for the Chora / Kariye site and its Anastasis fresco" },
+      { "href": "https://smarthistory.org/picturing-salvation/", "label": "Smarthistory essay", "note": "A clear guide to the mosaics and frescoes at Chora" }
+    ]
+  },
+  "skating-minister": {
+    "links": [
+      { "href": "https://www.nationalgalleries.org/art-and-artists/5327", "label": "National Galleries of Scotland record", "note": "Official museum page for The Skating Minister" }
+    ]
+  },
+  "sargent-daughters-of-edward-darley-boit": {
+    "links": [
+      { "href": "https://collections.mfa.org/objects/31782", "label": "MFA Boston collection record", "note": "Official museum page for The Daughters of Edward Darley Boit" },
+      { "href": "https://smarthistory.org/sargent-the-daughters-of-edward-darley-boit/", "label": "Smarthistory essay", "note": "A clear guide to looking at the painting" }
+    ]
+  },
+  "coit-tower-murals": {
+    "links": [
+      { "href": "https://sfrecpark.org/Facilities/Facility/Details/Coit-Tower-290", "label": "San Francisco Recreation and Parks", "note": "Official city page for Coit Tower and its murals" }
+    ]
+  },
+  "apollo-daphne": {
+    "links": [
+      { "href": "https://www.collezionegalleriaborghese.it/en/opere/apollo-and-daphne", "label": "Galleria Borghese collection record", "note": "Official museum page for Apollo and Daphne" },
+      { "href": "https://smarthistory.org/bernini-apollo-and-daphne/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "david-michelangelo": {
+    "links": [
+      { "href": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/", "label": "Galleria dell’Accademia collection record", "note": "Official museum page for Michelangelo’s David" },
+      { "href": "https://smarthistory.org/michelangelo-david/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "ecstasy-teresa": {
+    "links": [
+      { "href": "https://www.turismoroma.it/en/places/church-santa-maria-della-vittoria", "label": "Turismo Roma: Santa Maria della Vittoria", "note": "Official city page for the church that holds Bernini’s Ecstasy of Saint Teresa" },
+      { "href": "https://smarthistory.org/bernini-ecstasy-of-st-teresa/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "ghiberti-gates": {
+    "links": [
+      { "href": "https://duomo.firenze.it/en/discover/opera-duomo-museum/the-halls/sala-del-paradiso/8622/lorenzo-ghiberti-porta-del-paradiso", "label": "Opera del Duomo Museum record", "note": "Official museum page for the Gates of Paradise" },
+      { "href": "https://smarthistory.org/lorenzo-ghiberti-gates-of-paradise-east-doors-of-the-florence-baptistery/", "label": "Smarthistory essay", "note": "A clear guide to looking at the doors" }
+    ]
+  },
+  "laocoon": {
+    "links": [
+      { "href": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html", "label": "Vatican Museums record", "note": "Official museum page for Laocoön and His Sons" },
+      { "href": "https://smarthistory.org/athanadoros-hagesandros-and-polydoros-of-rhodes-laocoon-and-his-sons/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "moses-michelangelo": {
+    "links": [
+      { "href": "https://www.turismoroma.it/en/places/basilica-san-pietro-vincoli", "label": "Turismo Roma: San Pietro in Vincoli", "note": "Official city page for the basilica that holds Michelangelo’s Moses" },
+      { "href": "https://smarthistory.org/michelangelo-moses/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "pieta-michelangelo": {
+    "links": [
+      { "href": "https://www.basilicasanpietro.va/en/san-pietro/the-pieta-of-saint-peter-s", "label": "St. Peter’s Basilica record", "note": "Official page for Michelangelo’s Pietà" },
+      { "href": "https://smarthistory.org/michelangelo-pieta/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "the-abduction-of-proserpina": {
+    "links": [
+      { "href": "https://www.collezionegalleriaborghese.it/en/opere/rape-of-proserpine", "label": "Galleria Borghese collection record", "note": "Official museum page for The Abduction of Proserpina" },
+      { "href": "https://smarthistory.org/bernini-pluto-and-proserpina/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "alexander-sarcophagus": {
+    "links": [
+      { "href": "https://muze.gov.tr/muze-detay?DistId=IAR&SectionId=IAR01&lang=en", "label": "Istanbul Archaeological Museums", "note": "Official museum page for the collection that holds the Alexander Sarcophagus" },
+      { "href": "https://smarthistory.org/the-alexander-sarcophagus/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sarcophagus" }
+    ]
+  },
+  "parthenon-sculptures": {
+    "links": [
+      { "href": "https://www.britishmuseum.org/collection/galleries/greece-parthenon", "label": "British Museum gallery", "note": "Official museum page for the Parthenon sculptures in Room 18" },
+      { "href": "https://smarthistory.org/parthenon-frieze/", "label": "Smarthistory essay", "note": "A clear guide to looking at the Parthenon sculptures" }
+    ]
+  },
+  "sanju-thousand": {
+    "links": [
+      { "href": "https://www.sanjusangendo.jp/statue/", "label": "Sanjūsangen-dō", "note": "Official temple page for the Thousand-Armed Kannon assembly" },
+      { "href": "https://www.mlit.go.jp/tagengo-db/en/R1-01699.html", "label": "Japan Tourism Agency", "note": "Official English page on the 1,001 Kannon sculptures" }
+    ]
+  },
+  "venus-milo": {
+    "links": [
+      { "href": "https://collections.louvre.fr/en/ark:/53355/cl010277627", "label": "Louvre collection record", "note": "Official museum page for the Venus de Milo" }
+    ]
+  },
+  "winged-victory": {
+    "links": [
+      { "href": "https://collections.louvre.fr/en/ark:/53355/cl010252531", "label": "Louvre collection record", "note": "Official museum page for the Winged Victory of Samothrace" },
+      { "href": "https://smarthistory.org/nike-winged-victory-of-samothrace/", "label": "Smarthistory essay", "note": "A clear guide to looking at the sculpture" }
+    ]
+  },
+  "emerald-buddha": {
+    "links": [
+      { "href": "https://www.royalgrandpalace.th/en/home", "label": "The Grand Palace", "note": "Official site for the palace and the Temple of the Emerald Buddha" },
+      { "href": "https://smarthistory.org/wat-phra-kaew-temple-of-the-emerald-buddha/", "label": "Smarthistory essay", "note": "A clear guide to Wat Phra Kaew and the Emerald Buddha" }
+    ]
+  },
+  "reclining-buddha-wat-pho": {
+    "links": [
+      { "href": "https://www.watpho.com/en/buddha/detail/204", "label": "Wat Pho record", "note": "Official temple page for the Reclining Buddha" }
+    ]
+  },
+  "golden-buddha-wat-traimit": {
+    "links": [
+      { "href": "https://wattraimitr-withayaram.com/", "label": "Wat Traimit", "note": "Official temple site for the Golden Buddha" },
+      { "href": "https://www.tourismthailand.org/attraction/wat-traimit-withayaram", "label": "Tourism Authority of Thailand", "note": "Official visitor page for Wat Traimit" }
+    ]
+  }
+}
