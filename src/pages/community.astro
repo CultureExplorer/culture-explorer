@@ -138,7 +138,7 @@ import tail from "../live/reading.tail.html?raw"
                   '<div class="kicker">Current Book Club Selection</div>' +
                   "<h2>Plato, The Republic</h2>" +
                   "<p>The Culture Explorer Book Club began with Plato’s Republic: what kind of people a healthy society requires, and whether justice is still worth choosing when ruthless people seem to win.</p>" +
-                  '<p class="quiet">The next discussion date is posted in the subscriber chat. No public date is listed on this site yet.</p>' +
+                  '<p class="quiet">Start date: TBD — announced in the subscriber chat.</p>' +
                   '<p><a class="btn" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">Read The Republic</a></p>' +
                 "</div>" +
                 '<div><img src="/images/libraries/congress.jpg" alt="Library of Congress reading room" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--rule,#d0c0a6);" /></div>' +
@@ -150,7 +150,10 @@ import tail from "../live/reading.tail.html?raw"
           if (card.querySelector(".lib-tier")) return;
           var note = document.createElement("span");
           note.className = "lib-tier";
-          note.textContent = "Free subscribers get occasional access. Paid and Founding subscribers get all 4 chats.";
+          var chat = ((card.querySelector(".lib-chat") || {}).textContent || "").trim();
+          note.textContent = chat.indexOf("Book Club") !== -1
+            ? "Paid and Founding members."
+            : "Free subscribers get occasional access.";
           var join = card.querySelector(".lib-join");
           if (join) join.insertAdjacentElement("beforebegin", note);
           else card.appendChild(note);

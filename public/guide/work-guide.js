@@ -49,6 +49,37 @@
     answer: "Give Florence three slow days, and let the city teach you in the order it was built.\n\nOn the first morning, stand in Piazza del Duomo before the crowds thicken. Walk around the Baptistery, look at the bronze doors, then step back far enough to see Brunelleschi’s dome rise behind the marble. After lunch, cross to Piazza della Signoria. Stay with the square: Palazzo Vecchio, the Loggia dei Lanzi, and the copy of David at the palace door. This is Florence as a public argument about beauty and power.\n\nOn the second day, give the Uffizi a morning, not a sprint. Choose a few rooms and stay with them. Botticelli’s Birth of Venus and Primavera reward a long look more than a checklist. In the afternoon, walk to the Accademia and meet Michelangelo’s David in the Tribune, then wander the streets toward Santa Croce if your feet still want stone and quiet.\n\nOn the third day, cross the Arno. Walk Ponte Vecchio, then climb through the Oltrarno toward Palazzo Pitti and the Boboli Gardens. End, if you can, at San Miniato al Monte, where the whole city sits below you in one view.\n\nEat near where you already are. A simple lunch by the river or in the Oltrarno will serve you better than chasing a famous table across town. Leave one hour each day with nothing planned. Florence is generous to people who linger.",
   };
 
+  const DEMO_UFFIZI = {
+    question: "Where should I eat near the Uffizi?",
+    answer: "Stay close to the museum and eat the way Florence still eats at midday: simply, without a performance.\n\nWhen you leave the Uffizi, do not chase a famous name across town. Walk a few streets behind the gallery, or toward the Arno, and look for a trattoria with a short handwritten menu and a room full of ordinary conversation. Order what the kitchen is already cooking — crostini, ribollita if the weather asks for it, a plate of vegetables, a glass of house wine.\n\nIf you want a quieter second hour, cross toward the Oltrarno. The streets there keep neighborhood tables, shorter waits, and a slower pace after the museum crowds. Sit long enough to taste the meal. Then walk the river instead of collecting another ticket.\n\nA Culture Explorer lunch near the Uffizi is less about the perfect reservation and more about staying in the same quarter that just asked you to look closely. Paid and Founding members can later ask the dining concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
+  };
+
+  function normalizeQuestion(value) {
+    return String(value || "")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function paintingDemo() {
+    const work = workFromMount();
+    const title = work.title || "today’s painting";
+    const artist = work.artist ? " by " + work.artist : "";
+    const summary = work.summary || "";
+    return {
+      question: "What's the hidden story in today's painting?",
+      answer: "Look first, and let the picture keep its secret for a few quiet minutes.\n\nToday’s painting is " + title + artist + "." + (summary ? " " + summary : "") + "\n\nThe hidden story is rarely a code. It is usually a decision: where the light falls, what the hands are doing, how much empty space surrounds the figures, and which small object the painter refused to leave out. Start at the edges. A window, a fold of cloth, a distant road, or a shadow under a chair can tell you more than the title on the wall.\n\nThen return to the face, if there is one, and ask what the expression is doing while the rest of the picture stays still. Write only what you can see. The history can wait until after that slower looking. This sample is a written demonstration of the Guide’s voice, not a live answer.",
+    };
+  }
+
+  function demoFor(question) {
+    const key = normalizeQuestion(question);
+    if (key === normalizeQuestion(DEMO_UFFIZI.question)) return DEMO_UFFIZI;
+    if (key === normalizeQuestion("What's the hidden story in today's painting?")) return paintingDemo();
+    return DEMO_FLORENCE;
+  }
+
   function emptyBooking() {
     return {
       status: "idle",
@@ -111,7 +142,8 @@
   boot();
   window.addEventListener("ce-guide-demo", function (event) {
     if (state.view === "chat") return;
-    state.demoQuestion = DEMO_FLORENCE.question;
+    const asked = (event.detail && event.detail.question) || state.demoQuestion || DEMO_FLORENCE.question;
+    state.demoQuestion = asked;
     state.view = "demo";
     state.error = "";
     render();
@@ -153,11 +185,12 @@
       return;
     }
     if (state.view === "demo") {
-      const asked = DEMO_FLORENCE.question;
-      const answer = DEMO_FLORENCE.answer;
+      const sample = demoFor(state.demoQuestion || DEMO_FLORENCE.question);
+      const asked = sample.question;
+      const answer = sample.answer;
       mount.innerHTML = shell(
-        "A sample from the Guide",
-        "This is a written demonstration, so you can hear the voice before you sign in.",
+        asked,
+        "Written sample from the Guide — a demonstration, not a live answer.",
         `
         <div class="ce-guide__thread" data-thread>
           <div class="ce-guide__bubble ce-guide__bubble--user">${escapeHtml(asked)}</div>
@@ -210,7 +243,7 @@
       const demoBtn = mount.querySelector("[data-show-demo]");
       if (demoBtn) {
         demoBtn.addEventListener("click", function () {
-          state.demoQuestion = DEMO_FLORENCE.question;
+          state.demoQuestion = state.demoQuestion || DEMO_FLORENCE.question;
           state.view = "demo";
           render();
         });

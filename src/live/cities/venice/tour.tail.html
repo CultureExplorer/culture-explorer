@@ -77,7 +77,7 @@ const tourData = {"3":[{"day":1,"title":"Republic on display","focus":"How a mar
           if (s.lat != null && s.lon != null) pts.push([s.lat, s.lon, s.name])
         })
         pts.forEach(function (row, i) {
-          L.marker([row[0], row[1]]).addTo(layer).bindPopup("<strong>" + (i + 1) + ". " + row[2] + "</strong>")
+          L.marker([row[0], row[1]], { title: (i + 1) + ". " + row[2], alt: (i + 1) + ". " + row[2] }).addTo(layer).bindPopup("<strong>" + (i + 1) + ". " + row[2] + "</strong>")
         })
         if (pts.length > 1) {
           L.polyline(pts.map(function (row) { return [row[0], row[1]] }), {

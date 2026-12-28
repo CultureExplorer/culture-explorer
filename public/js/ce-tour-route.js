@@ -61,8 +61,25 @@
     return box;
   }
 
+  function tourLocked() {
+    return document.documentElement.classList.contains("ce-tour-gated")
+      || document.documentElement.classList.contains("ce-tour-pending");
+  }
+
+  function hideFallback() {
+    var box = document.getElementById("ce-route-fallback");
+    if (!box) return;
+    box.innerHTML = "";
+    box.hidden = true;
+  }
+
   function paintFallback(stops, coords) {
+    if (tourLocked()) {
+      hideFallback();
+      return;
+    }
     var box = routeBox();
+    box.hidden = false;
     var items = stops.map(function (stop, i) {
       var pair = coords[i];
       var dir = pair
@@ -177,12 +194,20 @@
         iconSize: [width, height],
         iconAnchor: chosen.anchor,
       });
-      L.marker(ll, {
+      var labelMarker = L.marker(ll, {
         icon: icon,
         interactive: false,
         keyboard: false,
         ceStopLabel: true,
+        title: "",
+        alt: "",
       }).addTo(labelLayer);
+      var labelEl = labelMarker.getElement && labelMarker.getElement();
+      if (labelEl) {
+        labelEl.setAttribute("aria-hidden", "true");
+        labelEl.removeAttribute("title");
+        if (labelEl.tagName === "IMG") labelEl.alt = "";
+      }
     });
   }
 
@@ -193,6 +218,7 @@
       var name = (stops[i] && stops[i].name) || ("Stop " + (i + 1));
       if (marker.setIcon) marker.setIcon(numberedIcon(i + 1, i === selectedIndex));
       if (marker.setZIndexOffset) marker.setZIndexOffset(i === selectedIndex ? 600 : 0);
+      nameStopMarker(marker, (i + 1) + ". " + name);
       if (marker.bindTooltip) {
         marker.unbindTooltip();
         marker.bindTooltip((i + 1) + ". " + name, {
@@ -221,11 +247,37 @@
       btn.classList.toggle("is-on", i === index);
     });
     highlightMarkers(currentMap());
+    setTimeout(function () {
+      var stops = readStops();
+      markerList(currentMap()).forEach(function (marker, i) {
+        var stopName = (stops[i] && stops[i].name) || ("Stop " + (i + 1));
+        nameStopMarker(marker, (i + 1) + ". " + stopName);
+      });
+    }, 0);
     var card = document.querySelectorAll("#day-detail .day-stop")[index];
     if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  function nameStopMarker(marker, label) {
+    if (!marker) return;
+    if (marker.options) {
+      marker.options.title = label;
+      marker.options.alt = label;
+    }
+    var el = marker.getElement && marker.getElement();
+    if (!el) return;
+    el.setAttribute("title", label);
+    el.setAttribute("aria-label", label);
+    el.setAttribute("alt", label);
+    if (el.tagName === "IMG") el.alt = label;
+    el.setAttribute("role", "button");
+  }
+
   function bindStops() {
+    if (tourLocked()) {
+      hideFallback();
+      return;
+    }
     if (binding) return;
     binding = true;
     var stops = readStops();
@@ -254,6 +306,7 @@
   }
 
   function saveDay() {
+    if (tourLocked() || restoring) return;
     var tabs = document.querySelectorAll("#day-tabs .day-tab");
     var index = 0;
     tabs.forEach(function (tab, i) {
@@ -263,7 +316,7 @@
   }
 
   function restoreDay() {
-    if (restoring) return;
+    if (tourLocked()) return;
     var raw = "0";
     try { raw = sessionStorage.getItem(dayKey) || "0"; } catch (err) {}
     var index = Number(raw) || 0;
@@ -277,13 +330,26 @@
   function onDayChange() {
     selectedIndex = 0;
     saveDay();
-    setTimeout(bindStops, 40);
+    setTimeout(function () {
+      if (!restoring) bindStops();
+    }, 40);
   }
 
   document.addEventListener("click", function (event) {
-    var tab = event.target && event.target.closest && event.target.closest("#day-tabs .day-tab, .tour-tab");
-    if (!tab) return;
-    setTimeout(onDayChange, 50);
+    // Day tabs are rebuilt on click, so match the class alone. A detached
+    // button is no longer inside #day-tabs, and an ancestor selector would miss it.
+    var dayTab = event.target && event.target.closest && event.target.closest(".day-tab");
+    if (dayTab) {
+      setTimeout(onDayChange, 50);
+      return;
+    }
+    var tourTab = event.target && event.target.closest && event.target.closest(".tour-tab");
+    if (!tourTab || tourLocked()) return;
+    selectedIndex = 0;
+    setTimeout(function () {
+      restoreDay();
+      bindStops();
+    }, 80);
   });
 
   var detail = document.getElementById("day-detail");
@@ -296,8 +362,21 @@
   }
 
   window.addEventListener("ce-basemap-failed", function () {
+    if (tourLocked()) return;
     var box = routeBox();
     box.classList.add("is-needed");
+  });
+
+  window.addEventListener("ce-tour-access", function (event) {
+    var locked = event.detail && event.detail.locked;
+    if (locked) {
+      hideFallback();
+      return;
+    }
+    setTimeout(function () {
+      restoreDay();
+      bindStops();
+    }, 120);
   });
 
   setTimeout(function () {

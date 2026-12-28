@@ -25,7 +25,17 @@
 
   window.ceWorkAlt = function (work) {
     if (!work || !window.__ceWorkAlts) return "";
-    var entry = window.__ceWorkAlts[work.id] || null;
+    var key = work.id || work.slug || "";
+    var entry = (key && window.__ceWorkAlts[key]) || null;
+    if (!entry && work.image) {
+      Object.keys(window.__ceWorkAlts).some(function (slug) {
+        if (window.__ceWorkAlts[slug].image && String(work.image).indexOf(window.__ceWorkAlts[slug].image) !== -1) {
+          entry = window.__ceWorkAlts[slug];
+          return true;
+        }
+        return false;
+      });
+    }
     return (entry && entry.alt) || "";
   };
 

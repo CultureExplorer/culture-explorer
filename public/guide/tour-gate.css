@@ -1,9 +1,11 @@
 html.ce-tour-pending #city-map,
 html.ce-tour-pending #day-tabs,
 html.ce-tour-pending #day-detail,
+html.ce-tour-pending #ce-route-fallback,
 html.ce-tour-gated #city-map,
 html.ce-tour-gated #day-tabs,
-html.ce-tour-gated #day-detail {
+html.ce-tour-gated #day-detail,
+html.ce-tour-gated #ce-route-fallback {
   display: none !important;
 }
 

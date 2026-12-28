@@ -38,7 +38,7 @@ const nextLabel = "Another painting";
       if (!w) return;
       current = w;
       const img = document.getElementById("work-image");
-      if (img) { img.src = w.image; img.alt = (window.ceWorkAlt && window.ceWorkAlt(w)) || "A work of art, shown for close looking."; }
+      if (img) { img.src = w.image; img.alt = (window.ceWorkAlt && window.ceWorkAlt(w)) || img.getAttribute("alt") || ""; }
       setProse("work-blurb", w.cardBlurb || "");
       const title = document.getElementById("work-title");
       if (title) title.textContent = w.title;
