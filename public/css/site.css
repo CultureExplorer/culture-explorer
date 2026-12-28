@@ -172,7 +172,7 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .hero-copy {
   position: relative; z-index: 2;
   width: min(1140px, calc(100% - 40px));
-  margin: 0 auto 9vh;
+  margin: 0 auto 5.5vh;
 }
 .hero-copy::before {
   content: "";
@@ -203,13 +203,13 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 }
 .hero h1 {
   color: #fff;
-  max-width: 15ch;
+  max-width: 18ch;
   text-shadow: 0 1px 2px rgba(0,0,0,0.72), 0 2px 10px rgba(0,0,0,0.45), 0 12px 28px rgba(0,0,0,0.34);
 }
 .hero .lede {
   color: #fff;
   max-width: 44ch;
-  margin: 1.15rem 0 1.8rem;
+  margin: 0.9rem 0 1.15rem;
   text-shadow: 0 1px 2px rgba(0,0,0,0.7), 0 8px 22px rgba(0,0,0,0.38);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -653,6 +653,39 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
 .ce-stop-pin.is-on span {
   background: #3b5538;
   transform: scale(1.12);
+}
+.ce-stop-label {
+  background: transparent;
+  border: 0;
+}
+.ce-stop-label span {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2px 6px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
+}
+.ce-stop-label.is-on span {
+  border-color: #3b5538;
+  color: #243524;
+}
+.leaflet-tooltip.ce-stop-tooltip {
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
+}
+.leaflet-popup-content {
+  min-width: 12rem;
+  margin: 0.7rem 1rem;
+  line-height: 1.35;
 }
 .day-stop.is-on {
   outline: 2px solid #3b5538;

@@ -1,4 +1,6 @@
 ﻿---
+import { extraStructuredData } from "../lib/structured-data"
+
 const {
   title = "Culture Explorer — A field guide to beauty, memory, and civilization",
   description = "",
@@ -26,6 +28,7 @@ if (!isHome) {
     crumbs.push({ name: label, href: `${site}${acc}/` })
   })
 }
+const extras = extraStructuredData({ path, title, description, canonical, image })
 const jsonLd = isHome
   ? {
       "@context": "https://schema.org",
@@ -46,13 +49,18 @@ const jsonLd = isHome
     }
   : {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((crumb, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: crumb.name,
-        item: crumb.href,
-      })),
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((crumb, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: crumb.name,
+            item: crumb.href,
+          })),
+        },
+        ...extras,
+      ],
     }
 ---
 <!DOCTYPE html>
@@ -285,7 +293,7 @@ const jsonLd = isHome
         <a class:list={["btn", active === "community" && "is-active"]} href="/community">Community</a>
         <a class:list={["btn", active === "membership" && "is-active"]} href="/membership">Membership</a>
         <a class="btn nav-session" href="/membership#sign-in" data-ce-signin aria-label="Sign In">Sign In</a>
-        <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
+        <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Subscribe Free</a>
       </nav>
     </div>
   </header>
@@ -344,7 +352,7 @@ const jsonLd = isHome
             </a>
           </div>
           <p style="margin-top:1rem">
-            <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Join</a>
+            <a class="btn btn-green" href="https://newsletter.thecultureexplorer.com/subscribe" target="_blank" rel="noopener">Subscribe Free</a>
           </p>
         </div>
       </div>

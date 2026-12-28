@@ -1,49 +1,26 @@
 (function () {
-  var STYLE_URL = "/maps/english-positron.json";
-  var VECTOR_ATTR = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
+  var BASE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  var ATTR = "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors";
 
-  function markFailed(map) {
-    if (!map || map._ceBasemapFailed) return;
-    map._ceBasemapFailed = true;
-    try { map.fire("ce-basemap-failed"); } catch (err) {}
-    window.dispatchEvent(new CustomEvent("ce-basemap-failed", { detail: { map: map } }));
-  }
-
-  function addVector(map) {
-    if (!window.L || !L.maplibreGL || !window.maplibregl) return null;
-    var layer = L.maplibreGL({
-      style: STYLE_URL,
-      attribution: VECTOR_ATTR,
+  function addRaster(map) {
+    if (!window.L || !map) return null;
+    var base = L.tileLayer(BASE_URL, {
+      attribution: ATTR,
+      maxZoom: 14,
+      maxNativeZoom: 14,
     }).addTo(map);
-    var gl = layer.getMaplibreMap && layer.getMaplibreMap();
-    if (gl) {
-      var settled = false;
-      gl.on("load", function () {
-        settled = true;
-        map._ceBasemap = "vector";
-      });
-      gl.on("error", function () {
-        if (!settled) markFailed(map);
-      });
-      setTimeout(function () {
-        if (!settled) markFailed(map);
-      }, 8000);
-    } else {
-      setTimeout(function () {
-        if (map._ceBasemap !== "vector") markFailed(map);
-      }, 8000);
-    }
-    return layer;
+    map._ceBasemap = "raster";
+    return base;
   }
 
   window.ceAddBasemap = function (map) {
-    if (!map) return null;
     try {
-      var vector = addVector(map);
-      if (vector) return vector;
-    } catch (err) {}
-    markFailed(map);
-    return null;
+      return addRaster(map);
+    } catch (err) {
+      try { map.fire("ce-basemap-failed"); } catch (ignore) {}
+      window.dispatchEvent(new CustomEvent("ce-basemap-failed", { detail: { map: map } }));
+      return null;
+    }
   };
 
   function wrapLeaflet() {
