@@ -2,10 +2,6 @@
   const timerEl = document.querySelector("[data-timer]");
   if (!timerEl) return;
 
-  const tagEl = document.querySelector(".page-hero .tag") || document.querySelector(".tag");
-  const kind = ((tagEl && tagEl.textContent) || "").trim();
-  if (!/^(Painting|Sculpture)\b/i.test(kind)) return;
-
   const initialSeconds = Number(timerEl.getAttribute("data-seconds") || 0);
   const initialLabel = (timerEl.textContent || "").trim();
   if (initialSeconds !== 180 && initialLabel !== "03:00") return;

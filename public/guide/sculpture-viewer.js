@@ -37,6 +37,19 @@
     return "https://sketchfab.com/models/" + uid + "/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0&ui_hint=2";
   }
 
+  function sketchfabPage(uid) {
+    return "https://sketchfab.com/3d-models/" + uid;
+  }
+
+  function webglAvailable() {
+    try {
+      const canvas = document.createElement("canvas");
+      return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+    } catch (err) {
+      return false;
+    }
+  }
+
   function mountViewer(config) {
     const photos = config.photos;
     const title = config.title || img.alt || "Sculpture";
@@ -101,7 +114,10 @@
       scanFrame.appendChild(placeholder);
       const scanNote = el("p", "sv-scan-note");
       scanNote.textContent = config.scan.note || "";
-      scanPane.append(scanFrame, scanNote);
+      const scanLink = document.createElement("p");
+      scanLink.className = "sv-scan-link";
+      scanLink.innerHTML = '<a href="' + sketchfabPage(config.scan.uid) + '" target="_blank" rel="noopener">Open the model on Sketchfab</a>';
+      scanPane.append(scanFrame, scanNote, scanLink);
     }
 
     frame.append(img, zoomBtn);
@@ -146,16 +162,41 @@
       if (!photosOn) mountScan();
     }
 
+    function showScanFallback() {
+      if (!scanFrame) return;
+      scanFrame.innerHTML = "";
+      const notice = el("div", "sv-scan-fallback");
+      const copy = document.createElement("p");
+      copy.textContent = "3D view isn't available in this browser";
+      const link = document.createElement("a");
+      link.href = sketchfabPage(config.scan.uid);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Open the model on Sketchfab";
+      notice.append(copy, link);
+      scanFrame.appendChild(notice);
+    }
+
     function mountScan() {
       if (scanMounted || !hasScan || !scanFrame) return;
       scanMounted = true;
+      if (!webglAvailable()) {
+        showScanFallback();
+        return;
+      }
       const iframe = document.createElement("iframe");
       iframe.title = title + " 3D scan";
       iframe.src = embedUrl(config.scan.uid);
       iframe.allow = "autoplay; fullscreen; xr-spatial-tracking";
       iframe.setAttribute("loading", "eager");
+      let loaded = false;
+      iframe.addEventListener("load", function () { loaded = true; });
+      iframe.addEventListener("error", showScanFallback);
       scanFrame.innerHTML = "";
       scanFrame.appendChild(iframe);
+      window.setTimeout(function () {
+        if (!loaded) showScanFallback();
+      }, 12000);
     }
 
     function showPhoto(next) {

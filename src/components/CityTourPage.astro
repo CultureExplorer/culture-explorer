@@ -6,6 +6,7 @@ import {
   TOUR_WORKER_URL,
   isOpenThreeDayTourCity,
 } from "../lib/tour-access"
+import { tourPreviewFromTail } from "../lib/tour-preview"
 
 interface TourMeta {
   title: string
@@ -25,6 +26,7 @@ interface Props {
 
 const { slug, meta, html, css = "", tail = "" } = Astro.props
 const openThreeDay = isOpenThreeDayTourCity(slug)
+const preview = tourPreviewFromTail(tail)
 ---
 <BaseLayout
   title={meta.title}
@@ -56,6 +58,7 @@ const openThreeDay = isOpenThreeDayTourCity(slug)
     data-open-three-day={JSON.stringify([...OPEN_THREE_DAY_TOUR_CITIES])}
     data-worker-url={TOUR_WORKER_URL}
     data-subscribe-url={TOUR_SUBSCRIBE_URL}
+    data-tour-preview={preview ? JSON.stringify(preview) : ""}
   ></div>
   <Fragment slot="end">
     <Fragment set:html={tail} />

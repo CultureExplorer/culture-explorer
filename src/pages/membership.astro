@@ -14,7 +14,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="kicker">Membership</div>
       <h1>Know what is open, and how to sign in.</h1>
-      <p class="lede">Culture Explorer is a field guide first. Some of it is open to every visitor. A free newsletter subscription opens more. Paid and Founding Culture Explorer newsletter subscriptions open the longer walks, the archive, and the dining concierge.</p>
+      <p class="lede">Culture Explorer is a field guide first. Some of it is open to every visitor. A free newsletter subscription opens 3-day city guides. A Paid Culture Explorer newsletter subscription opens the 5-day walks, Book Club, eBooks, and Dining Concierge. A Founding Culture Explorer newsletter subscription adds the 7-day walks.</p>
     </div>
   </section>
 
@@ -26,6 +26,17 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         <p class="lede">Read this once, then choose the pace that fits. You can start free and go deeper later.</p>
       </div>
       <MembershipMatrix />
+    </div>
+  </section>
+
+  <section class="dining-concierge" id="dining-concierge">
+    <div class="wrap-narrow">
+      <div class="kicker">Dining Concierge</div>
+      <h2>A table in a Culture Explorer city, asked for with care.</h2>
+      <p>The Dining Concierge is for Paid and Founding Culture Explorer newsletter subscribers. Founding members receive priority.</p>
+      <p>It covers handpicked neighborhood restaurant recommendations and reservation booking requests in Culture Explorer cities. We suggest places that fit the meal you want, then we can submit a booking request on your behalf.</p>
+      <p>To use it, sign in and open Ask the Guide. Send the city, date, party size, and dining style. A typical reply arrives within 24 hours, and confirmation is sent by email. A table is not booked until that confirmation arrives.</p>
+      <p><a class="btn" href="/#ask-the-guide">Open Ask the Guide</a></p>
     </div>
   </section>
 
@@ -164,6 +175,10 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
 
   <style>
     .member-head { max-width: 44rem; margin-left: auto; margin-right: auto; text-align: center; }
+    .dining-concierge { background: var(--cream); }
+    .dining-concierge h2 { margin: 0.4rem 0 0.9rem; }
+    .dining-concierge p { color: var(--ink-2); }
+    .dining-concierge .btn { margin-top: 0.4rem; }
     .sign-in-band { background: var(--cream); }
     .sign-in-panel { text-align: center; }
     .sign-in-panel .lede { margin-left: auto; margin-right: auto; }

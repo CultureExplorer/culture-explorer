@@ -48,7 +48,7 @@ const nextLabel = "Another work";
       setProse("work-story", w.learnItsStory || "");
       const timer = document.querySelector("[data-timer]");
       if (timer) {
-        const secs = Number(timer.getAttribute("data-seconds") || 300);
+        const secs = Number(timer.getAttribute("data-seconds") || 180);
         timer.setAttribute("data-seconds", String(secs));
         timer.textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
       }
@@ -139,7 +139,7 @@ const nextLabel = "Another work";
     }
     const timerEl = document.querySelector("[data-timer]");
     if (timerEl) {
-      let remaining = Number(timerEl.getAttribute("data-seconds") || 300);
+      let remaining = Number(timerEl.getAttribute("data-seconds") || 180);
       let running = false;
       let interval;
       let elapsed = 0;
@@ -170,7 +170,7 @@ const nextLabel = "Another work";
         running = true;
         elapsed = 0;
         promptsShown = 0;
-        remaining = Number(timerEl.getAttribute("data-seconds") || 300);
+        remaining = Number(timerEl.getAttribute("data-seconds") || 180);
         ev.currentTarget.style.display = "none";
         const lookedBtn = document.querySelector("[data-unlock]");
         if (lookedBtn) lookedBtn.style.display = "";
