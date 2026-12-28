@@ -152,7 +152,7 @@ import tail from "../live/reading.tail.html?raw"
           access.id = "community-access-note";
           access.className = "quiet";
           access.style.marginTop = "1rem";
-          access.textContent = "The Book Club is included with Paid and Founding Culture Explorer newsletter subscriptions. Free subscribers receive 3-day city guides, 3 Ask the Guide questions a day, and a personal Inheritance log. Paid members open the 5-day tours. Founding Members also open the 7-day tours.";
+          access.textContent = "Free subscribers join free subscriber chat. Paid and Founding subscribers join paid subscriber chat. The Book Club is included with Paid and Founding Culture Explorer newsletter subscriptions.";
           var card = club.querySelector(".book-club-now__card > div");
           if (card) card.appendChild(access);
         }
@@ -162,8 +162,8 @@ import tail from "../live/reading.tail.html?raw"
           note.className = "lib-tier";
           var chat = ((card.querySelector(".lib-chat") || {}).textContent || "").trim();
           note.textContent = chat.indexOf("Book Club") !== -1
-            ? "Paid and Founding members."
-            : "Free subscribers get occasional access.";
+            ? "Paid subscriber chat — Paid and Founding subscribers."
+            : "Free subscriber chat — Free subscribers.";
           var join = card.querySelector(".lib-join");
           if (join) join.insertAdjacentElement("beforebegin", note);
           else card.appendChild(note);
