@@ -3,23 +3,68 @@
   const ritual = img && img.closest(".ritual-art");
   if (!img || !ritual) return;
 
-  const slug = slugFromPath();
-  if (!slug) return;
+  let generation = 0;
+  let active = null;
+  let pendingReveal = false;
 
-  loadConfig(slug).then(function (config) {
-    if (!config || !Array.isArray(config.photos) || !config.photos.length) return;
-    mountViewer(config);
-  }).catch(function () {});
+  const initialSlug = slugFromPath();
+  if (initialSlug) show(initialSlug);
+
+  window.ceSculptureViewer = {
+    show: show,
+    reveal: reveal,
+    destroy: destroy,
+  };
 
   function slugFromPath() {
     const parts = location.pathname.replace(/\/+$/, "").split("/");
-    const i = parts.lastIndexOf("works");
-    return i >= 0 ? decodeURIComponent(parts[i + 1] || "") : "";
+    const worksAt = parts.lastIndexOf("works");
+    if (worksAt >= 0) return decodeURIComponent(parts[worksAt + 1] || "");
+    if (parts.lastIndexOf("work-statue") >= 0) {
+      return new URLSearchParams(location.search).get("id") || ritual.getAttribute("data-sculpture-id") || "";
+    }
+    return "";
+  }
+
+  function unnamed() {
+    return ritual.getAttribute("data-sculpture-unnamed") === "1" && !pendingReveal;
+  }
+
+  function show(id) {
+    if (!id) return;
+    const token = ++generation;
+    destroy();
+    pendingReveal = ritual.getAttribute("data-sculpture-unnamed") !== "1";
+    ritual.setAttribute("data-sculpture-id", id);
+    loadConfig(id).then(function (config) {
+      if (token !== generation) return;
+      if (!config || !Array.isArray(config.photos) || !config.photos.length) return;
+      mountViewer(config);
+    }).catch(function () {});
+  }
+
+  function reveal() {
+    pendingReveal = true;
+    ritual.removeAttribute("data-sculpture-unnamed");
+    if (active && active.reveal) active.reveal();
+  }
+
+  function destroy() {
+    if (active && active.destroy) active.destroy();
+    active = null;
+    ritual.classList.remove("sculpture-viewer", "sv-photos-only");
+    ritual.querySelectorAll(".sv-toggle, .sv-photo-pane, .sv-scan-pane").forEach(function (node) {
+      node.remove();
+    });
+    document.querySelectorAll(".sv-lightbox").forEach(function (node) { node.remove(); });
+    document.body.classList.remove("sv-lightbox-open");
+    if (img.parentNode !== ritual) ritual.appendChild(img);
+    img.removeAttribute("data-sv-ready");
   }
 
   function loadConfig(id) {
     const inline = document.getElementById("sculpture-viewer-config");
-    if (inline && inline.textContent) {
+    if (inline && inline.textContent && !ritual.hasAttribute("data-sculpture-unnamed") && location.pathname.indexOf("/work-statue") === -1) {
       try { return Promise.resolve(JSON.parse(inline.textContent)); }
       catch (err) { /* fall through to fetch */ }
     }
@@ -29,8 +74,17 @@
     });
   }
 
-  function creditLine(photo) {
-    return photo.label + " · Photo: " + photo.credit + " (" + photo.license + ")";
+  function neutralLabel(photo, index) {
+    const text = ((photo && (photo.label + " " + photo.caption)) || "").toLowerCase();
+    if (/detail|head|face|hand|feet|foot|signature|closer|upper/.test(text)) return "Detail";
+    if (/side|profile|rear|back|left|right|angled|three-quarter|corner|end/.test(text)) return "Side view";
+    if (index === 0) return "Front view";
+    return "View " + (index + 1);
+  }
+
+  function creditLine(photo, index) {
+    const label = unnamed() ? neutralLabel(photo, index) : photo.label;
+    return label + " · Photo: " + photo.credit + " (" + photo.license + ")";
   }
 
   function embedUrl(uid) {
@@ -70,12 +124,12 @@
       const btn = el("button", "sv-thumb");
       btn.type = "button";
       btn.setAttribute("role", "option");
-      btn.setAttribute("aria-label", photo.label);
+      btn.setAttribute("aria-label", unnamed() ? neutralLabel(photo, i) : photo.label);
       const thumbImg = document.createElement("img");
       thumbImg.src = photo.url;
       thumbImg.alt = "";
       const label = document.createElement("span");
-      label.textContent = photo.label;
+      label.textContent = unnamed() ? neutralLabel(photo, i) : photo.label;
       btn.append(thumbImg, label);
       btn.addEventListener("click", function () { showPhoto(i); });
       thumbs.appendChild(btn);
@@ -100,8 +154,16 @@
       placeholder.textContent = "Loading 3D scan…";
       scanFrame.appendChild(placeholder);
       const scanNote = el("p", "sv-scan-note");
-      scanNote.textContent = config.scan.note || "";
-      scanPane.append(scanFrame, scanNote);
+      scanNote.textContent = unnamed()
+        ? "Drag to rotate, scroll or pinch to zoom."
+        : (config.scan.note || "");
+      const scanLink = document.createElement("a");
+      scanLink.className = "sv-scan-external";
+      scanLink.href = "https://sketchfab.com/models/" + config.scan.uid;
+      scanLink.target = "_blank";
+      scanLink.rel = "noopener noreferrer";
+      scanLink.textContent = "Open the model on Sketchfab";
+      scanPane.append(scanFrame, scanNote, scanLink);
     }
 
     frame.append(img, zoomBtn);
@@ -146,24 +208,79 @@
       if (!photosOn) mountScan();
     }
 
+    function webglAvailable() {
+      try {
+        const canvas = document.createElement("canvas");
+        return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function sketchfabUrl(uid) {
+      return "https://sketchfab.com/models/" + uid;
+    }
+
+    function showScanFallback() {
+      if (!scanFrame) return;
+      scanFrame.innerHTML = "";
+      const notice = el("div", "sv-scan-fallback");
+      const copy = el("p", "sv-scan-fallback__copy");
+      copy.textContent = "3D view isn't available in this browser.";
+      const link = document.createElement("a");
+      link.href = sketchfabUrl(config.scan.uid);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open the model on Sketchfab";
+      notice.append(copy, link);
+      scanFrame.appendChild(notice);
+    }
+
     function mountScan() {
       if (scanMounted || !hasScan || !scanFrame) return;
       scanMounted = true;
+      if (!webglAvailable()) {
+        showScanFallback();
+        return;
+      }
       const iframe = document.createElement("iframe");
-      iframe.title = title + " 3D scan";
+      iframe.title = unnamed() ? "3D scan" : title + " 3D scan";
+      iframe.setAttribute("aria-label", iframe.title);
       iframe.src = embedUrl(config.scan.uid);
       iframe.allow = "autoplay; fullscreen; xr-spatial-tracking";
       iframe.setAttribute("loading", "eager");
       scanFrame.innerHTML = "";
       scanFrame.appendChild(iframe);
+
+      let settled = false;
+      const failTimer = window.setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          showScanFallback();
+        }
+      }, 8000);
+
+      iframe.addEventListener("load", function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(failTimer);
+      });
+      iframe.addEventListener("error", function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(failTimer);
+        showScanFallback();
+      });
     }
 
     function showPhoto(next) {
       index = (next + photos.length) % photos.length;
       const photo = photos[index];
       img.src = photo.url;
-      img.alt = title + " — " + photo.caption;
-      caption.textContent = creditLine(photo);
+      img.alt = unnamed()
+        ? "Sculpture photograph, " + neutralLabel(photo, index).toLowerCase() + ", shown before the work is named"
+        : title + " — " + photo.caption;
+      caption.textContent = creditLine(photo, index);
       Array.prototype.forEach.call(thumbs.children, function (btn, i) {
         const on = i === index;
         btn.classList.toggle("is-active", on);
@@ -346,14 +463,43 @@
       }
 
       function show(photo) {
-        meta.textContent = creditLine(photo);
-        view.alt = title + " — " + photo.caption;
+        meta.textContent = creditLine(photo, index);
+        view.alt = unnamed()
+          ? "Sculpture photograph, " + neutralLabel(photo, index).toLowerCase() + ", shown before the work is named"
+          : title + " — " + photo.caption;
         if (view.getAttribute("src") !== photo.url) view.src = photo.url;
         if (view.complete && view.naturalWidth) {
           fitImage();
           resetView();
         }
       }
+
+      active = {
+        reveal: function () {
+          Array.prototype.forEach.call(thumbs.children, function (btn, i) {
+            const photo = photos[i];
+            btn.setAttribute("aria-label", photo.label);
+            const label = btn.querySelector("span");
+            if (label) label.textContent = photo.label;
+          });
+          if (scanPane) {
+            const note = scanPane.querySelector(".sv-scan-note");
+            if (note) note.textContent = config.scan.note || "";
+            const frameEl = scanPane.querySelector("iframe");
+            if (frameEl) {
+              frameEl.title = title + " 3D scan";
+              frameEl.setAttribute("aria-label", frameEl.title);
+            }
+          }
+          showPhoto(index);
+        },
+        destroy: function () {
+          document.removeEventListener("keydown", onKey);
+          closeLightbox();
+        },
+      };
+
+      if (pendingReveal) active.reveal();
 
       return {
         root: root,

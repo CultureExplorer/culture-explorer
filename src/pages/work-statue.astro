@@ -13,6 +13,7 @@ import tail from "../live/work-statue.tail.html?raw"
   active={meta.active}
 >
   {css && <style slot="head" is:inline set:html={css} />}
+  <link slot="head" rel="stylesheet" href="/guide/sculpture-viewer.css" />
   <Fragment set:html={html} />
   <Fragment slot="end" set:html={tail} />
 </BaseLayout>

@@ -28,12 +28,17 @@ const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
         <article>
           <div class="kicker">Free subscribers · $0</div>
           <h3>The weekly letter, and room to begin</h3>
-          <p>Free subscribers receive the weekly newsletter essays, 3-day itineraries for all 14 cities, and 3 Ask the Guide questions a day.</p>
+          <p>Free subscribers receive 3-day city guides across all cities, 3 Ask the Guide questions a day, a personal Inheritance log, and free subscriber chat.</p>
         </article>
         <article>
-          <div class="kicker">Paid & Founding</div>
-          <h3>The longer walks and the member rooms</h3>
-          <p>Paid subscribers ($6 / month or $55 / year) and Founding subscribers ($100 / year) receive the 5-day and 7-day themed itineraries across all 14 cities, expanded or unlimited Ask the Guide, dining concierge, and all 4 subscriber community chats.</p>
+          <div class="kicker">Paid · $6 / month or $55 / year</div>
+          <h3>The full 5-day walks</h3>
+          <p>Paid subscribers receive full 5-day themed city tours across all cities, 30 Ask the Guide questions a day, a personal Dining Concierge, paid subscriber chat, the Book Club, and downloadable eBooks. The annual plan saves $17/year (24%).</p>
+        </article>
+        <article>
+          <div class="kicker">Founding · $100 / year</div>
+          <h3>The full 7-day walks</h3>
+          <p>Founding Members receive everything in Paid, including paid subscriber chat, plus full 7-day themed city tours across all cities, unlimited Ask the Guide questions, and topic recommendations.</p>
         </article>
       </div>
       <p class="about-subscribe__actions">
@@ -49,7 +54,7 @@ const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
     .about-subscribe h2 { margin: 0.4rem 0 0.9rem; }
     .about-tiers {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
       margin: 1.6rem 0 1.5rem;
     }
@@ -66,7 +71,7 @@ const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
       gap: 12px;
       margin: 0;
     }
-    @media (max-width: 800px) {
+    @media (max-width: 980px) {
       .about-tiers { grid-template-columns: 1fr; }
     }
   </style>

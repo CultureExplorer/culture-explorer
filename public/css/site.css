@@ -824,6 +824,10 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   font-family: var(--sans);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+@media (min-width: 901px) {
+  .city-access { min-height: 2.5em; }
 }
 .ce-route-fallback.is-needed {
   border-color: #3b5538;
@@ -833,5 +837,49 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
 
 @media (max-width: 720px) {
   .gallery-tools { grid-template-columns: 1fr; }
-  .member-compare { display: block; overflow-x: auto; }
+  .member-compare,
+  .member-compare tbody,
+  .member-compare tr,
+  .member-compare td {
+    display: block;
+    width: 100%;
+  }
+  .member-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .member-compare tr {
+    margin: 0 0 0.85rem;
+    border: 1px solid var(--rule);
+    background: var(--cream);
+  }
+  .member-compare td {
+    display: grid;
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    gap: 0.55rem;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    padding: 0.65rem 0.8rem;
+  }
+  .member-compare td:first-child {
+    display: block;
+    border-top: 0;
+    background: #efe4cf;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bronze-d);
+  }
+  .member-compare td:not(:first-child)::before {
+    content: attr(data-label);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
 }

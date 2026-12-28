@@ -29,12 +29,96 @@ html.ce-tour-pending .ce-tour-note {
 }
 
 .ce-tour-gate {
-  max-width: 36rem;
+  max-width: 42rem;
   margin: 1.15rem auto 0.4rem;
   padding: 1.7rem 1.5rem 1.55rem;
   border: 1px solid var(--rule, #d0c0a6);
   background: var(--cream, #fbf6ec);
   text-align: center;
+}
+
+.ce-tour-teaser {
+  margin: 0 0 1.35rem;
+  padding: 1.05rem 1rem 1.1rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: var(--paper, #f4ead8);
+  text-align: left;
+}
+
+.ce-tour-teaser__kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-d, #6a4824);
+}
+
+.ce-tour-teaser__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__focus,
+.ce-tour-teaser__note {
+  margin: 0 0 0.7rem;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ce-tour-teaser__note {
+  margin: 0.7rem 0 0;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.9rem;
+}
+
+.ce-tour-teaser__stops {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__stops li {
+  margin: 0.2rem 0;
+}
+
+.ce-tour-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.ce-tour-compare > div {
+  padding: 0.7rem 0.65rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: var(--cream, #fbf6ec);
+  text-align: center;
+}
+
+.ce-tour-compare__days {
+  margin: 0 0 0.25rem;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.15rem;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-compare p:last-child {
+  margin: 0;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .ce-tour-compare {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ce-tour-gate__kicker {

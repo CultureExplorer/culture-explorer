@@ -62,8 +62,14 @@
   }
 
   document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.classList.contains("is-on") ? "true" : "false");
     btn.addEventListener("click", function () {
       kind = btn.getAttribute("data-filter") || "all";
+      document.querySelectorAll("[data-filter]").forEach(function (other) {
+        var on = other === btn;
+        other.classList.toggle("is-on", on);
+        other.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       apply();
     });
   });

@@ -146,14 +146,24 @@ import tail from "../live/reading.tail.html?raw"
             "</div>";
           hero.insertAdjacentElement("afterend", section);
         }
+        var club = document.getElementById("current-book-club");
+        if (club && !document.getElementById("community-access-note")) {
+          var access = document.createElement("p");
+          access.id = "community-access-note";
+          access.className = "quiet";
+          access.style.marginTop = "1rem";
+          access.textContent = "Free subscribers join free subscriber chat. Paid and Founding subscribers join paid subscriber chat. The Book Club is included with Paid and Founding Culture Explorer newsletter subscriptions.";
+          var card = club.querySelector(".book-club-now__card > div");
+          if (card) card.appendChild(access);
+        }
         document.querySelectorAll(".lib-card").forEach(function (card) {
           if (card.querySelector(".lib-tier")) return;
           var note = document.createElement("span");
           note.className = "lib-tier";
           var chat = ((card.querySelector(".lib-chat") || {}).textContent || "").trim();
           note.textContent = chat.indexOf("Book Club") !== -1
-            ? "Paid and Founding members."
-            : "Free subscribers get occasional access.";
+            ? "Paid subscriber chat — Paid and Founding subscribers."
+            : "Free subscriber chat — Free subscribers.";
           var join = card.querySelector(".lib-join");
           if (join) join.insertAdjacentElement("beforebegin", note);
           else card.appendChild(note);

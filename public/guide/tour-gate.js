@@ -13,11 +13,13 @@
   const citySlug = String(mount.dataset.city || cityFromPath());
   const cityName = cityLabel(citySlug);
   const openThreeDay = parseOpenCities(mount.dataset.openThreeDay);
+  const tourPreview = readTourPreview();
 
   const state = {
     ready: false,
     signedIn: false,
     paid: false,
+    founding: false,
     email: readAuth(EMAIL_KEY),
     token: readAuth(TOKEN_KEY),
     quota: null,
@@ -120,13 +122,16 @@
       state.signedIn = Boolean(session.ok);
       state.quota = session.quota || null;
       state.paid = isPaidQuota(session.quota);
+      state.founding = isFoundingQuota(session.quota);
       if (session.email) rememberEmail(session.email);
       if (!session.ok) {
         state.paid = false;
+        state.founding = false;
       }
     } catch {
       state.signedIn = false;
       state.paid = false;
+      state.founding = false;
     }
   }
 
@@ -163,7 +168,12 @@
       box.hidden = true;
     }
     var detail = document.getElementById("day-detail");
-    if (detail) detail.setAttribute("data-ce-locked-route", "1");
+    if (detail) {
+      detail.setAttribute("data-ce-locked-route", "1");
+      detail.innerHTML = "";
+    }
+    var dayTabs = document.getElementById("day-tabs");
+    if (dayTabs) dayTabs.innerHTML = "";
   }
 
   function revealItinerary() {
@@ -178,7 +188,8 @@
 
   function canOpen(days) {
     const length = String(days);
-    if (length === "5" || length === "7") return state.signedIn && state.paid;
+    if (length === "7") return state.signedIn && state.founding;
+    if (length === "5") return state.signedIn && state.paid;
     if (openThreeDay.has(citySlug)) return true;
     return state.signedIn;
   }
@@ -190,19 +201,24 @@
   }
 
   function paintNote() {
-    if (openThreeDay.has(citySlug)) {
-      note.textContent =
-        "The 3-day tour is open to everyone. The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions.";
-      return;
-    }
+    const three = openThreeDay.has(citySlug)
+      ? "The 3-day tour is open to everyone."
+      : "The 3-day tour is free for Culture Explorer newsletter subscribers.";
     note.textContent =
-      "The 3-day tour is free for Culture Explorer newsletter subscribers. The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions.";
+      three +
+      " The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. The 7-day itinerary is open to Founding Members only.";
   }
 
   function renderGate() {
-    const paidGate = state.days === "5" || state.days === "7";
+    const length = String(state.days);
+    const fiveGate = length === "5";
+    const sevenGate = length === "7";
+    const paidGate = fiveGate || sevenGate;
+    const preview = previewBlock(length);
+
     if (state.step === "code") {
       gate.innerHTML = `
+        ${preview}
         <p class="ce-tour-gate__kicker">Culture Explorer</p>
         <h2 class="ce-tour-gate__title">Enter the code</h2>
         <p class="ce-tour-gate__copy">We sent a six-digit code to ${escapeHtml(state.email)}. It expires in ten minutes.</p>
@@ -220,11 +236,28 @@
       return;
     }
 
-    if (paidGate && state.signedIn && !state.paid) {
+    if (sevenGate && state.signedIn && !state.founding) {
+      const current = state.paid
+        ? "Your current Paid or Comp subscription opens the 3-day and 5-day tours."
+        : "Your current subscription opens the 3-day tour.";
       gate.innerHTML = `
-        <p class="ce-tour-gate__kicker">Paid and Founding</p>
+        ${preview}
+        <p class="ce-tour-gate__kicker">Founding Members only</p>
+        <h2 class="ce-tour-gate__title">The 7-day ${escapeHtml(cityName)} itinerary</h2>
+        <p class="ce-tour-gate__copy">The full 7-day themed city tour is open to Founding Members only. ${escapeHtml(current)}</p>
+        <div class="ce-tour-gate__actions">
+          <a class="btn btn-green" href="/membership/">See Founding membership</a>
+        </div>
+        <p class="ce-tour-gate__status">Logged in as ${escapeHtml(state.email || "a subscriber")}.</p>`;
+      return;
+    }
+
+    if (fiveGate && state.signedIn && !state.paid) {
+      gate.innerHTML = `
+        ${preview}
+        <p class="ce-tour-gate__kicker">Paid, Founding, and Comp</p>
         <h2 class="ce-tour-gate__title">A longer walk through ${escapeHtml(cityName)}</h2>
-        <p class="ce-tour-gate__copy">The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
+        <p class="ce-tour-gate__copy">The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
         <div class="ce-tour-gate__actions">
           <a class="btn btn-green" href="/membership/">See paid plans</a>
         </div>
@@ -232,18 +265,24 @@
       return;
     }
 
-    const title = paidGate
-      ? `The ${state.days}-day ${cityName} itinerary`
-      : `The 3-day ${cityName} tour`;
-    const copy = paidGate
-      ? "The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
-      : `The 3-day tour is free for Culture Explorer newsletter subscribers. Sign in with the email on your subscription, and we will send a short code.`;
+    const title = sevenGate
+      ? `The 7-day ${cityName} itinerary`
+      : fiveGate
+        ? `The 5-day ${cityName} itinerary`
+        : `The 3-day ${cityName} tour`;
+    const copy = sevenGate
+      ? "The 7-day itinerary is open to Founding Members only. Sign in with the email on your Founding Culture Explorer newsletter subscription, and we will send a short code."
+      : fiveGate
+        ? "The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
+        : "The 3-day tour is free for Culture Explorer newsletter subscribers. Sign in with the email on your subscription, and we will send a short code.";
+    const kicker = sevenGate ? "Founding Members only" : fiveGate ? "Paid, Founding, and Comp" : "For subscribers";
 
     gate.innerHTML = `
-      <p class="ce-tour-gate__kicker">${paidGate ? "Paid and Founding" : "For subscribers"}</p>
+      ${preview}
+      <p class="ce-tour-gate__kicker">${kicker}</p>
       <h2 class="ce-tour-gate__title">${escapeHtml(title)}</h2>
       <p class="ce-tour-gate__copy">${escapeHtml(copy)}</p>
-      ${paidGate ? `<div class="ce-tour-gate__actions"><a class="btn btn-green" href="/membership/">See paid plans</a></div>` : ""}
+      ${paidGate ? `<div class="ce-tour-gate__actions"><a class="btn btn-green" href="/membership/">${sevenGate ? "See Founding membership" : "See paid plans"}</a></div>` : ""}
       <form data-step="email">
         <label for="ce-tour-email">Subscription email</label>
         <input id="ce-tour-email" type="email" autocomplete="email" required
@@ -254,11 +293,121 @@
         ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
       </form>
       <p class="ce-tour-gate__hint">
-        ${paidGate
-          ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
-          : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
+        ${sevenGate
+          ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+          : paidGate
+            ? `Sign in with the address on your Paid, Founding, or Comp Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+            : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
       </p>`;
     bindEmail();
+  }
+
+  function previewBlock(length) {
+    const sample = sampleDay(length);
+    const compare = length === "5" || length === "7" ? comparisonStrip() : "";
+    if (!sample && !compare) return "";
+    const stops = (sample && sample.stops ? sample.stops : [])
+      .map((name) => `<li>${escapeHtml(name)}</li>`)
+      .join("");
+    const dayLabel = sample
+      ? `Day ${sample.day}${sample.title ? " · " + sample.title : ""}`
+      : "";
+    return `
+      <div class="ce-tour-teaser">
+        ${sample ? `
+          <p class="ce-tour-teaser__kicker">A look at one locked day</p>
+          <h3 class="ce-tour-teaser__title">${escapeHtml(dayLabel)}</h3>
+          ${sample.focus ? `<p class="ce-tour-teaser__focus">${escapeHtml(sample.focus)}</p>` : ""}
+          <ol class="ce-tour-teaser__stops">${stops}</ol>
+          <p class="ce-tour-teaser__note">Stop titles only. The full route, notes, and map stay with the unlocked itinerary.</p>
+        ` : ""}
+        ${compare}
+      </div>`;
+  }
+
+  function comparisonStrip() {
+    return `
+      <div class="ce-tour-compare" aria-label="What each tour length unlocks">
+        <div>
+          <p class="ce-tour-compare__days">3 days</p>
+          <p>${openThreeDay.has(citySlug) ? "Open to every visitor" : "Free newsletter subscribers"}</p>
+        </div>
+        <div>
+          <p class="ce-tour-compare__days">5 days</p>
+          <p>Paid, Founding, and Comp</p>
+        </div>
+        <div>
+          <p class="ce-tour-compare__days">7 days</p>
+          <p>Founding Members only</p>
+        </div>
+      </div>`;
+  }
+
+  function sampleDay(length) {
+    const days = (tourPreview && tourPreview[length]) || [];
+    if (!days.length) return null;
+    if (length === "3") return days[0];
+    const threeStops = stopNames((tourPreview && tourPreview["3"]) || []);
+    const unique = days.find((day) => (day.stops || []).some((name) => !threeStops.has(name)));
+    return unique || days[Math.min(3, days.length - 1)] || days[0];
+  }
+
+  function stopNames(days) {
+    const names = new Set();
+    days.forEach((day) => (day.stops || []).forEach((name) => names.add(name)));
+    return names;
+  }
+
+  function readTourPreview() {
+    const scripts = document.querySelectorAll("script");
+    for (const script of scripts) {
+      const text = script.textContent || "";
+      const marker = "const tourData = ";
+      const start = text.indexOf(marker);
+      if (start === -1) continue;
+      const json = extractJsonObject(text.slice(start + marker.length));
+      if (!json) continue;
+      try {
+        const data = JSON.parse(json);
+        const preview = {};
+        ["3", "5", "7"].forEach((key) => {
+          preview[key] = (data[key] || []).map((day) => ({
+            day: day.day,
+            title: day.title || "",
+            focus: day.focus || "",
+            stops: (day.stops || []).map((stop) => stop.name).filter(Boolean),
+          }));
+        });
+        return preview;
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function extractJsonObject(source) {
+    const start = source.indexOf("{");
+    if (start === -1) return "";
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = start; i < source.length; i++) {
+      const ch = source[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === "\\") escaped = true;
+        else if (ch === '"') inString = false;
+        continue;
+      }
+      if (ch === '"') inString = true;
+      else if (ch === "{") depth += 1;
+      else if (ch === "}") {
+        depth -= 1;
+        if (depth === 0) return source.slice(start, i + 1);
+      }
+    }
+    return "";
   }
 
   function bindEmail() {
@@ -316,6 +465,7 @@
         state.quota = verified.quota || null;
         state.signedIn = true;
         state.paid = isPaidQuota(verified.quota);
+        state.founding = isFoundingQuota(verified.quota);
         state.step = "email";
         state.code = "";
         publishSession();
@@ -365,11 +515,17 @@
     return data;
   }
 
-  function isPaidQuota(quota) {
+  function isFoundingQuota(quota) {
     if (!quota) return false;
     if (quota.founding === true) return true;
+    return String(quota.tier || "").toLowerCase() === "founding";
+  }
+
+  function isPaidQuota(quota) {
+    if (!quota) return false;
+    if (isFoundingQuota(quota)) return true;
     const tier = String(quota.tier || "").toLowerCase();
-    if (tier === "paid" || tier === "founding" || tier === "comp") return true;
+    if (tier === "paid" || tier === "comp") return true;
     if (tier === "free") return false;
     if (quota.limit == null) return true;
     return Number(quota.limit) >= 30;
