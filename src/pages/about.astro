@@ -4,6 +4,11 @@ import meta from "../live/about.json"
 import html from "../live/about.html?raw"
 import css from "../live/about.css?raw"
 import tail from "../live/about.tail.html?raw"
+
+const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
+const heroEnd = html.indexOf("</section>")
+const aboutHero = heroEnd >= 0 ? html.slice(0, heroEnd + "</section>".length) : html
+const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
 ---
 <BaseLayout
   title={meta.title}
@@ -13,6 +18,56 @@ import tail from "../live/about.tail.html?raw"
   active={meta.active}
 >
   {css && <style slot="head" is:inline set:html={css} />}
-  <Fragment set:html={html} />
+  <Fragment set:html={aboutHero} />
+  <section class="about-subscribe" id="newsletter-and-site">
+    <div class="wrap-narrow">
+      <div class="kicker">The newsletter and this site</div>
+      <h2>A Culture Explorer newsletter subscription also opens the full website.</h2>
+      <p>The weekly essays arrive in your inbox. The same subscription is what lets this field guide do more than a public visit. Start free, then go deeper if you want the longer walks and the member rooms.</p>
+      <div class="about-tiers">
+        <article>
+          <div class="kicker">Free subscribers · $0</div>
+          <h3>The weekly letter, and room to begin</h3>
+          <p>Free subscribers receive the weekly newsletter essays, 3-day itineraries for all 14 cities, and 3 Ask the Guide questions a day.</p>
+        </article>
+        <article>
+          <div class="kicker">Paid & Founding</div>
+          <h3>The longer walks and the member rooms</h3>
+          <p>Paid subscribers ($6 / month or $55 / year) and Founding subscribers ($100 / year) receive the 5-day and 7-day themed itineraries across all 14 cities, expanded or unlimited Ask the Guide, dining concierge, and all 4 subscriber community chats.</p>
+        </article>
+      </div>
+      <p class="about-subscribe__actions">
+        <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe Free</a>
+        <a class="btn" href="/membership">See full membership details</a>
+      </p>
+    </div>
+  </section>
+  <Fragment set:html={aboutRest} />
   <Fragment slot="end" set:html={tail} />
+  <style>
+    .about-subscribe { background: var(--cream); }
+    .about-subscribe h2 { margin: 0.4rem 0 0.9rem; }
+    .about-tiers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 1.6rem 0 1.5rem;
+    }
+    .about-tiers article {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.3rem 1.2rem 1.35rem;
+    }
+    .about-tiers h3 { margin: 0.35rem 0 0.55rem; font-size: 1.45rem; }
+    .about-tiers p { margin: 0; color: var(--ink-2); }
+    .about-subscribe__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0;
+    }
+    @media (max-width: 800px) {
+      .about-tiers { grid-template-columns: 1fr; }
+    }
+  </style>
 </BaseLayout>

@@ -92,6 +92,70 @@ import tail from "../live/reading.tail.html?raw"
       line-height: 1.45;
       color: #6a4824;
     }
+    .book-club-now {
+      background: var(--cream, #fbf6ec);
+      border-top: 1px solid var(--rule, #d0c0a6);
+      border-bottom: 1px solid var(--rule, #d0c0a6);
+    }
+    .book-club-now__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1.4rem;
+      align-items: center;
+      background: var(--paper, #f4ead8);
+      border: 1px solid var(--rule, #d0c0a6);
+      padding: 1.5rem 1.4rem;
+    }
+    .book-club-now h2 { margin: 0.35rem 0 0.7rem; }
+    .book-club-now p { margin: 0 0 0.8rem; }
+    .book-club-now .quiet { color: var(--ink-3, #6e6254); }
+    .lib-tier {
+      display: block;
+      margin: 0.15rem 0 0.1rem;
+      font-family: var(--sans, Jost, sans-serif);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #f4ead8;
+      text-shadow: 0 1px 2px rgba(22, 17, 12, 0.7);
+    }
+    @media (max-width: 800px) {
+      .book-club-now__card { grid-template-columns: 1fr; }
+    }
   </style>
-  <Fragment slot="end" set:html={tail} />
+  <Fragment slot="end">
+    <Fragment set:html={tail} />
+    <script is:inline>
+      (function () {
+        var hero = document.querySelector(".community-hero");
+        if (hero && !document.getElementById("current-book-club")) {
+          var section = document.createElement("section");
+          section.id = "current-book-club";
+          section.className = "book-club-now";
+          section.innerHTML =
+            '<div class="wrap">' +
+              '<div class="book-club-now__card">' +
+                "<div>" +
+                  '<div class="kicker">Current Book Club Selection</div>' +
+                  "<h2>Plato, The Republic</h2>" +
+                  "<p>The Culture Explorer Book Club began with Plato’s Republic: what kind of people a healthy society requires, and whether justice is still worth choosing when ruthless people seem to win.</p>" +
+                  '<p class="quiet">The next discussion date is posted in the subscriber chat. No public date is listed on this site yet.</p>' +
+                  '<p><a class="btn" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">Read The Republic</a></p>' +
+                "</div>" +
+                '<div><img src="/images/libraries/congress.jpg" alt="Library of Congress reading room" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--rule,#d0c0a6);" /></div>' +
+              "</div>" +
+            "</div>";
+          hero.insertAdjacentElement("afterend", section);
+        }
+        document.querySelectorAll(".lib-card").forEach(function (card) {
+          if (card.querySelector(".lib-tier")) return;
+          var note = document.createElement("span");
+          note.className = "lib-tier";
+          note.textContent = "Free subscribers get occasional access. Paid and Founding subscribers get all 4 chats.";
+          var join = card.querySelector(".lib-join");
+          if (join) join.insertAdjacentElement("beforebegin", note);
+          else card.appendChild(note);
+        });
+      })();
+    </script>
+  </Fragment>
 </BaseLayout>

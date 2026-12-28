@@ -25,6 +25,7 @@ const {
   </article>
   <article class="tier">
     <div class="kicker">Free newsletter</div>
+    <p class="tier-price">$0</p>
     <h3>A daily companion, still free</h3>
     <ul>
       <li>Everything open to everyone</li>
@@ -42,6 +43,7 @@ const {
   </article>
   <article class="tier tier-paid">
     <div class="kicker">Paid newsletter</div>
+    <p class="tier-price">$6 / month or $55 / year</p>
     <h3>The full routes, archive, and concierge</h3>
     <ul>
       <li>Everything in the free newsletter</li>
@@ -60,6 +62,7 @@ const {
   </article>
   <article class="tier">
     <div class="kicker">Founding newsletter</div>
+    <p class="tier-price">$100 / year</p>
     <h3>Patronage, with room to ask freely</h3>
     <ul>
       <li>Everything in Paid</li>
@@ -88,6 +91,7 @@ const {
       </tr>
     </thead>
     <tbody>
+      <tr><td>Price</td><td>—</td><td>$0</td><td>$6 / month or $55 / year</td><td>$100 / year</td></tr>
       <tr><td>Masterpiece and gallery</td><td>Open</td><td>Included</td><td>Included</td><td>Included</td></tr>
       <tr><td>3-day city routes</td><td>London, Paris, Rome</td><td>All 14</td><td>All 14</td><td>All 14</td></tr>
       <tr><td>5- and 7-day routes</td><td>Locked</td><td>Locked</td><td>Included</td><td>Included</td></tr>
@@ -113,6 +117,13 @@ const {
     min-height: 100%;
   }
   .tier-paid { background: #efe4cf; }
+  .tier-price {
+    margin: 0.35rem 0 0.15rem;
+    font-family: var(--serif);
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--ink);
+  }
   .tier h3 { margin: 0.4rem 0 1rem; }
   .tier ul { margin: 0 0 1.4rem; padding-left: 1.1rem; color: var(--ink-2); flex: 1; }
   .tier li { margin-bottom: 0.45rem; }

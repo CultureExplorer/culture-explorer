@@ -103,9 +103,9 @@ const tourData = {"3":[{"day":1,"title":"Island and Gothic will","focus":"Cathed
       showDay()
       const el = document.getElementById("city-map")
       if (el && window.L) {
-        map = L.map(el, { scrollWheelZoom: true, minZoom: 11, maxZoom: 17 }).setView(center, zoom)
+        map = L.map(el, { scrollWheelZoom: true, minZoom: 11, maxZoom: 14 }).setView(center, zoom)
         if (window.ceAddBasemap) window.ceAddBasemap(map)
-      else L.maplibreGL({ style: "/maps/english-positron.json", attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" }).addTo(map)
+      else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 14 }).addTo(map); L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 14 }).addTo(map); }
         setTimeout(function () {
           map.invalidateSize()
           showDay()
