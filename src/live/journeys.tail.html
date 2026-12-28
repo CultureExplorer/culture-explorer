@@ -29,7 +29,14 @@
     const size = labelSize(map.getZoom())
     const placed = []
     cityPins.forEach((p) => {
-      const pin = L.marker([p.lat, p.lon]).addTo(layer)
+      const pin = L.marker([p.lat, p.lon], { title: p.name, alt: p.name, keyboard: true }).addTo(layer)
+      const pinEl = pin.getElement && pin.getElement()
+      if (pinEl) {
+        pinEl.setAttribute("alt", p.name)
+        pinEl.setAttribute("title", p.name)
+        pinEl.setAttribute("aria-label", p.name)
+        pinEl.setAttribute("role", "img")
+      }
       if (p.ready) {
         pin.bindPopup(`<strong>${p.name}</strong><br><a href="${p.href}">Open the city guide</a>`)
         pin.on("click", function () {
@@ -80,7 +87,13 @@
         iconSize: [w, h],
         iconAnchor: anchor,
       })
-      L.marker([p.lat, p.lon], { icon, interactive: false, keyboard: false }).addTo(layer)
+      const labelMarker = L.marker([p.lat, p.lon], { icon, interactive: false, keyboard: false, title: "", alt: "" }).addTo(layer)
+      const labelEl = labelMarker.getElement && labelMarker.getElement()
+      if (labelEl) {
+        labelEl.setAttribute("aria-hidden", "true")
+        labelEl.removeAttribute("title")
+        if (labelEl.tagName === "IMG") labelEl.alt = ""
+      }
     })
   }
   const el = document.getElementById("journeys-map")

@@ -770,10 +770,16 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         queueGuideQuestion(document.getElementById("guide-prompt")?.value);
       });
       document.querySelectorAll("[data-guide-chip]").forEach(function (chip) {
+        chip.setAttribute("aria-pressed", "false");
         chip.addEventListener("click", function () {
           var question = chip.getAttribute("data-guide-chip") || "";
           var input = document.getElementById("guide-prompt");
           if (input) input.value = question;
+          document.querySelectorAll("[data-guide-chip]").forEach(function (other) {
+            var on = other === chip;
+            other.classList.toggle("is-on", on);
+            other.setAttribute("aria-pressed", on ? "true" : "false");
+          });
           queueGuideQuestion(question);
         });
       });

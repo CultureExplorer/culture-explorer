@@ -145,12 +145,25 @@
       gate.innerHTML = "";
       if (wasLocked) revealItinerary();
       else window.dispatchEvent(new Event("resize"));
+      window.dispatchEvent(new CustomEvent("ce-tour-access", { detail: { locked: false, days: state.days } }));
       return;
     }
 
     document.documentElement.classList.add("ce-tour-gated");
     gate.hidden = false;
+    clearLockedRoute();
     renderGate();
+    window.dispatchEvent(new CustomEvent("ce-tour-access", { detail: { locked: true, days: state.days } }));
+  }
+
+  function clearLockedRoute() {
+    var box = document.getElementById("ce-route-fallback");
+    if (box) {
+      box.innerHTML = "";
+      box.hidden = true;
+    }
+    var detail = document.getElementById("day-detail");
+    if (detail) detail.setAttribute("data-ce-locked-route", "1");
   }
 
   function revealItinerary() {
