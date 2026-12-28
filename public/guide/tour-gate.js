@@ -21,7 +21,7 @@
     email: readAuth(EMAIL_KEY),
     token: readAuth(TOKEN_KEY),
     quota: null,
-    days: currentDays(),
+    days: restoredDays(),
     step: "email",
     code: "",
     error: "",
@@ -100,11 +100,13 @@
             event.preventDefault();
             event.stopImmediatePropagation();
             state.days = days;
+            rememberDays(days);
             paintTabs();
             applyAccess();
             return;
           }
           state.days = days;
+          rememberDays(days);
           applyAccess();
         },
         true,
@@ -211,7 +213,7 @@
         <h2 class="ce-tour-gate__title">A longer walk through ${escapeHtml(cityName)}</h2>
         <p class="ce-tour-gate__copy">The 5-day and 7-day itineraries are included with Paid and Founding Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
         <div class="ce-tour-gate__actions">
-          <a class="btn btn-green" href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">See subscription options</a>
+          <a class="btn btn-green" href="/membership/">See paid plans</a>
         </div>
         <p class="ce-tour-gate__status">Logged in as ${escapeHtml(state.email || "a free subscriber")}.</p>`;
       return;
@@ -228,19 +230,20 @@
       <p class="ce-tour-gate__kicker">${paidGate ? "Paid and Founding" : "For subscribers"}</p>
       <h2 class="ce-tour-gate__title">${escapeHtml(title)}</h2>
       <p class="ce-tour-gate__copy">${escapeHtml(copy)}</p>
+      ${paidGate ? `<div class="ce-tour-gate__actions"><a class="btn btn-green" href="/membership/">See paid plans</a></div>` : ""}
       <form data-step="email">
         <label for="ce-tour-email">Subscription email</label>
         <input id="ce-tour-email" type="email" autocomplete="email" required
           placeholder="the email on your subscription" value="${escapeAttr(state.email)}">
         <div class="ce-tour-gate__actions">
-          <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
+          <button class="btn${paidGate ? "" : " btn-green"}" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
         </div>
         ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
       </form>
       <p class="ce-tour-gate__hint">
-        Use the address on your Culture Explorer subscription.
-        Not subscribed?
-        <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.
+        ${paidGate
+          ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+          : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
       </p>`;
     bindEmail();
   }
@@ -357,6 +360,22 @@
     if (tier === "free") return false;
     if (quota.limit == null) return true;
     return Number(quota.limit) >= 30;
+  }
+
+  function daysKey() {
+    return "ce_tour_days_" + citySlug;
+  }
+
+  function rememberDays(days) {
+    try { sessionStorage.setItem(daysKey(), String(days || "3")); } catch {}
+  }
+
+  function restoredDays() {
+    try {
+      const saved = sessionStorage.getItem(daysKey());
+      if (saved === "3" || saved === "5" || saved === "7") return saved;
+    } catch {}
+    return currentDays();
   }
 
   function currentDays() {

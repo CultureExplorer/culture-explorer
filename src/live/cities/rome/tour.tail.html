@@ -104,17 +104,8 @@ const tourData = {"3":[{"day":1,"title":"The civic body","focus":"How Rome stage
       const el = document.getElementById("city-map")
       if (el && window.L) {
         map = L.map(el, { scrollWheelZoom: true, minZoom: 11, maxZoom: 17 }).setView(center, zoom)
-        try {
-          L.maplibreGL({
-            style: "/maps/english-positron.json",
-            attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
-          }).addTo(map)
-        } catch (err) {
-          L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-            attribution: "© OpenStreetMap © CARTO",
-            maxZoom: 18
-          }).addTo(map)
-        }
+        if (window.ceAddBasemap) window.ceAddBasemap(map)
+      else L.maplibreGL({ style: "/maps/english-positron.json", attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" }).addTo(map)
         setTimeout(function () {
           map.invalidateSize()
           showDay()

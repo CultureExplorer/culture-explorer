@@ -13,6 +13,46 @@ import tail from "../live/journeys.tail.html?raw"
   active={meta.active}
 >
   {css && <style slot="head" is:inline set:html={css} />}
+  <script slot="head" is:inline src="/js/ce-basemap.js"></script>
   <Fragment set:html={html} />
-  <Fragment slot="end" set:html={tail} />
+  <Fragment slot="end">
+    <Fragment set:html={tail} />
+    <script is:inline>
+      (function () {
+        var grid = document.querySelector(".journeys-intro .grid-2");
+        if (!grid) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll("a.card"));
+        var openOrder = ["/cities/london", "/cities/paris", "/cities/rome"];
+        function slugOf(card) {
+          return (card.getAttribute("href") || "").replace(/\/$/, "");
+        }
+        openOrder.slice().reverse().forEach(function (href) {
+          var card = cards.find(function (item) { return slugOf(item) === href; });
+          if (card) grid.insertBefore(card, grid.firstChild);
+        });
+        cards = Array.prototype.slice.call(grid.querySelectorAll("a.card"));
+        cards.forEach(function (card) {
+          var href = slugOf(card);
+          var open = openOrder.indexOf(href) !== -1;
+          card.setAttribute("data-open-three-day", open ? "1" : "0");
+          var body = card.querySelector(".body");
+          if (!body || body.querySelector(".city-access")) return;
+          var note = document.createElement("p");
+          note.className = "city-access";
+          note.textContent = open ? "3-day tour open — no sign-in needed" : "3-day tour for newsletter subscribers";
+          var heading = body.querySelector("h3");
+          if (heading) heading.insertAdjacentElement("afterend", note);
+          else body.appendChild(note);
+        });
+        var lede = document.querySelector(".journeys-intro .section-head .lede");
+        if (lede && !document.getElementById("open-city-note")) {
+          var extra = document.createElement("p");
+          extra.id = "open-city-note";
+          extra.className = "lede";
+          extra.textContent = "London, Paris, and Rome 3-day tours are open without signing in. Start with any of those three.";
+          lede.insertAdjacentElement("afterend", extra);
+        }
+      })();
+    </script>
+  </Fragment>
 </BaseLayout>

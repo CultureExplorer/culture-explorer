@@ -612,3 +612,193 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
     overflow-wrap: anywhere;
   }
 }
+
+.btn.look-skip,
+.look-skip {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0;
+  color: var(--ink-3) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.15rem;
+}
+.btn.look-skip:hover,
+.btn.look-skip:focus-visible,
+.look-skip:hover,
+.look-skip:focus-visible {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+.ce-stop-pin {
+  background: transparent;
+  border: 0;
+}
+.ce-stop-pin span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #6a4824;
+  color: #fbf6ec;
+  font: 600 0.78rem/1 Jost, sans-serif;
+  border: 2px solid #fbf6ec;
+  box-shadow: 0 1px 4px rgba(22, 17, 12, 0.28);
+}
+.ce-stop-pin.is-on span {
+  background: #3b5538;
+  transform: scale(1.12);
+}
+.day-stop.is-on {
+  outline: 2px solid #3b5538;
+  outline-offset: 6px;
+}
+.ce-route-fallback {
+  margin: 1rem 0 1.3rem;
+  padding: 1.15rem 1.2rem 1.05rem;
+  border: 1px solid var(--rule);
+  background: var(--cream);
+}
+.ce-route-fallback h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  margin-bottom: 0.35rem;
+}
+.ce-route-fallback ol {
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ce-route-fallback li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.8rem;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ce-route-fallback li:last-child { border-bottom: 0; }
+.ce-route-stop {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.ce-route-stop.is-on { font-weight: 600; }
+.ce-route-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background: #6a4824;
+  color: #fbf6ec;
+  font: 600 0.72rem/1 Jost, sans-serif;
+}
+.ce-route-fallback a {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bronze-d);
+}
+
+.gallery-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.7fr);
+  gap: 12px 16px;
+  align-items: end;
+  margin: 0 0 1.4rem;
+}
+.gallery-tools label {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.gallery-tools input,
+.gallery-tools select {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  padding: 0.75rem 0.85rem;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+}
+.gallery-count { grid-column: 1 / -1; margin: 0; }
+.gallery-grid .story.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gallery-empty { margin: 1.2rem 0 0; }
+
+.tier-note {
+  margin: 0.7rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.member-compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.8rem 0 0;
+  background: var(--cream);
+  font-size: 0.98rem;
+}
+.member-compare th,
+.member-compare td {
+  border: 1px solid var(--rule);
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.member-compare th {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze-d);
+  background: #efe4cf;
+}
+.member-compare td:first-child { font-weight: 600; }
+.foot-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+  margin: 0.85rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.city-access {
+  margin: 0.35rem 0 0.55rem;
+  color: var(--bronze-d);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.ce-route-fallback.is-needed {
+  border-color: #3b5538;
+}
+.trust-page p { margin: 0 0 1rem; }
+.trust-page h2 { margin: 1.8rem 0 0.6rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+
+@media (max-width: 720px) {
+  .gallery-tools { grid-template-columns: 1fr; }
+  .member-compare { display: block; overflow-x: auto; }
+}

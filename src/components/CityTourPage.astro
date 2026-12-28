@@ -35,6 +35,7 @@ const openThreeDay = isOpenThreeDayTourCity(slug)
 >
   {css && <style slot="head" is:inline set:html={css} />}
   <link slot="head" rel="stylesheet" href="/guide/tour-gate.css" />
+  <script slot="head" is:inline src="/js/ce-basemap.js"></script>
   <script slot="head" is:inline define:vars={{ openThreeDay }}>
     if (!openThreeDay) document.documentElement.classList.add("ce-tour-pending")
     document.addEventListener("click", function (event) {
@@ -59,5 +60,6 @@ const openThreeDay = isOpenThreeDayTourCity(slug)
   <Fragment slot="end">
     <Fragment set:html={tail} />
     <script is:inline src="/guide/tour-gate.js"></script>
+    <script is:inline src="/js/ce-tour-route.js"></script>
   </Fragment>
 </BaseLayout>
