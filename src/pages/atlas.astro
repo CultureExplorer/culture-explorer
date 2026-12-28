@@ -14,5 +14,8 @@ import tail from "../live/atlas.tail.html?raw"
 >
   {css && <style slot="head" is:inline set:html={css} />}
   <Fragment set:html={html} />
-  <Fragment slot="end" set:html={tail} />
+  <Fragment slot="end">
+    <Fragment set:html={tail} />
+    <script is:inline src="/js/atlas-browse.js"></script>
+  </Fragment>
 </BaseLayout>

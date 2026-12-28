@@ -6,6 +6,54 @@ const {
   image = "https://thecultureexplorer.com/og.jpg",
   active = "",
 } = Astro.props
+
+const site = "https://thecultureexplorer.com"
+const path = (() => {
+  try { return new URL(canonical).pathname.replace(/\/$/, "") || "/" }
+  catch { return "/" }
+})()
+const isHome = path === "/"
+const crumbs = [{ name: "Home", href: `${site}/` }]
+if (!isHome) {
+  const parts = path.split("/").filter(Boolean)
+  let acc = ""
+  parts.forEach((part, index) => {
+    acc += `/${part}`
+    const last = index === parts.length - 1
+    const label = last
+      ? title.replace(/\s*[|—-]\s*Culture Explorer.*$/, "").trim() || part
+      : part.replace(/-/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase())
+    crumbs.push({ name: label, href: `${site}${acc}/` })
+  })
+}
+const jsonLd = isHome
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          name: "Culture Explorer",
+          url: `${site}/`,
+          logo: `${site}/logo.png`,
+          email: "admin@thecultureexplorer.com",
+        },
+        {
+          "@type": "WebSite",
+          name: "Culture Explorer",
+          url: `${site}/`,
+        },
+      ],
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.href,
+      })),
+    }
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -33,6 +81,7 @@ const {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/site.css" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <slot name="head" />
   <style>
     .btn.btn-green,
@@ -268,7 +317,14 @@ const {
           </div>
         </div>
         <div>
-          <h3>Follow</h3>
+          <h3>The site</h3>
+          <div class="foot-trust">
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+          </div>
+          <h3 style="margin-top:1.3rem">Follow</h3>
           <div class="foot-links social-links">
             <a href="https://x.com/CultureExploreX" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 2h-1.8l-6.7 7.2L8.6 2H2l8.1 11.1L2 22h1.8l7.1-7.6L15.4 22H22l-7.3-11.7Zm-2.5 2.7-.8-1.1L4.5 3.3h2.8l5.3 7.1.8 1.1 6.9 9.2h-2.8l-5.6-7.7Z"/></svg>
@@ -294,6 +350,12 @@ const {
       </div>
       <div class="legal">
         <span>Read deeply. Travel with open eyes. Keep what is beautiful.</span>
+        <span class="foot-trust">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </span>
         <span>© Culture Explorer</span>
       </div>
     </div>
@@ -336,6 +398,8 @@ const {
   <script is:inline src="/guide/earn-confirm.js"></script>
   <script is:inline src="/js/tour-boot.js"></script>
   <script is:inline src="/js/look-extend.js"></script>
+  <script is:inline src="/js/look-controls.js"></script>
+  <script is:inline src="/js/ce-work-alt.js"></script>
   <slot name="end" />
 </body>
 </html>
