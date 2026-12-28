@@ -97,7 +97,7 @@
     const world = L.latLngBounds(cityPins.map((p) => [p.lat, p.lon]))
     map.fitBounds(world.pad(0.35), { padding: [36, 36], maxZoom: 2, animate: false })
     if (window.ceAddBasemap) window.ceAddBasemap(map)
-      else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 14 }).addTo(map); L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 14 }).addTo(map); }
+      else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 14, maxNativeZoom: 14 }).addTo(map); }
     const labels = L.layerGroup().addTo(map)
     function redraw() {
       paintLabels(map, labels)

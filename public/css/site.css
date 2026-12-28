@@ -654,6 +654,39 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   background: #3b5538;
   transform: scale(1.12);
 }
+.ce-stop-label {
+  background: transparent;
+  border: 0;
+}
+.ce-stop-label span {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2px 6px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
+}
+.ce-stop-label.is-on span {
+  border-color: #3b5538;
+  color: #243524;
+}
+.leaflet-tooltip.ce-stop-tooltip {
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
+}
+.leaflet-popup-content {
+  min-width: 12rem;
+  margin: 0.7rem 1rem;
+  line-height: 1.35;
+}
 .day-stop.is-on {
   outline: 2px solid #3b5538;
   outline-offset: 6px;

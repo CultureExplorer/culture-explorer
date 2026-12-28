@@ -1,6 +1,5 @@
 (function () {
   var BASE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
-  var LABEL_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}";
   var ATTR = "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors";
 
   function addRaster(map) {
@@ -9,12 +8,6 @@
       attribution: ATTR,
       maxZoom: 14,
       maxNativeZoom: 14,
-    }).addTo(map);
-    L.tileLayer(LABEL_URL, {
-      attribution: ATTR,
-      maxZoom: 14,
-      maxNativeZoom: 14,
-      opacity: 1,
     }).addTo(map);
     map._ceBasemap = "raster";
     return base;

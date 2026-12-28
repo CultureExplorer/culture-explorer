@@ -7,6 +7,8 @@
   var selectedIndex = 0;
   var restoring = false;
   var binding = false;
+  var labelLayer = null;
+  var labelsBound = false;
 
   function currentMap() {
     var maps = window.ceLeafletMaps || [];
@@ -23,6 +25,21 @@
       iconSize: [28, 28],
       iconAnchor: [14, 14],
     });
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function labelWidth(text) {
+    var canvas = labelWidth.canvas || (labelWidth.canvas = document.createElement("canvas"));
+    var ctx = canvas.getContext("2d");
+    ctx.font = '600 12px Georgia, "Times New Roman", serif';
+    return Math.ceil(ctx.measureText(text).width) + 18;
   }
 
   function readStops() {
@@ -62,25 +79,135 @@
     });
   }
 
+  function isStopMarker(layer) {
+    return Boolean(layer && layer instanceof L.Marker && layer.getLatLng && !(layer.options && layer.options.ceStopLabel));
+  }
+
   function markerList(map) {
     var found = [];
     if (!map) return found;
     map.eachLayer(function (layer) {
-      if (layer instanceof L.Marker && layer.getLatLng) found.push(layer);
+      if (isStopMarker(layer)) found.push(layer);
     });
     return found;
   }
 
+  function bindLabelRedraw(map) {
+    if (!map || labelsBound) return;
+    labelsBound = true;
+    map.on("zoomend moveend resize", function () {
+      paintStopLabels(map, readStops());
+    });
+  }
+
+  function paintStopLabels(map, stops) {
+    if (!map || !window.L) return;
+    bindLabelRedraw(map);
+    if (labelLayer) labelLayer.clearLayers();
+    else labelLayer = L.layerGroup().addTo(map);
+
+    var markers = markerList(map);
+    var placed = markers.map(function (marker) {
+      var pin = map.latLngToContainerPoint(marker.getLatLng());
+      return { left: pin.x - 16, top: pin.y - 16, right: pin.x + 16, bottom: pin.y + 16 };
+    });
+    stops.forEach(function (stop, i) {
+      var marker = markers[i];
+      if (!marker) return;
+      var ll = marker.getLatLng();
+      var point = map.latLngToContainerPoint(ll);
+      var label = (i + 1) + ". " + stop.name;
+      var width = labelWidth(label);
+      var height = 22;
+      var options = [
+        { left: point.x + 24, top: point.y - height / 2, anchor: [-24, height / 2] },
+        { left: point.x - width - 24, top: point.y - height / 2, anchor: [width + 24, height / 2] },
+        { left: point.x - width / 2, top: point.y - height - 24, anchor: [width / 2, height + 24] },
+        { left: point.x - width / 2, top: point.y + 24, anchor: [width / 2, -24] },
+        { left: point.x + 24, top: point.y - height - 18, anchor: [-24, height + 18] },
+        { left: point.x + 24, top: point.y + 18, anchor: [-24, -18] },
+        { left: point.x - width - 24, top: point.y - height - 18, anchor: [width + 24, height + 18] },
+        { left: point.x - width - 24, top: point.y + 18, anchor: [width + 24, -18] },
+      ];
+
+      function box(option) {
+        return {
+          left: option.left,
+          top: option.top,
+          right: option.left + width,
+          bottom: option.top + height,
+        };
+      }
+
+      function overlapArea(a, b) {
+        var widthOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        var heightOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (widthOverlap <= 0 || heightOverlap <= 0) return 0;
+        return widthOverlap * heightOverlap;
+      }
+
+      function hits(candidate) {
+        return placed.some(function (other) {
+          return overlapArea(candidate, other) > 0;
+        });
+      }
+
+      var chosen = options[0];
+      var bestScore = Infinity;
+      for (var n = 0; n < options.length; n++) {
+        var candidate = box(options[n]);
+        if (!hits(candidate)) {
+          chosen = options[n];
+          bestScore = 0;
+          break;
+        }
+        var score = placed.reduce(function (sum, other) {
+          return sum + overlapArea(candidate, other);
+        }, 0);
+        if (score < bestScore) {
+          bestScore = score;
+          chosen = options[n];
+        }
+      }
+      placed.push(box(chosen));
+
+      var icon = L.divIcon({
+        className: "ce-stop-label" + (i === selectedIndex ? " is-on" : ""),
+        html: "<span>" + escapeHtml(label) + "</span>",
+        iconSize: [width, height],
+        iconAnchor: chosen.anchor,
+      });
+      L.marker(ll, {
+        icon: icon,
+        interactive: false,
+        keyboard: false,
+        ceStopLabel: true,
+      }).addTo(labelLayer);
+    });
+  }
+
   function highlightMarkers(map) {
+    var stops = readStops();
     var markers = markerList(map);
     markers.forEach(function (marker, i) {
+      var name = (stops[i] && stops[i].name) || ("Stop " + (i + 1));
       if (marker.setIcon) marker.setIcon(numberedIcon(i + 1, i === selectedIndex));
       if (marker.setZIndexOffset) marker.setZIndexOffset(i === selectedIndex ? 600 : 0);
+      if (marker.bindTooltip) {
+        marker.unbindTooltip();
+        marker.bindTooltip((i + 1) + ". " + name, {
+          direction: "top",
+          offset: [0, -12],
+          opacity: 1,
+          className: "ce-stop-tooltip",
+        });
+      }
     });
+    paintStopLabels(map, stops);
     var chosen = markers[selectedIndex];
     if (chosen && map) {
       map.panTo(chosen.getLatLng(), { animate: true });
-      if (chosen.openPopup) chosen.openPopup();
+      if (chosen.closePopup) chosen.closePopup();
     }
   }
 
