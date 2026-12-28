@@ -1,0 +1,77 @@
+.ce-logistics-note {
+  max-width: 42rem;
+  margin: 0 0 1.15rem;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ce-logistics {
+  margin: 1.05rem 0 0;
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: var(--cream, #fbf6ec);
+}
+
+.ce-logistics__kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-d, #6a4824);
+}
+
+.ce-logistics dl {
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ce-logistics dt {
+  margin: 0 0 0.15rem;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3, #6e6254);
+}
+
+.ce-logistics dd {
+  margin: 0;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.ce-logistics__confirm {
+  margin: 0.75rem 0 0;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.ce-logistics--locked {
+  padding: 0.7rem 0.85rem 0.75rem;
+}
+
+.ce-logistics--locked p {
+  margin: 0;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.ce-logistics--locked a {
+  border-bottom: 1px solid var(--rule, #d0c0a6);
+}
+
+@media (max-width: 640px) {
+  .ce-logistics {
+    padding: 0.85rem 0.8rem 0.9rem;
+  }
+
+  .ce-logistics dd {
+    font-size: 0.95rem;
+  }
+}
