@@ -5,7 +5,9 @@ html.ce-tour-pending #ce-route-fallback,
 html.ce-tour-gated #city-map,
 html.ce-tour-gated #day-tabs,
 html.ce-tour-gated #day-detail,
-html.ce-tour-gated #ce-route-fallback {
+html.ce-tour-gated #ce-route-fallback,
+html.ce-tour-gated .leaflet-container,
+html.ce-tour-gated .maplibregl-map {
   display: none !important;
 }
 
@@ -29,12 +31,100 @@ html.ce-tour-pending .ce-tour-note {
 }
 
 .ce-tour-gate {
-  max-width: 36rem;
+  max-width: 42rem;
   margin: 1.15rem auto 0.4rem;
+  width: 100%;
   padding: 1.7rem 1.5rem 1.55rem;
   border: 1px solid var(--rule, #d0c0a6);
   background: var(--cream, #fbf6ec);
   text-align: center;
+}
+
+.ce-tour-teaser {
+  margin: 0 0 1.35rem;
+  text-align: left;
+}
+
+.ce-tour-teaser__day {
+  padding: 1rem 1.05rem 0.95rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: var(--paper, #f4ead8);
+}
+
+.ce-tour-teaser__kicker {
+  margin: 0 0 0.3rem;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-d, #6a4824);
+}
+
+.ce-tour-teaser__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__focus,
+.ce-tour-teaser__note {
+  margin: 0 0 0.7rem;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ce-tour-teaser__note {
+  margin: 0.7rem 0 0;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.9rem;
+}
+
+.ce-tour-teaser__stops {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__stops li {
+  margin: 0.2rem 0;
+}
+
+.ce-tour-teaser__compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.ce-tour-teaser__compare div {
+  padding: 0.8rem 0.75rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: #fffaf1;
+}
+
+.ce-tour-teaser__compare strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.ce-tour-teaser__compare span {
+  display: block;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .ce-tour-teaser__compare {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ce-tour-gate__kicker {

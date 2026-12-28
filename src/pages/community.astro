@@ -92,6 +92,8 @@ import tail from "../live/reading.tail.html?raw"
       line-height: 1.45;
       color: #6a4824;
     }
+    .community-membership { background: var(--paper, #f4ead8); }
+    .community-membership h2 { margin: 0.4rem 0 0.8rem; }
     .book-club-now {
       background: var(--cream, #fbf6ec);
       border-top: 1px solid var(--rule, #d0c0a6);
@@ -145,6 +147,22 @@ import tail from "../live/reading.tail.html?raw"
               "</div>" +
             "</div>";
           hero.insertAdjacentElement("afterend", section);
+        }
+        if (hero && !document.getElementById("community-membership")) {
+          var access = document.createElement("section");
+          access.id = "community-membership";
+          access.className = "community-membership";
+          access.innerHTML =
+            '<div class="wrap-narrow community-copy">' +
+              '<div class="kicker">Who can join</div>' +
+              "<h2>The rooms follow the same membership split as the city walks.</h2>" +
+              "<p>A free Culture Explorer newsletter subscription opens 3-day city guides across all cities, 3 Ask the Guide questions a day, a personal Inheritance log, and occasional access to select community chats.</p>" +
+              "<p>A Paid Culture Explorer newsletter subscription ($6 / month or $55 / year; the annual plan saves $17 a year, 24%) opens full 5-day themed city tours, 30 Ask the Guide questions a day, Dining Concierge, Book Club, downloadable eBooks, and all four community chats.</p>" +
+              "<p>A Founding Culture Explorer newsletter subscription ($100 / year) includes everything in Paid, plus full 7-day themed city tours across all cities, unlimited Ask the Guide questions, and topic recommendations.</p>" +
+              '<p><a class="btn" href="/membership">See membership details</a></p>' +
+            "</div>";
+          var book = document.getElementById("current-book-club");
+          (book || hero).insertAdjacentElement("afterend", access);
         }
         document.querySelectorAll(".lib-card").forEach(function (card) {
           if (card.querySelector(".lib-tier")) return;
