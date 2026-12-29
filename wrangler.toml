@@ -6,4 +6,4 @@ main = "./worker/campaign.js"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/c", "/c/*"]
+run_worker_first = ["/c", "/c/*", "/atlas", "/atlas/*", "/atlas.html"]

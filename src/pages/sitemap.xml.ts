@@ -53,7 +53,7 @@ function fallbackLastmod(path: string): string {
   if (path === "/compare/") return "2026-12-13";
   if (path === "/cities/") return "2026-12-27";
   if (
-    path === "/atlas/" ||
+    path === "/museum/" ||
     path === "/membership/" ||
     path.startsWith("/works/") ||
     path.endsWith("/tour/")
@@ -127,10 +127,10 @@ function entries(): SitemapEntry[] {
       priority: "0.9",
     },
     {
-      path: "/atlas/",
+      path: "/museum/",
       lastmod: lastmod(
-        "/atlas/",
-        ["src/pages/atlas.astro", ...liveSources("src/live/atlas"), "public/js/atlas-browse.js"],
+        "/museum/",
+        ["src/pages/museum.astro", ...liveSources("src/live/atlas"), "public/js/atlas-browse.js"],
         PHASE_RELEASE,
       ),
       changefreq: "weekly",
