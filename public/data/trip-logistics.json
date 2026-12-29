@@ -390,7 +390,7 @@
         },
         "florence-signoria": {
           "hours": "Piazza della Signoria is a public square, open throughout the day. The Loggia dei Lanzi is an open gallery on the square.",
-          "tickets": "No ticket is needed for the square or the loggia. Palazzo Vecchio is a separate museum stop.",
+          "tickets": "No ticket is needed for the square or the loggia. Palazzo Vecchio is a separate visit.",
           "time": "Allow 25–35 minutes.",
           "url": "https://musefirenze.it/en/museum/museo-di-palazzo-vecchio/",
           "reviewed": "2026-12-29"
@@ -424,7 +424,7 @@
           "reviewed": "2026-12-29"
         },
         "florence-pitti": {
-          "hours": "Tuesday to Sunday. Until 31 December 2026 the palace is open 8:15–18:30, last admission 17:30. From 1 January 2027 the Palatine Gallery keeps those hours, while the Gallery of Modern Art and the Costume Museum open later in the morning. Closed Mondays, 1 January, and 25 December.",
+          "hours": "Tuesday to Sunday. From 1 January 2027 the Palatine Gallery is open 8:15–18:30, last admission 17:30. The Gallery of Modern Art and the Costume Museum open 10:45–18:00, last admission 17:00. Closed Mondays, 1 January, and 25 December.",
           "tickets": "A ticket is required. Book on the Uffizi Galleries site. Do not come on a Monday. The first Sunday of the month is free.",
           "time": "Allow 2 hours for the palace museums.",
           "url": "https://www.uffizi.it/en/pitti-palace",
@@ -551,7 +551,7 @@
           "reviewed": "2026-12-29"
         },
         "kyoto-kiyomizu": {
-          "hours": "In December 2026 and from January to 25 March 2027, 6:00–18:00. No regular closed day is listed.",
+          "hours": "From 1 January to 25 March 2027, 6:00–18:00. The temple stays open every day.",
           "tickets": "Grounds admission is charged. Buy at the temple. Early morning is quieter. The approach road is closed to vehicles from 8:00 to 19:00.",
           "time": "Allow 60–75 minutes.",
           "url": "https://www.kiyomizudera.or.jp/access/",
@@ -565,7 +565,7 @@
           "reviewed": "2026-12-29"
         },
         "kyoto-arashiyama": {
-          "hours": "The city bamboo walk is listed as 9:00–17:00 and may close without notice. Nearby streets are public roads.",
+          "hours": "The city bamboo walk is usually 9:00–17:00 and may close without notice. Nearby streets are public roads.",
           "tickets": "No ticket is listed for the bamboo walk. Arrive near opening if you want a quieter path.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.city.kyoto.lg.jp/tokei/page/0000281566.html",
@@ -579,7 +579,7 @@
           "reviewed": "2026-12-29"
         },
         "kyoto-nijo": {
-          "hours": "Usually 8:45–16:00, grounds close 17:00. Closed 29–31 December. Ninomaru Palace is closed 26 December to 3 January.",
+          "hours": "Usually 8:45–16:00, grounds close 17:00. Closed 29–31 December. In January, Ninomaru Palace is closed on Tuesdays and from 1 to 3 January.",
           "tickets": "A ticket is required. Entry plus Ninomaru Palace is the fuller visit. Honmaru Palace needs a separate web reservation. Allow about 2 hours.",
           "time": "Allow about 2 hours.",
           "url": "https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/",
@@ -656,7 +656,7 @@
           "reviewed": "2026-12-29"
         },
         "kyoto-katsura": {
-          "hours": "Visits are by reservation through the Imperial Household Agency. Closed Mondays and from 28 December to 4 January. Garden works run from December 2026 to March 2027.",
+          "hours": "Visits are by reservation through the Imperial Household Agency. Closed Mondays and from 28 December to 4 January. Garden works continue through March 2027.",
           "tickets": "Advance reservation is required. Visitors must be of junior-high age or older. Groups are small. The tour is guided and the buildings are not entered. Book on the agency site.",
           "time": "Allow about 60 minutes for the tour, plus travel.",
           "url": "https://sankan.kunaicho.go.jp/multilingual/information.html",
@@ -769,7 +769,7 @@
         },
         "bangkok-wat-traimit": {
           "hours": "The temple is usually daily 8:00–17:00. The Yaowarat Chinatown Heritage Center is Tuesday to Sunday 8:00–17:00 and closed Mondays.",
-          "tickets": "A small ticket is listed for foreign visitors. Confirm the current fee at the temple, because published figures differ.",
+          "tickets": "A small ticket is charged for foreign visitors. Confirm the current fee at the temple.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.tourismthailand.org/Attraction/wat-traimit-withayaram",
           "reviewed": "2026-12-29"
@@ -796,7 +796,7 @@
           "reviewed": "2026-12-29"
         },
         "bangkok-phra-sumen-fort": {
-          "hours": "The fort and Santichaiprakan Park sit on the river at Phra Athit Road. No fort visitor hours were published.",
+          "hours": "The fort and Santichaiprakan Park sit on the river at Phra Athit Road. Treat this as an outdoor stop.",
           "tickets": "No ticket is listed. Treat this as an outdoor stop.",
           "time": "Allow 25–35 minutes.",
           "url": "https://www.tourismthailand.org/Articles/1-day-at-banglamphu",
@@ -804,13 +804,13 @@
         },
         "bangkok-wat-ratchabophit": {
           "hours": "Usually daily 9:00–17:00.",
-          "tickets": "Admission is listed as free. Dress modestly.",
+          "tickets": "Admission is free. Dress modestly.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.tourismthailand.org/attraction/wat-ratchabophit-sathitmahasimaram",
           "reviewed": "2026-12-29"
         },
         "bangkok-vimanmek-mansion": {
-          "hours": "The Bureau of the Royal Household does not currently list Vimanmek Mansion among palaces open to visitors. Ananta Samakhom Throne Hall is also not listed as open. Royal Plaza is usually open daily 6:00–22:00.",
+          "hours": "Vimanmek Mansion is not open to visitors. Ananta Samakhom Throne Hall is also closed. Royal Plaza is usually open daily 6:00–22:00.",
           "tickets": "Do not plan an interior visit unless an official notice says the mansion has reopened. The plaza and the exterior of the throne hall can be seen from outside.",
           "time": "Allow 25–40 minutes for the exterior.",
           "url": "https://www.royaloffice.th/",
@@ -865,7 +865,7 @@
           "reviewed": "2026-12-29"
         },
         "prague-st-vitus-cathedral": {
-          "hours": "In winter the cathedral is usually Monday to Saturday 9:00–16:00 and Sunday 12:00–17:00. December and January hours can be shorter. Last entry is before closing.",
+          "hours": "In winter the cathedral is usually Monday to Saturday 9:00–16:00 and Sunday 12:00–17:00. January hours can be shorter on some days. Last entry is before closing.",
           "tickets": "A castle circuit ticket is required. The free part of the cathedral has been closed during construction, so plan on the ticketed visit.",
           "time": "Allow 45–60 minutes.",
           "url": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/st.-vitus-cathedral-10330",
@@ -886,7 +886,7 @@
           "reviewed": "2026-12-29"
         },
         "prague-st-nicholas-mala-strana": {
-          "hours": "In December, Sunday to Thursday 9:00–17:00. Last entry 15 minutes before closing. Confirm Friday and Saturday hours on the church site.",
+          "hours": "In January, 9:00–17:00 on 1–3 January and 9:00–16:00 from 4 to 31 January. Last entry 15 minutes before closing.",
           "tickets": "A ticket is required. Buy at the church box office. Visitor passes are not accepted.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.stnicholas.cz/en/tours/opening-hours/",
@@ -977,8 +977,8 @@
           "reviewed": "2026-12-29"
         },
         "prague-brevnov-monastery": {
-          "hours": "Guided tours were suspended from 21 December 2026 to 8 January 2027. The garden is usually free daily 6:45–20:00.",
-          "tickets": "Do not plan a guided interior tour during the suspension. Confirm the basilica’s current visiting times on the monastery site.",
+          "hours": "Weekend guided tours start Saturday at 10:00 and 14:00, and Sunday at 11:00 and 14:00. Weekday tours are by arrangement, usually between 9:00 and 16:00. The garden is free daily 6:45–20:00.",
+          "tickets": "A guided tour is required for the interior. Weekend tours need no booking for small groups. Arrange weekday tours in advance. Pay in cash at the monastery.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.brevnov.cz/cs/prohlidky",
           "reviewed": "2026-12-29"
@@ -991,14 +991,14 @@
           "reviewed": "2026-12-29"
         },
         "prague-karlstejn-castle": {
-          "hours": "Tours run on a seasonal calendar. In late December the basic tour is usually available from about 10:00 to 15:00. Chapel tours close for the winter.",
+          "hours": "In January and February 2027 the basic tour runs Friday to Sunday, 10:00–15:00. Chapel tours stay closed through April.",
           "tickets": "A guided tour ticket is required. Book ahead. This is a day trip from Prague.",
           "time": "Allow 2 hours at the castle, plus travel.",
           "url": "https://www.hrad-karlstejn.cz/en/plan-your-visit/opening-hours",
           "reviewed": "2026-12-29"
         },
         "prague-old-town-hall-orloj": {
-          "hours": "The tower is usually daily 9:00–20:00 from April to December. Confirm January hours. The clock can be seen from the square without a ticket.",
+          "hours": "From January to March the tower is usually daily 10:00–19:00. From April to December it is usually 9:00–20:00. The clock can be seen from the square without a ticket.",
           "tickets": "A tower ticket is required for the climb. Buy through Prague City Tourism. The first hour after opening is discounted.",
           "time": "Allow 40–50 minutes for the tower.",
           "url": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/",
@@ -1034,7 +1034,7 @@
           "reviewed": "2026-12-29"
         },
         "istanbul-blue-mosque": {
-          "hours": "An active mosque. Visitor access pauses around prayer, especially Friday midday. No official visitor timetable was published on the culture portal page.",
+          "hours": "An active mosque. Visitor access pauses around prayer, especially Friday midday. Confirm the visiting window on site.",
           "tickets": "Entry is free. Cover shoulders and knees. Women should cover their hair. Shoes come off. Confirm the visiting window on site.",
           "time": "Allow 30–40 minutes.",
           "url": "https://kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/sultanahmet-camii",
@@ -1069,7 +1069,7 @@
           "reviewed": "2026-12-29"
         },
         "istanbul-suleymaniye-mosque": {
-          "hours": "An active mosque. Visitor access pauses around prayer. No official visitor timetable was published on the ministry page.",
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
           "tickets": "Entry is free. Dress modestly. Confirm the visiting window on site.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.ktb.gov.tr/EN-113783/suleymaniye-mosque.html",
@@ -1083,28 +1083,28 @@
           "reviewed": "2026-12-29"
         },
         "istanbul-galata-tower": {
-          "hours": "Usually daily from 8:30. Closing time has been listed as late evening on the winter schedule and earlier on the live museum page. Confirm the ticket-office closing time before you go.",
+          "hours": "Usually daily from 8:30. Closing time changes. Confirm the ticket-office closing time before you go.",
           "tickets": "A ticket is required for foreign visitors. Under-18s visit with a parent.",
           "time": "Allow 45–60 minutes, including the queue.",
           "url": "https://muze.gov.tr/",
           "reviewed": "2026-12-29"
         },
         "istanbul-rustem-pasha-mosque": {
-          "hours": "An active mosque. Visitor access pauses around prayer. No official visitor timetable was published.",
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
           "tickets": "Entry is free. Dress modestly. The tiled porch is the reason to come.",
           "time": "Allow 25–35 minutes.",
           "url": "https://visit.istanbul/rustem-pasha-mosque",
           "reviewed": "2026-12-29"
         },
         "istanbul-chora-church": {
-          "hours": "Kariye is listed as a mosque. No current visitor hours or ticket were published on the culture portal.",
+          "hours": "Kariye is a mosque. Confirm the day’s visiting rules and ticket on site.",
           "tickets": "Confirm the day’s visiting rules on site before you go. Dress modestly.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/kariye-camii",
           "reviewed": "2026-12-29"
         },
         "istanbul-theodosian-walls": {
-          "hours": "The surviving walls can be walked beside or, in places, along the top. No visitor hours were published.",
+          "hours": "The surviving walls can be walked beside or, in places, along the top.",
           "tickets": "No ticket is listed for walking the walls. Wear shoes for uneven stone.",
           "time": "Allow 40–50 minutes.",
           "url": "https://goturkiye.com/istanbul/istanbul-city-walls",
@@ -1132,14 +1132,14 @@
           "reviewed": "2026-12-29"
         },
         "istanbul-spice-bazaar": {
-          "hours": "The official page says the bazaar receives visitors every day. No opening hours were published.",
+          "hours": "The bazaar receives visitors every day. Confirm the day’s hours on site.",
           "tickets": "No ticket is needed. Confirm the day’s hours on site.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/misir-carsisi",
           "reviewed": "2026-12-29"
         },
         "istanbul-new-mosque": {
-          "hours": "An active mosque. Visitor access pauses around prayer. No official visitor timetable was published.",
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
           "tickets": "Entry is free. Dress modestly.",
           "time": "Allow 20–30 minutes.",
           "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/yeni-cami-1",
@@ -1160,7 +1160,7 @@
           "reviewed": "2026-12-29"
         },
         "istanbul-ortakoy-mosque": {
-          "hours": "An active mosque on the Bosphorus. Visitor access pauses around prayer. No official visitor timetable was published.",
+          "hours": "An active mosque on the Bosphorus. Visitor access pauses around prayer. Confirm the visiting window on site.",
           "tickets": "Entry is free. Dress modestly. The square outside is public.",
           "time": "Allow 25–35 minutes.",
           "url": "https://kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/yeni-cami-1",
@@ -1272,7 +1272,7 @@
           "reviewed": "2026-12-29"
         },
         "new-york-city-woolworth-building": {
-          "hours": "Lobby hours are unpublished on an official page. Treat this as an exterior stop unless a tour is officially offered.",
+          "hours": "Treat this as an exterior stop unless a tour is offered that day.",
           "tickets": "Treat this as an exterior stop unless a tour is officially offered. Do not assume the lobby is open to visitors.",
           "time": "Allow 15–20 minutes for the exterior.",
           "url": "https://www.nyc.gov/",
@@ -1300,7 +1300,7 @@
           "reviewed": "2026-12-29"
         },
         "new-york-city-chrysler-building": {
-          "hours": "Lobby hours are unpublished on an official page. Treat this as an exterior stop unless a tour is officially offered.",
+          "hours": "Treat this as an exterior stop unless a tour is offered that day.",
           "tickets": "Treat this as an exterior stop unless the lobby is officially open that day.",
           "time": "Allow 15–20 minutes for the exterior.",
           "url": "https://www.grandcentralterminal.com/visit/",
@@ -1447,7 +1447,7 @@
         },
         "venice-miracoli": {
           "hours": "Chorus church visits are usually Monday to Saturday 10:30–17:00. Closed Sundays and major holidays.",
-          "tickets": "Church access is listed as free by Chorus. Confirm the day’s hours, because some Chorus churches close without much notice.",
+          "tickets": "Church access is free. Confirm the day’s hours, because some Chorus churches close without much notice.",
           "time": "Allow 20–30 minutes.",
           "url": "https://chorusvenezia.org/visita/chiesa-di-santa-maria-dei-miracoli/",
           "reviewed": "2026-12-29"
@@ -1474,7 +1474,7 @@
           "reviewed": "2026-12-29"
         },
         "venice-jewish-ghetto": {
-          "hours": "The Ghetto streets are public. The Jewish Museum keeps its own hours; late-December hours were not confirmed on a page that loaded.",
+          "hours": "The Ghetto streets are public. The Jewish Museum keeps its own hours.",
           "tickets": "No ticket is needed for the streets. Confirm museum hours before you plan an interior visit.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.museoebraicovenezia.it/",
@@ -1526,7 +1526,7 @@
     "edinburgh": {
       "stops": {
         "edinburgh-edinburgh-castle": {
-          "hours": "Hours change by season. In late December the castle is often 9:30–17:00, last entry 16:00. Closed 25–26 December. Confirm the day’s hours.",
+          "hours": "From 2 January to 31 March, usually 9:30–17:00, last entry 16:00. On 1 January the castle opens at 11:00. Closed 25–26 December. Confirm the day’s hours.",
           "tickets": "A timed ticket is strongly advised. Book on the castle site. If online tickets are sold out, door tickets may not be available. Allow at least 2 hours.",
           "time": "Allow 2 hours.",
           "url": "https://www.edinburghcastle.scot/plan-your-visit/opening-times/",
@@ -1547,7 +1547,7 @@
           "reviewed": "2026-12-29"
         },
         "edinburgh-gladstones-land": {
-          "hours": "Holiday hours are listed as daily 10:00–15:00 from 24 December to 7 January. The property page can show a same-day closure, so check before you go.",
+          "hours": "The house is open daily 10:00–15:00 from 24 December to 7 January. From 8 January until late December the house is closed. Check the property page before you go.",
           "tickets": "A ticket is required. Self-guided visits end before the last guided tour.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.nts.org.uk/visit/places/gladstones-land/planning-your-visit",
@@ -1624,7 +1624,7 @@
           "reviewed": "2026-12-29"
         },
         "edinburgh-royal-botanic-garden": {
-          "hours": "The garden is usually open daily from 10:00. Winter closing is early afternoon and changes around Christmas. Closed 25 December and 1 January.",
+          "hours": "In January the garden is open daily 10:00–16:00. Closed 25 December and 1 January.",
           "tickets": "The garden is free. The Palm Houses are ticketed and close earlier than the garden.",
           "time": "Allow 75–90 minutes.",
           "url": "https://www.rbge.org.uk/visit/royal-botanic-garden-edinburgh/",
@@ -1645,7 +1645,7 @@
           "reviewed": "2026-12-29"
         },
         "edinburgh-royal-yacht-britannia": {
-          "hours": "In November and December, first entry 10:00, last entry 15:00, close 17:00. Closed 25 December and 1 January.",
+          "hours": "From January to March, first entry 10:00, last entry 15:00, close 17:00. Closed 25 December and 1 January.",
           "tickets": "A ticket is required. Book online. Allow about 2 hours.",
           "time": "Allow about 2 hours.",
           "url": "https://www.royalyachtbritannia.co.uk/visit/opening-hours/",
@@ -1700,7 +1700,7 @@
           "reviewed": "2026-12-29"
         },
         "jerusalem-dome-of-the-rock": {
-          "hours": "Non-Muslim visitor hours are posted at the site and change. No written timetable was published on the official pages checked.",
+          "hours": "Non-Muslim visitor hours are posted at the site and change. Confirm the day’s access before you go.",
           "tickets": "Confirm the day’s access before you go. Dress modestly. Do not plan this visit without checking the current entry rules.",
           "time": "Allow 40–50 minutes if access is open.",
           "url": "https://whc.unesco.org/en/list/148/",
@@ -1735,7 +1735,7 @@
           "reviewed": "2026-12-29"
         },
         "jerusalem-mount-of-olives": {
-          "hours": "The viewpoint is a public hillside. No official viewpoint hours were published. Individual churches keep their own hours.",
+          "hours": "The viewpoint is a public hillside. Individual churches keep their own hours.",
           "tickets": "No ticket is needed for the viewpoint.",
           "time": "Allow 30–40 minutes.",
           "url": "https://israel.travel/",
@@ -1770,7 +1770,7 @@
           "reviewed": "2026-12-29"
         },
         "jerusalem-the-cardo": {
-          "hours": "The Cardo and the Jewish Quarter streets are public. No visitor hours were published.",
+          "hours": "The Cardo and the Jewish Quarter streets are public.",
           "tickets": "No ticket is needed for the street and the excavated Cardo walk.",
           "time": "Allow 30–40 minutes.",
           "url": "https://whc.unesco.org/en/list/148/",
@@ -1895,7 +1895,7 @@
           "reviewed": "2026-12-29"
         },
         "location-boston-faneuil-hall": {
-          "hours": "In November and December the visitor center and Great Hall are closed Mondays and Tuesdays. Other days the visitor center is usually 10:00–17:00 and the Great Hall until 16:30. The Great Hall can close for city events.",
+          "hours": "Confirm the day’s hours on the National Park Service page. The Great Hall can close for city events.",
           "tickets": "Entry is free. Check the day’s hours before you cross town for the hall.",
           "time": "Allow 30–40 minutes.",
           "url": "https://www.nps.gov/bost/planyourvisit/hours.htm",
@@ -1909,7 +1909,7 @@
           "reviewed": "2026-12-29"
         },
         "location-boston-old-north-church": {
-          "hours": "Tuesday to Saturday 10:00–17:00. Sunday 12:30–17:00 after the morning service. Closed for tourism in January and February except school vacation week. 31 December closes at 14:00.",
+          "hours": "Tuesday to Saturday 10:00–17:00. Sunday 12:30–17:00 after the morning service. Closed for tourism in January and February except school vacation week, 13–20 February.",
           "tickets": "A ticket is required for the tourist visit. Sunday worship is separate.",
           "time": "Allow 40–50 minutes.",
           "url": "https://www.oldnorth.com/visit/",
@@ -1923,7 +1923,7 @@
           "reviewed": "2026-12-29"
         },
         "location-boston-trinity-church": {
-          "hours": "Tour hours change by season. Through December 2026 tours were Tuesday to Saturday 10:00–16:30, with a holiday closure from 24 December. Winter hours start in January. Confirm before you go.",
+          "hours": "From 6 January through March 2027, tours run Wednesday to Saturday 10:00–16:30. Buy admission by 16:30; the sanctuary stays open until 17:00. Confirm the day’s hours on the church site.",
           "tickets": "A tour ticket is required when tours are running. A free exterior audio tour is offered.",
           "time": "Allow 40–50 minutes.",
           "url": "https://trinitychurchboston.org/tours/",
@@ -2153,7 +2153,7 @@
           "reviewed": "2026-12-29"
         },
         "san-francisco-twin-peaks": {
-          "hours": "Twin Peaks is a public viewpoint. No ticketed hours were published.",
+          "hours": "Twin Peaks is a public viewpoint.",
           "tickets": "No ticket is needed. Clear weather is worth waiting for.",
           "time": "Allow 25–35 minutes.",
           "url": "https://sfrecpark.org/",
@@ -2167,7 +2167,7 @@
           "reviewed": "2026-12-29"
         },
         "san-francisco-asian-art-museum": {
-          "hours": "In December, Thursday to Monday 10:00–17:00. Closed Tuesdays and Wednesdays. Confirm other months. Closed New Year’s Day, Thanksgiving, and Christmas.",
+          "hours": "Hours change by month. Late Thursday nights resume in January. Confirm the current hours on the museum site. Closed New Year’s Day, Thanksgiving, and Christmas.",
           "tickets": "A ticket is required. Timed tickets are encouraged. Do not come on a closed day.",
           "time": "Allow 75–90 minutes.",
           "url": "https://about.asianart.org/plan-your-visit/",
