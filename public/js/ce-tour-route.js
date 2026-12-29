@@ -24,8 +24,8 @@
     return L.divIcon({
       className: "ce-stop-pin" + (active ? " is-on" : ""),
       html: "<span>" + n + "</span>",
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
     });
   }
 
@@ -40,17 +40,17 @@
   function labelWidth(text) {
     var canvas = labelWidth.canvas || (labelWidth.canvas = document.createElement("canvas"));
     var ctx = canvas.getContext("2d");
-    ctx.font = '600 11px Georgia, "Times New Roman", serif';
-    var cap = (mapEl && mapEl.clientWidth && mapEl.clientWidth < 520) ? 124 : 156;
-    return Math.min(cap, Math.ceil(ctx.measureText(text).width) + 12);
+    ctx.font = '600 10px Georgia, "Times New Roman", serif';
+    var cap = (mapEl && mapEl.clientWidth && mapEl.clientWidth < 520) ? 118 : 148;
+    return Math.min(cap, Math.ceil(ctx.measureText(text).width) + 8);
   }
 
   function labelHeight(text, width) {
     var canvas = labelWidth.canvas || (labelWidth.canvas = document.createElement("canvas"));
     var ctx = canvas.getContext("2d");
-    ctx.font = '600 11px Georgia, "Times New Roman", serif';
-    var full = Math.ceil(ctx.measureText(text).width) + 12;
-    return full > width ? 30 : 18;
+    ctx.font = '600 10px Georgia, "Times New Roman", serif';
+    var full = Math.ceil(ctx.measureText(text).width) + 8;
+    return full > width ? 26 : 16;
   }
 
   function readStops() {
@@ -707,8 +707,7 @@
   }
 
   function scheduleNearby(map) {
-    clearTimeout(nearbyTimer);
-    nearbyTimer = setTimeout(function () { paintNearbyPlaces(map); }, 180);
+    if (nearbyLayer) nearbyLayer.clearLayers();
   }
 
   function paintNearbyPlaces(map) {

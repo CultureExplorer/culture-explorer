@@ -1,7 +1,7 @@
 (function () {
-  var STYLE_URL = "/maps/english-positron.json";
+  var STYLE_URL = "/maps/english-liberty.json";
   var VECTOR_ATTR = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
-  var RASTER_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  var RASTER_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
   var RASTER_ATTR = "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors";
   var WORLD_BOUNDS = [[-85.05112878, -180], [85.05112878, 180]];
 
@@ -27,31 +27,8 @@
     } catch (err) {}
   }
 
-  function hideCityNameLabels(gl) {
-    ["label_city", "label_city_capital"].forEach(function (id) {
-      setLayerVisible(gl, id, false);
-    });
-  }
-
-  function hideWorldPlaceLabels(gl, zoom) {
-    ["label_city", "label_city_capital", "label_town", "label_village", "label_other", "poi-landmark"].forEach(function (id) {
-      setLayerVisible(gl, id, false);
-    });
-    var showCountries = typeof zoom === "number" && zoom >= 3.6;
-    ["label_country_1", "label_country_2", "label_country_3", "label_state"].forEach(function (id) {
-      setLayerVisible(gl, id, showCountries);
-    });
-  }
-
   function syncWorldLabels(map) {
     if (!map) return;
-    var zoom = map.getZoom ? map.getZoom() : 0;
-    map.eachLayer(function (layer) {
-      var gl = layer.getMaplibreMap && layer.getMaplibreMap();
-      if (!gl) return;
-      if (gl.isStyleLoaded && gl.isStyleLoaded()) hideWorldPlaceLabels(gl, zoom);
-      else gl.on("load", function () { hideWorldPlaceLabels(gl, map.getZoom()); });
-    });
   }
 
   function limitWorldCopies(map) {
@@ -63,37 +40,63 @@
     else map.options.maxBounds = L.latLngBounds(WORLD_BOUNDS);
   }
 
-  function addRaster(map) {
+  function addRaster(map, mark) {
     if (!window.L || !map) return null;
     var base = L.tileLayer(RASTER_URL, {
       attribution: RASTER_ATTR,
-      maxZoom: 18,
-      maxNativeZoom: 16,
+      maxZoom: 19,
+      maxNativeZoom: 19,
       noWrap: true,
       bounds: WORLD_BOUNDS,
     }).addTo(map);
-    map._ceBasemap = "raster";
+    if (mark !== false) map._ceBasemap = "raster";
     return base;
   }
 
   function addVector(map) {
     if (!window.L || !L.maplibreGL || !window.maplibregl || !webglAvailable()) return null;
+    var underlay = addRaster(map, false);
     var layer = L.maplibreGL({
       style: STYLE_URL,
       attribution: VECTOR_ATTR,
       renderWorldCopies: false,
     }).addTo(map);
-    var gl = layer.getMaplibreMap && layer.getMaplibreMap();
     var settled = false;
+    function liveGl() {
+      try {
+        return layer.getMaplibreMap && layer.getMaplibreMap();
+      } catch (err) {
+        return null;
+      }
+    }
+    function dropAttribution(text) {
+      try {
+        if (map.attributionControl) map.attributionControl.removeAttribution(text);
+      } catch (err) {}
+    }
     function failOver() {
-      if (settled || map._ceBasemap === "raster") return;
+      if (settled) return;
       settled = true;
       try { map.removeLayer(layer); } catch (err) {}
-      try {
-        if (map.attributionControl) map.attributionControl.removeAttribution(VECTOR_ATTR);
-      } catch (err2) {}
-      addRaster(map);
+      dropAttribution(VECTOR_ATTR);
+      if (!underlay || !map.hasLayer(underlay)) addRaster(map);
+      map._ceBasemap = "raster";
       markFailed(map);
+    }
+    function keepVector() {
+      if (settled && map._ceBasemap === "vector") return;
+      settled = true;
+      map._ceBasemap = "vector";
+      if (underlay && map.hasLayer(underlay)) {
+        try { map.removeLayer(underlay); } catch (err) {}
+      }
+      dropAttribution(RASTER_ATTR);
+      var gl = liveGl();
+      if (map.getContainer && map.getContainer().id === "city-map" && gl) {
+        ["label_city", "label_city_capital"].forEach(function (id) {
+          setLayerVisible(gl, id, false);
+        });
+      }
     }
     function containerReady() {
       var el = map.getContainer && map.getContainer();
@@ -108,36 +111,44 @@
       return rect.bottom > 0 && rect.right > 0 && rect.top < viewH && rect.left < viewW;
     }
     function armFailOver() {
-      if (settled || map._ceBasemap === "raster") return;
+      if (settled) return;
       if (!mapVisible()) {
         setTimeout(armFailOver, 400);
         return;
       }
+      var gl = liveGl();
       try { if (gl && gl.resize) gl.resize(); } catch (err) {}
       setTimeout(function () {
         if (settled || map._ceBasemap === "vector") return;
-        if (gl && gl.isStyleLoaded && gl.isStyleLoaded()) {
-          settled = true;
-          map._ceBasemap = "vector";
-          if (map._ceWorldMap) hideWorldPlaceLabels(gl, map.getZoom());
-          else hideCityNameLabels(gl);
+        var ready = liveGl();
+        if (ready && ready.isStyleLoaded && ready.isStyleLoaded()) {
+          keepVector();
           return;
         }
         failOver();
       }, 20000);
     }
-    if (gl) {
-      gl.on("load", function () {
-        settled = true;
-        map._ceBasemap = "vector";
-        if (map._ceWorldMap) hideWorldPlaceLabels(gl, map.getZoom());
-        else hideCityNameLabels(gl);
+    function watchVector() {
+      if (settled) return;
+      var gl = liveGl();
+      if (gl && gl.isStyleLoaded && gl.isStyleLoaded() && (!gl.loaded || gl.loaded())) {
+        keepVector();
         if (containerReady() && gl.resize) gl.resize();
-      });
-      armFailOver();
-    } else {
-      armFailOver();
+        return;
+      }
+      if (gl && !gl._ceLoadHooked) {
+        gl._ceLoadHooked = true;
+        gl.on("load", function () {
+          if (!settled) keepVector();
+        });
+        gl.on("idle", function () {
+          if (!settled && gl.isStyleLoaded && gl.isStyleLoaded() && (!gl.loaded || gl.loaded())) keepVector();
+        });
+      }
+      setTimeout(watchVector, 200);
     }
+    watchVector();
+    armFailOver();
     return layer;
   }
 
@@ -263,7 +274,17 @@
     var placed = [];
 
     pins.forEach(function (p, index) {
-      var pin = L.marker([p.lat, p.lon], { title: p.name, alt: p.name, keyboard: true }).addTo(layer);
+      var pin = L.marker([p.lat, p.lon], {
+        title: p.name,
+        alt: p.name,
+        keyboard: true,
+        icon: L.divIcon({
+          className: "ce-city-pin",
+          html: "<span></span>",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+        }),
+      }).addTo(layer);
       var pinEl = pin.getElement && pin.getElement();
       if (pinEl) {
         pinEl.setAttribute("aria-label", p.name);
@@ -277,78 +298,7 @@
       if (p.href) {
         var linkLabel = opts.linkLabel || "Open the city tour";
         pin.bindPopup("<strong>" + escapeLabel(p.name) + "</strong><br><a href='" + escapeLabel(p.href) + "'>" + escapeLabel(linkLabel) + "</a>");
-        pin.on("click", function () {
-          window.location.href = p.href;
-        });
       }
-      var pinPt = pinPts[index];
-      placed.push({ left: pinPt.x - 12, top: pinPt.y - 36, right: pinPt.x + 12, bottom: pinPt.y + 2 });
-    });
-
-    function nearestOther(index) {
-      var best = Infinity;
-      var pt = pinPts[index];
-      for (var i = 0; i < pinPts.length; i++) {
-        if (i === index) continue;
-        var dx = pt.x - pinPts[i].x;
-        var dy = pt.y - pinPts[i].y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < best) best = dist;
-      }
-      return best;
-    }
-
-    function overlapArea(a, b) {
-      var widthOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-      var heightOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (widthOverlap <= 0 || heightOverlap <= 0) return 0;
-      return widthOverlap * heightOverlap;
-    }
-
-    var crowdPx = narrow ? 54 : mapSize.x < 900 ? 62 : 74;
-    pins.forEach(function (p, index) {
-      if (nearestOther(index) < crowdPx) return;
-      var pt = pinPts[index];
-      var w = Math.ceil(ctx.measureText(p.name).width) + 12;
-      var h = narrow ? 16 : 17;
-      var gap = 11;
-      var options = [
-        [-gap, Math.round(h / 2)],
-        [w + gap, Math.round(h / 2)],
-        [Math.round(w / 2), -gap],
-        [Math.round(w / 2), h + gap + 8],
-      ];
-      var chosen = null;
-      var anchor = null;
-      for (var i = 0; i < options.length; i++) {
-        var left = pt.x - options[i][0];
-        var top = pt.y - options[i][1];
-        var box = { left: left, top: top, right: left + w, bottom: top + h };
-        if (box.left < 3 || box.top < 3 || box.right > mapSize.x - 3 || box.bottom > mapSize.y - 3) continue;
-        if (placed.some(function (other) { return overlapArea(box, other) > 0; })) continue;
-        var cx = (box.left + box.right) / 2;
-        var cy = (box.top + box.bottom) / 2;
-        var own = Math.sqrt((cx - pt.x) * (cx - pt.x) + (cy - pt.y) * (cy - pt.y));
-        if (own > 28) continue;
-        var stolen = pinPts.some(function (other, otherIndex) {
-          if (otherIndex === index) return false;
-          var dist = Math.sqrt((cx - other.x) * (cx - other.x) + (cy - other.y) * (cy - other.y));
-          return dist <= own + 6;
-        });
-        if (stolen) continue;
-        chosen = box;
-        anchor = options[i];
-        break;
-      }
-      if (!chosen) return;
-      placed.push(chosen);
-      var icon = L.divIcon({
-        className: "ce-map-label",
-        html: "<span>" + escapeLabel(p.name) + "</span>",
-        iconSize: [w, h],
-        iconAnchor: anchor,
-      });
-      L.marker([p.lat, p.lon], { icon: icon, interactive: false, keyboard: false }).addTo(layer);
     });
   };
 })();

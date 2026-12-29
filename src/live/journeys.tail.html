@@ -47,7 +47,7 @@
       fittingJourneys = false
     }
     if (window.ceAddBasemap) window.ceAddBasemap(map)
-    else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 18, maxNativeZoom: 16, noWrap: true, bounds: [[-85.05112878, -180], [85.05112878, 180]] }).addTo(map); }
+    else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", maxZoom: 18, maxNativeZoom: 16, noWrap: true, bounds: [[-85.05112878, -180], [85.05112878, 180]] }).addTo(map); }
     fitJourneysMap()
     const labels = L.layerGroup().addTo(map)
     function redraw() {

@@ -105,7 +105,7 @@ const tourData = {"3":[{"day":1,"title":"Civic will in stone","focus":"Dome, squ
       if (el && window.L) {
         map = L.map(el, { scrollWheelZoom: true, minZoom: 11, maxZoom: 18 }).setView(center, zoom)
         if (window.ceAddBasemap) window.ceAddBasemap(map)
-      else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri", maxZoom: 18, maxNativeZoom: 16, noWrap: true }).addTo(map); }
+      else { L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors", maxZoom: 18, maxNativeZoom: 16, noWrap: true }).addTo(map); }
         setTimeout(function () {
           map.invalidateSize()
           showDay()
