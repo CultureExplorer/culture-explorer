@@ -18,7 +18,7 @@ const {
     <ul>
       <li>Today’s Masterpiece, every day</li>
       <li>The Art Gallery and How to See</li>
-      <li>Selected essays</li>
+      <li>Selected newsletter essays</li>
       <li>London, Paris, and Rome 3-day city tours</li>
       <li>Practical trip logistics on those open 3-day tours, as a live sample</li>
     </ul>
@@ -30,10 +30,10 @@ const {
     <h3>A daily companion, still free</h3>
     <ul>
       <li>Everything open to everyone</li>
-      <li>3-day city guides across all cities</li>
+      <li>3-day cultural itineraries across all 14 cities</li>
       <li>Ask the Guide, 3 questions a day</li>
       <li>Personal Inheritance log</li>
-      <li>Free subscriber chat</li>
+      <li>Occasional access to subscriber community discussions</li>
     </ul>
     {showActions && (
       <>
@@ -46,39 +46,39 @@ const {
     <div class="kicker">Paid newsletter</div>
     <p class="tier-price">$6 / month or $55 / year</p>
     <p class="tier-save">Save $17/year (24%) on the annual plan</p>
-    <h3>The full 5-day walks, archive, and concierge</h3>
+    <h3>5-day tours, premium essays, and concierge</h3>
     <ul>
       <li>Everything in the free newsletter</li>
+      <li>Weekly premium essays and the complete newsletter archive</li>
+      <li>Culture Explorer eBooks</li>
       <li>Full 5-day themed city tours across all cities</li>
       <li>Practical trip logistics (opening hours, ticket tips, and walking times) across longer and member tours</li>
       <li>Ask the Guide, 30 questions a day</li>
       <li>Personal Dining Concierge</li>
-      <li>Paid subscriber chat</li>
-      <li>Book Club</li>
-      <li>Downloadable eBooks</li>
+      <li>Full access to all four community groups, including the Culture Explorer Book Club</li>
     </ul>
     {showActions && (
       <>
         <a class="btn btn-green" href={subscribePaid} target="_blank" rel="noopener">Continue to paid plans</a>
-        <p class="tier-note">You will enter your email, then choose a Paid Culture Explorer newsletter subscription. Paid access can take up to two days to appear on this site. Already subscribed? <a href="/membership#sign-in">Sign in</a>.</p>
+        <p class="tier-note">Enter your email on the next screen, then choose the paid plan. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>. Already subscribed? <a href="/membership#sign-in">Sign in</a>.</p>
       </>
     )}
   </article>
   <article class="tier">
     <div class="kicker">Founding newsletter</div>
     <p class="tier-price">$100 / year</p>
-    <h3>The 7-day walks, with room to ask freely</h3>
+    <h3>7-day tours and unlimited questions</h3>
     <ul>
       <li>Everything in Paid</li>
       <li>Full 7-day themed city tours across all cities</li>
       <li>Unlimited Ask the Guide questions</li>
       <li>Topic recommendations</li>
-      <li>Priority Dining Concierge</li>
+      <li>Priority access to the Dining Concierge</li>
     </ul>
     {showActions && (
       <>
         <a class="btn" href={subscribePaid} target="_blank" rel="noopener">Continue to Founding plans</a>
-        <p class="tier-note">You will enter your email, then choose a Founding Culture Explorer newsletter subscription. Founding access can take up to two days to appear on this site. Already subscribed? <a href="/membership#sign-in">Sign in</a>.</p>
+        <p class="tier-note">Enter your email on the next screen, then choose the Founding plan. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>. Already subscribed? <a href="/membership#sign-in">Sign in</a>.</p>
       </>
     )}
   </article>
@@ -98,14 +98,16 @@ const {
     <tbody>
       <tr><td>Price</td><td data-label="Everyone">—</td><td data-label="Free newsletter">$0</td><td data-label="Paid">$6 / month or $55 / year<br /><span class="tier-save">Save $17/year (24%)</span></td><td data-label="Founding">$100 / year</td></tr>
       <tr><td>Masterpiece and gallery</td><td data-label="Everyone">Open</td><td data-label="Free newsletter">Included</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
-      <tr><td>3-day city routes</td><td data-label="Everyone">London, Paris, Rome</td><td data-label="Free newsletter">All cities</td><td data-label="Paid">All cities</td><td data-label="Founding">All cities</td></tr>
+      <tr><td>Newsletter essays</td><td data-label="Everyone">Selected essays</td><td data-label="Free newsletter">Selected essays</td><td data-label="Paid">Weekly premium essays and the complete archive</td><td data-label="Founding">Weekly premium essays and the complete archive</td></tr>
+      <tr><td>eBooks</td><td data-label="Everyone">No</td><td data-label="Free newsletter">No</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
+      <tr><td>3-day city routes</td><td data-label="Everyone">London, Paris, Rome</td><td data-label="Free newsletter">All 14 cities</td><td data-label="Paid">All 14 cities</td><td data-label="Founding">All 14 cities</td></tr>
       <tr><td>Practical trip logistics</td><td data-label="Everyone">London, Paris, Rome 3-day sample</td><td data-label="Free newsletter">London, Paris, Rome 3-day sample</td><td data-label="Paid">Longer and member tours</td><td data-label="Founding">Longer and member tours</td></tr>
       <tr><td>5-day routes</td><td data-label="Everyone">Locked</td><td data-label="Free newsletter">Locked</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
       <tr><td>7-day routes</td><td data-label="Everyone">Locked</td><td data-label="Free newsletter">Locked</td><td data-label="Paid">Founding only</td><td data-label="Founding">Included</td></tr>
       <tr><td>Ask the Guide</td><td data-label="Everyone">Written demo</td><td data-label="Free newsletter">3 a day</td><td data-label="Paid">30 a day</td><td data-label="Founding">Unlimited</td></tr>
       <tr><td>Inheritance log</td><td data-label="Everyone">On this device</td><td data-label="Free newsletter">Personal log</td><td data-label="Paid">Personal log</td><td data-label="Founding">Personal log</td></tr>
-      <tr><td>Subscriber chat</td><td data-label="Everyone">Public preview</td><td data-label="Free newsletter">Free subscriber chat</td><td data-label="Paid">Paid subscriber chat</td><td data-label="Founding">Paid subscriber chat</td></tr>
-      <tr><td>Book Club and eBooks</td><td data-label="Everyone">Public preview</td><td data-label="Free newsletter">No</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
+      <tr><td>Community discussions</td><td data-label="Everyone">Public preview</td><td data-label="Free newsletter">Occasional access</td><td data-label="Paid">Full access to all four groups</td><td data-label="Founding">Full access to all four groups</td></tr>
+      <tr><td>Book Club</td><td data-label="Everyone">Public preview</td><td data-label="Free newsletter">No</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
       <tr><td>Dining concierge</td><td data-label="Everyone">No</td><td data-label="Free newsletter">No</td><td data-label="Paid">Included</td><td data-label="Founding">Priority</td></tr>
       <tr><td>Topic recommendations</td><td data-label="Everyone">No</td><td data-label="Free newsletter">No</td><td data-label="Paid">No</td><td data-label="Founding">Included</td></tr>
     </tbody>

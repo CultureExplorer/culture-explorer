@@ -17,7 +17,7 @@
   };
 
   function slugFromPath() {
-    const parts = location.pathname.replace(/\/+$/, "").split("/");
+    const parts = ((window.cePagePath && window.cePagePath()) || location.pathname).replace(/\/+$/, "").split("/");
     const worksAt = parts.lastIndexOf("works");
     if (worksAt >= 0) return decodeURIComponent(parts[worksAt + 1] || "");
     if (parts.lastIndexOf("work-statue") >= 0) {
@@ -64,7 +64,7 @@
 
   function loadConfig(id) {
     const inline = document.getElementById("sculpture-viewer-config");
-    if (inline && inline.textContent && !ritual.hasAttribute("data-sculpture-unnamed") && location.pathname.indexOf("/work-statue") === -1) {
+    if (inline && inline.textContent && !ritual.hasAttribute("data-sculpture-unnamed") && ((window.cePagePath && window.cePagePath()) || location.pathname).indexOf("/work-statue") === -1) {
       try { return Promise.resolve(JSON.parse(inline.textContent)); }
       catch (err) { /* fall through to fetch */ }
     }
@@ -226,7 +226,7 @@
       scanFrame.innerHTML = "";
       const notice = el("div", "sv-scan-fallback");
       const copy = el("p", "sv-scan-fallback__copy");
-      copy.textContent = "The 3D view could not load. The photographs are still here.";
+      copy.textContent = "3D is unavailable on this device. You can open the model directly, or go back to the photographs.";
       const photosBack = document.createElement("button");
       photosBack.type = "button";
       photosBack.className = "sv-scan-fallback__photos";

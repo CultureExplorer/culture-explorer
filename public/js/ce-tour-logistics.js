@@ -276,7 +276,8 @@
   }
 
   function cityFromPath() {
-    var match = location.pathname.match(/\/cities\/([^/]+)\/tour\/?/);
+    var path = (window.cePagePath && window.cePagePath()) || location.pathname;
+    var match = path.match(/\/cities\/([^/]+)\/tour\/?/);
     return match ? match[1] : "";
   }
 

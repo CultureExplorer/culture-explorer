@@ -1,0 +1,58 @@
+{
+  "london": {
+    "5": "With five days in London, you can visit Banqueting House in Whitehall, Temple Church, and Sir John Soane’s Museum. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in London, you can visit Tate Britain and spend a day in Greenwich seeing the Old Royal Naval College, the Queen’s House, and the Royal Observatory. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "paris": {
+    "5": "With five days in Paris, you can visit the Musée de Cluny, the Palais Garnier, and Père Lachaise. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Paris, you can visit the Panthéon, the Jardin du Luxembourg, and the Île Saint-Louis. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "rome": {
+    "5": "With five days in Rome, you can visit the Ara Pacis, Castel Sant’Angelo, and the Vatican Museums. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Rome, you can visit the Appian Way, Santa Maria in Trastevere, and the Janiculum. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "florence": {
+    "5": "With five days in Florence, you can visit the Museo dell’Opera del Duomo, Orsanmichele, and the Medici Chapels. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Florence, you can visit Santa Croce, the Oltrarno streets, and San Miniato al Monte. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "new-york-city": {
+    "5": "With five days in New York, you can visit Trinity Church, the Morgan Library, and the Chrysler Building. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in New York, you can visit the Guggenheim, the Cathedral of St. John the Divine, and the Met Cloisters. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "kyoto": {
+    "5": "With five days in Kyoto, you can visit Tō-ji, the Philosopher’s Path, and Nishiki Market. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Kyoto, you can visit Heian Shrine, Kyoto Imperial Palace Park, and Katsura Imperial Villa. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "istanbul": {
+    "5": "With five days in Istanbul, you can visit the Chora church, the Theodosian Walls, and Dolmabahçe Palace. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Istanbul, you can visit the Spice Bazaar, Rumeli Fortress, and the Üsküdar waterfront by the Maiden’s Tower. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "venice": {
+    "5": "With five days in Venice, you can visit the Rialto Bridge, Santa Maria dei Miracoli, and the Peggy Guggenheim Collection. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Venice, you can visit the Venetian Ghetto and spend a day on the lagoon seeing Torcello, Murano, and Burano. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "bangkok": {
+    "5": "With five days in Bangkok, you can visit Chinatown, see the Golden Buddha at Wat Traimit, and explore the Thonburi canals. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Bangkok, you can visit Phra Sumen Fort and Wat Ratchabophit, then take a day trip to Bang Pa-In and Ayutthaya. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "prague": {
+    "5": "With five days in Prague, you can visit the Clementinum library, the Strahov Monastery Library, and Petřín Hill. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Prague, you can visit Vyšehrad and Troja Palace, then take a day trip to Karlštejn Castle. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "edinburgh": {
+    "5": "With five days in Edinburgh, you can visit the Scottish National Gallery, the Writers’ Museum, and Dean Village. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Edinburgh, you can visit Arthur’s Seat, Rosslyn Chapel, and the Royal Yacht Britannia. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "jerusalem": {
+    "5": "With five days in Jerusalem, you can visit the Tower of David, the Armenian Quarter, and Damascus Gate. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Jerusalem, you can visit the Shrine of the Book, the Israel Museum, and Ein Kerem. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "boston": {
+    "5": "With five days in Boston, you can visit Trinity Church in Copley Square, the Boston Public Library, and the Isabella Stewart Gardner Museum. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in Boston, you can visit Harvard Yard, Mount Auburn Cemetery, and the USS Constitution. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  },
+  "san-francisco": {
+    "5": "With five days in San Francisco, you can visit the de Young Museum, the Japanese Tea Garden, and the Legion of Honor. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times.",
+    "7": "With seven days in San Francisco, you can visit the Painted Ladies at Alamo Square, Mission Dolores, and Twin Peaks. There are no more than three stops a day, and the tour includes opening hours, ticket tips, and travel times."
+  }
+}

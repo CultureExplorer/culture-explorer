@@ -760,6 +760,18 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   text-transform: uppercase;
   color: var(--bronze-d);
 }
+.ce-route-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  width: 100%;
+  padding-left: 1.7rem;
+}
+.ce-tour-teaser__longer {
+  margin: 0.75rem 0 0.4rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
 
 .gallery-tools {
   display: grid;
@@ -878,6 +890,18 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   font-size: 0.88rem;
   margin-top: 0.12rem;
 }
+.work-sources__credits-label {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.work-sources__credits {
+  color: var(--ink-3);
+  font-size: 0.88rem;
+}
 
 .tier-note {
   margin: 0.7rem 0 0;
@@ -891,6 +915,13 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   margin: 1.8rem 0 0;
   background: var(--cream);
   font-size: 0.98rem;
+}
+.member-compare caption {
+  caption-side: top;
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
 }
 .member-compare th,
 .member-compare td {
@@ -957,6 +988,12 @@ body:has(#gallery-grid) .page-hero h1 {
   .member-compare td {
     display: block;
     width: 100%;
+  }
+  .member-compare caption {
+    display: block;
+    width: 100%;
+    max-width: none;
+    white-space: normal;
   }
   .member-compare thead {
     position: absolute;

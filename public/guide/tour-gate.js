@@ -14,6 +14,14 @@
   const cityName = cityLabel(citySlug);
   const openThreeDay = parseOpenCities(mount.dataset.openThreeDay);
   const tourPreview = readTourPreview();
+  let longerCopy = {};
+  fetch("/data/tour-preview-copy.json")
+    .then(function (res) { return res.ok ? res.json() : {}; })
+    .then(function (data) {
+      longerCopy = data || {};
+      if (state.ready && !canOpen(state.days)) renderGate();
+    })
+    .catch(function () {});
 
   const state = {
     ready: false,
@@ -294,9 +302,9 @@
       </form>
       <p class="ce-tour-gate__hint">
         ${sevenGate
-          ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+          ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
           : paidGate
-            ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+            ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
             : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
       </p>`;
     bindEmail();
@@ -319,6 +327,7 @@
           <h3 class="ce-tour-teaser__title">${escapeHtml(dayLabel)}</h3>
           ${sample.focus ? `<p class="ce-tour-teaser__focus">${escapeHtml(sample.focus)}</p>` : ""}
           <ol class="ce-tour-teaser__stops">${stops}</ol>
+          ${longerNote(length)}
           <p class="ce-tour-teaser__note">Stop titles only. The full route, notes, and map stay with the unlocked itinerary.</p>
         ` : ""}
         ${compare}
@@ -341,6 +350,21 @@
           <p>Founding Members only</p>
         </div>
       </div>`;
+  }
+
+  function longerNote(length) {
+    if (length !== "5" && length !== "7") return "";
+    const cityCopy = longerCopy[citySlug] || {};
+    const text = cityCopy[length] || "";
+    return text ? `<p class="ce-tour-teaser__longer">${escapeHtml(text)}</p>` : "";
+  }
+
+  function friendlyAccessError(message) {
+    const text = String(message || "");
+    if (/no substack subscription found/i.test(text)) {
+      return "We could not find a Culture Explorer subscription for that email. It usually takes a few hours for a new subscription to reach the website. If you're still waiting after a day, write to us at admin@thecultureexplorer.com.";
+    }
+    return text;
   }
 
   function sampleDay(length) {
@@ -427,7 +451,7 @@
         if (res.devCode) state.error = `Local test code: ${res.devCode}`;
         state.step = "code";
       } catch (err) {
-        state.error = err.message;
+        state.error = friendlyAccessError(err.message);
         state.step = "email";
       }
       state.sending = false;
@@ -511,7 +535,7 @@
       headers,
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Request failed");
+    if (!res.ok) throw new Error(friendlyAccessError(data.error || "Request failed"));
     return data;
   }
 
@@ -553,7 +577,8 @@
   }
 
   function cityFromPath() {
-    const match = location.pathname.match(/\/cities\/([^/]+)\/tour\/?/);
+    const path = (window.cePagePath && window.cePagePath()) || location.pathname;
+    const match = path.match(/\/cities\/([^/]+)\/tour\/?/);
     return match ? match[1] : "";
   }
 

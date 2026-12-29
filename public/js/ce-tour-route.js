@@ -2,7 +2,8 @@
   var mapEl = document.getElementById("city-map");
   if (!mapEl) return;
 
-  var city = (location.pathname.match(/\/cities\/([^/]+)\/tour/) || [])[1] || "city";
+  var pagePath = (window.cePagePath && window.cePagePath()) || location.pathname;
+  var city = (pagePath.match(/\/cities\/([^/]+)\/tour/) || [])[1] || "city";
   var dayKey = "ce_tour_day_" + city;
   var selectedIndex = 0;
   var restoring = false;
@@ -198,12 +199,14 @@
     var items = stops.map(function (stop, i) {
       var pair = coords[i];
       var next = coords[i + 1];
-      var dir = "";
-      if (pair && next) {
-        dir = ' <a href="' + mapsWalkUrl([pair, next]) + '" target="_blank" rel="noopener">Walk to the next stop</a>';
-      } else if (pair) {
-        dir = ' <a href="https://www.google.com/maps/search/?api=1&query=' + pair[0] + "," + pair[1] + '" target="_blank" rel="noopener">Open this stop in Google Maps</a>';
+      var links = [];
+      if (pair) {
+        links.push('<a href="https://www.google.com/maps/search/?api=1&query=' + pair[0] + "," + pair[1] + '" target="_blank" rel="noopener">Open in Maps</a>');
       }
+      if (pair && next) {
+        links.push('<a href="' + mapsWalkUrl([pair, next]) + '" target="_blank" rel="noopener">Walk to the next stop</a>');
+      }
+      var dir = links.length ? '<span class="ce-route-links">' + links.join("") + "</span>" : "";
       return "<li><button type=\"button\" class=\"ce-route-stop" + (i === selectedIndex ? " is-on" : "") + "\" data-stop-index=\"" + i + "\">" +
         "<span class=\"ce-route-num\">" + (i + 1) + "</span> " + stop.name + "</button>" + dir + "</li>";
     }).join("");
@@ -211,7 +214,7 @@
       ? '<p class="ce-route-day"><a href="' + dayUrl + '" target="_blank" rel="noopener">Open today’s walking route in Google Maps</a></p>'
       : "";
     var intro = dayUrl
-      ? "Each stop is numbered with the day. The walking links open Google Maps with the stops in order. Use this list if the map is slow to load."
+      ? "Open any stop in Google Maps, or follow the walking links from one stop to the next. You can use this list if the map is slow to load."
       : "Each stop is numbered with the day. Use this list if the map is slow to load.";
     box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">" + intro + "</p>" + dayLink + "<ol>" + items + "</ol>";
     box.querySelectorAll("[data-stop-index]").forEach(function (btn) {

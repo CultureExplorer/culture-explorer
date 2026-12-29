@@ -77,6 +77,12 @@ html.ce-tour-pending .ce-tour-note {
   font-size: 0.9rem;
 }
 
+.ce-tour-teaser__longer {
+  margin: 0.75rem 0 0.35rem;
+  color: var(--ink-2, #3b3228);
+  line-height: 1.5;
+}
+
 .ce-tour-teaser__stops {
   margin: 0;
   padding-left: 1.2rem;

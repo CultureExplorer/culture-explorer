@@ -628,8 +628,16 @@
       headers,
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Request failed");
+    if (!res.ok) throw new Error(friendlyAccessError(data.error || "Request failed"));
     return data;
+  }
+
+  function friendlyAccessError(message) {
+    const text = String(message || "");
+    if (/no substack subscription found/i.test(text)) {
+      return "We could not find a Culture Explorer subscription for that email. It usually takes a few hours for a new subscription to reach the website. If you're still waiting after a day, write to us at admin@thecultureexplorer.com.";
+    }
+    return text;
   }
 
   function escapeHtml(s) {
