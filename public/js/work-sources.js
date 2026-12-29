@@ -38,6 +38,14 @@
     return block;
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function render(entry) {
     var block = ensureBlock();
     if (!entry || !entry.links || !entry.links.length) {
@@ -54,9 +62,11 @@
         "</li>"
       );
     }).join("");
+    var heading = entry.heading || "Museum Record & Sources";
+    var intro = entry.intro || entry.lede || "Where this work lives, and a trusted place to read more.";
     block.innerHTML =
-      '<h2>Museum Record &amp; Sources</h2>' +
-      '<p class="work-sources__lede">Where this work lives, and a trusted place to read more.</p>' +
+      "<h2>" + escapeHtml(heading) + "</h2>" +
+      '<p class="work-sources__lede">' + escapeHtml(intro) + "</p>" +
       "<ul>" + items + "</ul>";
     block.hidden = false;
   }
