@@ -45,8 +45,108 @@
   function readStops() {
     return Array.prototype.map.call(document.querySelectorAll("#day-detail .day-stop"), function (el, i) {
       var name = ((el.querySelector(".stop-name") || {}).textContent || "Stop " + (i + 1)).trim();
-      return { el: el, name: name, index: i };
+      return { el: el, name: name, index: i, id: el.getAttribute("data-stop-id") || "" };
     });
+  }
+
+  function readTourData() {
+    if (readTourData.cache) return readTourData.cache;
+    var scripts = document.scripts;
+    for (var i = 0; i < scripts.length; i++) {
+      var text = scripts[i].textContent || "";
+      var marker = "const tourData = ";
+      var at = text.indexOf(marker);
+      if (at < 0) continue;
+      var start = text.indexOf("{", at);
+      var end = text.indexOf(";\n", start);
+      if (start < 0 || end < 0) continue;
+      try {
+        readTourData.cache = JSON.parse(text.slice(start, end));
+        return readTourData.cache;
+      } catch (err) {}
+    }
+    return null;
+  }
+
+  function currentDayStops() {
+    var data = readTourData();
+    if (!data) return null;
+    var lengthBtn = document.querySelector(".tour-tab.is-on");
+    var length = (lengthBtn && lengthBtn.getAttribute("data-days")) || "3";
+    var days = data[length] || [];
+    var index = 0;
+    document.querySelectorAll("#day-tabs .day-tab").forEach(function (tab, i) {
+      if (tab.classList.contains("is-on")) index = i;
+    });
+    var day = days[index] || null;
+    return day && day.stops ? day.stops : null;
+  }
+
+  function coordsFromTour(stops) {
+    var dayStops = currentDayStops();
+    if (!dayStops || !stops.length || dayStops.length !== stops.length) return null;
+    var coords = [];
+    for (var i = 0; i < stops.length; i++) {
+      var src = dayStops[i];
+      if (!src || src.lat == null || src.lon == null) return null;
+      if (stops[i].id && src.id && stops[i].id !== src.id) return null;
+      if (!stops[i].id && src.name && stops[i].name !== src.name) return null;
+      var lat = Number(src.lat);
+      var lon = Number(src.lon);
+      if (!isFinite(lat) || !isFinite(lon)) return null;
+      coords.push([lat, lon]);
+    }
+    return coords;
+  }
+
+  function markerTitle(marker) {
+    return String((marker && marker.options && (marker.options.title || marker.options.alt)) || "");
+  }
+
+  function coordsFromMarkers(stops) {
+    var markers = markerList(currentMap());
+    if (!stops.length || markers.length !== stops.length) return null;
+    var used = {};
+    var coords = [];
+    for (var i = 0; i < stops.length; i++) {
+      var found = -1;
+      for (var m = 0; m < markers.length; m++) {
+        if (used[m]) continue;
+        if (markerTitle(markers[m]).indexOf(stops[i].name) !== -1) {
+          found = m;
+          break;
+        }
+      }
+      if (found < 0) return null;
+      used[found] = true;
+      var ll = markers[found].getLatLng();
+      coords.push([ll.lat, ll.lng]);
+    }
+    return coords;
+  }
+
+  var markerWatch = null;
+
+  function stopMarkerWatch() {
+    if (!markerWatch) return;
+    clearInterval(markerWatch);
+    markerWatch = null;
+  }
+
+  function watchForMarkers() {
+    if (markerWatch) return;
+    markerWatch = setInterval(function () {
+      if (tourLocked()) {
+        stopMarkerWatch();
+        hideFallback();
+        return;
+      }
+      var stops = readStops();
+      var coords = coordsFromTour(stops) || coordsFromMarkers(stops);
+      if (!coords) return;
+      stopMarkerWatch();
+      paintFallback(stops, coords);
+    }, 200);
   }
 
   function routeBox() {
@@ -110,7 +210,10 @@
     var dayLink = dayUrl
       ? '<p class="ce-route-day"><a href="' + dayUrl + '" target="_blank" rel="noopener">Open today’s walking route in Google Maps</a></p>'
       : "";
-    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">Each stop is numbered with the day. The walking links open Google Maps with the stops in order. Use this list if the map is slow to load.</p>" + dayLink + "<ol>" + items + "</ol>";
+    var intro = dayUrl
+      ? "Each stop is numbered with the day. The walking links open Google Maps with the stops in order. Use this list if the map is slow to load."
+      : "Each stop is numbered with the day. Use this list if the map is slow to load.";
+    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">" + intro + "</p>" + dayLink + "<ol>" + items + "</ol>";
     box.querySelectorAll("[data-stop-index]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         selectStop(Number(btn.getAttribute("data-stop-index")));
@@ -316,12 +419,14 @@
         }
       });
     });
-    var map = currentMap();
-    var coords = markerList(map).map(function (marker) {
-      var ll = marker.getLatLng();
-      return [ll.lat, ll.lng];
-    });
-    paintFallback(stops, coords);
+    var coords = coordsFromTour(stops) || coordsFromMarkers(stops);
+    if (coords) {
+      stopMarkerWatch();
+      paintFallback(stops, coords);
+    } else {
+      paintFallback(stops, []);
+      watchForMarkers();
+    }
     if (stops.length) selectStop(Math.min(selectedIndex, stops.length - 1));
     binding = false;
   }
@@ -351,6 +456,8 @@
   function onDayChange() {
     selectedIndex = 0;
     saveDay();
+    stopMarkerWatch();
+    hideFallback();
     setTimeout(function () {
       if (!restoring) bindStops();
     }, 40);
