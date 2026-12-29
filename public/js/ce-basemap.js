@@ -59,6 +59,7 @@
     var layer = L.maplibreGL({
       style: STYLE_URL,
       attribution: VECTOR_ATTR,
+      padding: 0,
       renderWorldCopies: false,
     }).addTo(map);
     var settled = false;
