@@ -10,7 +10,9 @@
 /essays                  https://newsletter.thecultureexplorer.com/  302
 /index.html              /                        307
 /about.html              /about/                  307
-/atlas.html              /atlas/                  307
+/atlas                   /museum/                 301
+/atlas/                  /museum/                 301
+/atlas.html              /museum/                 301
 /journeys.html           /journeys/               307
 /inheritance.html        /inheritance/            307
 /compare.html            /compare/                307
@@ -18,3 +20,4 @@
 /work-statue.html        /work-statue/            307
 /essays.html             /essays/                 307
 /work-painting.html      /work-painting/          307
+/atlas/*                 /museum/:splat           301

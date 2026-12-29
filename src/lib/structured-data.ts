@@ -130,10 +130,10 @@ export function extraStructuredData(options: {
     return extras
   }
 
-  if (path === "/atlas" || path === "/journeys") {
+  if (path === "/museum" || path === "/journeys") {
     extras.push({
       "@type": "CollectionPage",
-      name: pageName(title, path === "/atlas" ? "Art Gallery" : "City Guides"),
+      name: pageName(title, path === "/museum" ? "Art Gallery" : "City Guides"),
       url: canonical,
       description: description || undefined,
       image,

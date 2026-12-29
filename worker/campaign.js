@@ -15,6 +15,18 @@ function campaignTarget(pathname) {
   return rest;
 }
 
+function museumPath(path) {
+  if (path === "/atlas" || path === "/atlas/" || path === "/atlas.html") return "/museum/";
+  if (path.startsWith("/atlas/")) return `/museum/${path.slice("/atlas/".length)}`;
+  return path;
+}
+
+function atlasRedirect(url) {
+  const next = museumPath(url.pathname);
+  if (next === url.pathname) return null;
+  return Response.redirect(new URL(next + url.search, url.origin), 301);
+}
+
 async function pageFor(request, env, path) {
   const origin = new URL(request.url).origin;
   const search = new URL(request.url).search;
@@ -36,10 +48,13 @@ async function pageFor(request, env, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const redirect = atlasRedirect(url);
+    if (redirect) return redirect;
+
     const target = campaignTarget(url.pathname);
     if (!target) return env.ASSETS.fetch(request);
 
-    const page = await pageFor(request, env, target);
+    const page = await pageFor(request, env, museumPath(target));
     const headers = new Headers(page.headers);
     headers.set("X-Robots-Tag", "noindex");
     return new Response(page.body, {
