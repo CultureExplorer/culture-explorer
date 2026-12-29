@@ -140,5 +140,15 @@ export function extraStructuredData(options: {
     })
   }
 
+  if (path === "/about") {
+    extras.push({
+      "@type": "AboutPage",
+      name: pageName(title, "About"),
+      url: canonical,
+      description: description || undefined,
+      image,
+    })
+  }
+
   return extras
 }

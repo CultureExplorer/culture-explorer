@@ -1,14 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import meta from "../live/about.json"
-import html from "../live/about.html?raw"
-import css from "../live/about.css?raw"
-import tail from "../live/about.tail.html?raw"
 
 const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
-const heroEnd = html.indexOf("</section>")
-const aboutHero = heroEnd >= 0 ? html.slice(0, heroEnd + "</section>".length) : html
-const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
 ---
 <BaseLayout
   title={meta.title}
@@ -17,62 +11,130 @@ const aboutRest = heroEnd >= 0 ? html.slice(heroEnd + "</section>".length) : ""
   image={meta.image}
   active={meta.active}
 >
-  {css && <style slot="head" is:inline set:html={css} />}
-  <Fragment set:html={aboutHero} />
-  <section class="about-subscribe" id="newsletter-and-site">
-    <div class="wrap-narrow">
-      <div class="kicker">The newsletter and this site</div>
-      <h2>A Culture Explorer newsletter subscription also opens the full website.</h2>
-      <p>The weekly essays arrive in your inbox. The same subscription is what lets this field guide do more than a public visit. Start free, then go deeper if you want the longer walks and the member rooms. London, Paris, and Rome 3-day tours already show practical trip logistics to every visitor, so you can see the opening hours, ticket tips, and walking times before you subscribe.</p>
-      <div class="about-tiers">
-        <article>
-          <div class="kicker">Free subscribers · $0</div>
-          <h3>The weekly letter, and room to begin</h3>
-          <p>Free subscribers receive 3-day city guides across all cities, 3 Ask the Guide questions a day, a personal Inheritance log, and free subscriber chat.</p>
-        </article>
-        <article>
-          <div class="kicker">Paid · $6 / month or $55 / year</div>
-          <h3>The full 5-day walks</h3>
-          <p>Paid subscribers receive full 5-day themed city tours across all cities, practical trip logistics (opening hours, ticket tips, and walking times) across longer and member tours, 30 Ask the Guide questions a day, a personal Dining Concierge, paid subscriber chat, the Book Club, and downloadable eBooks. The annual plan saves $17/year (24%).</p>
-        </article>
-        <article>
-          <div class="kicker">Founding · $100 / year</div>
-          <h3>The full 7-day walks</h3>
-          <p>Founding Members receive everything in Paid, including practical trip logistics on the longer walks, paid subscriber chat, plus full 7-day themed city tours across all cities, unlimited Ask the Guide questions, and topic recommendations.</p>
-        </article>
+  <article class="about-page">
+    <header class="page-hero about-hero">
+      <div class="wrap-narrow">
+        <h1>Beauty still matters.</h1>
       </div>
-      <p class="about-subscribe__actions">
-        <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe Free</a>
-        <a class="btn" href="/membership">See full membership details</a>
-      </p>
+    </header>
+
+    <div class="about-body">
+      <div class="wrap-narrow">
+        <p>Why are people willing to travel thousands of miles to stand beneath the dome of the Pantheon? Why do we still read Plato nearly 2,400 years after his death? What possessed generations of craftsmen to spend their working lives building cathedrals they might never see completed?</p>
+        <p>These are the kinds of questions that interest me and that led to the creation of Culture Explorer.</p>
+        <p>I believe there is much to learn from what earlier civilizations valued. The buildings they erected, the books they wrote and the religious traditions they observed tell us a great deal about what they considered important in life.</p>
+        <p>Some of their achievements have survived for centuries. Others have disappeared through neglect, war or decisions made by subsequent generations.</p>
+
+        <h2>What matters to us</h2>
+        <p>Beauty, faith, reason and tradition are central to Culture Explorer.</p>
+        <p>I am as interested in the religious imagination behind a Persian mosque as I am in the engineering of a Gothic cathedral. I want to understand what Confucius expected of a good ruler, what Ibn Khaldun understood about the decline of civilizations and why Dostoevsky remains so relevant to modern readers.</p>
+        <p>Each deserves to be understood in the context of its own culture and time.</p>
+
+        <h2>Explore with us</h2>
+        <p>The <a href="/atlas/">Art Gallery</a> lets you spend time with individual paintings, sculptures and buildings. Through <a href="/see/">How to See</a>, you can examine a work before reading its history or someone else’s interpretation of it.</p>
+        <p>If you enjoy travelling, our <a href="/journeys/">cultural guides</a> cover 14 cities, including <a href="/cities/rome/">Rome</a>, <a href="/cities/florence/">Florence</a>, <a href="/cities/istanbul/">Istanbul</a>, <a href="/cities/kyoto/">Kyoto</a> and <a href="/cities/bangkok/">Bangkok</a>. They are designed for people who want to understand the places they visit and appreciate details they might otherwise overlook.</p>
+        <p>You can also ask the Guide about a particular work of art or a place you intend to visit, and use <a href="/inheritance/">Your Inheritance</a> to keep a record of the works that have made a lasting impression on you.</p>
+        <p>Through our <a href="/community/">community</a> and book club, we read and discuss works from different philosophical, literary and religious traditions.</p>
+
+        <h2>Support our work</h2>
+        <p>More than 21,000 readers now subscribe to the Culture Explorer newsletter.</p>
+        <p>Free subscribers can access additional city itineraries and website features. Paid and founding subscribers receive premium essays, eBooks, longer cultural itineraries and access to our dining concierge and member communities.</p>
+        <p>Every subscription helps us continue researching, writing and developing Culture Explorer.</p>
+        <p>There is still an extraordinary amount of beauty in the world. Much of it deserves more of our attention.</p>
+
+        <p class="about-close">
+          <a href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
+          <span class="about-close__sep" aria-hidden="true">|</span>
+          <a href="/membership/">Explore membership benefits</a>
+        </p>
+      </div>
     </div>
-  </section>
-  <Fragment set:html={aboutRest} />
-  <Fragment slot="end" set:html={tail} />
+  </article>
+
   <style>
-    .about-subscribe { background: var(--cream); }
-    .about-subscribe h2 { margin: 0.4rem 0 0.9rem; }
-    .about-tiers {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin: 1.6rem 0 1.5rem;
+    .about-hero {
+      padding: 4.4rem 0 0.4rem;
     }
-    .about-tiers article {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 1.3rem 1.2rem 1.35rem;
+    .about-hero h1 {
+      max-width: 12ch;
+      font-size: clamp(2.7rem, 6.4vw, 4.6rem);
     }
-    .about-tiers h3 { margin: 0.35rem 0 0.55rem; font-size: 1.45rem; }
-    .about-tiers p { margin: 0; color: var(--ink-2); }
-    .about-subscribe__actions {
+    .about-body {
+      padding: 1.5rem 0 5.2rem;
+    }
+    .about-page p {
+      margin: 0 0 1.15rem;
+      color: var(--ink-2);
+    }
+    .about-page h2 {
+      margin: 2.55rem 0 0.85rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      letter-spacing: -0.02em;
+    }
+    .about-page .about-body a {
+      color: var(--bronze-d);
+      border-bottom: 1px solid rgba(160, 116, 60, 0.45);
+      text-underline-offset: 0.18em;
+    }
+    .about-page .about-body a:hover,
+    .about-page .about-body a:focus-visible {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .about-close {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 0;
+      align-items: center;
+      gap: 0.35rem 0.85rem;
+      margin: 2.4rem 0 0;
+      padding-top: 1.7rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      line-height: 1.3;
+      color: var(--ink);
     }
-    @media (max-width: 980px) {
-      .about-tiers { grid-template-columns: 1fr; }
+    .about-page .about-close a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.2rem 0;
+      color: var(--ink);
+      border-bottom: 1px solid var(--bronze);
+    }
+    .about-page .about-close a:hover,
+    .about-page .about-close a:focus-visible {
+      color: var(--bronze-d);
+      border-bottom-color: var(--bronze-d);
+    }
+    .about-close__sep {
+      color: var(--ink-3);
+      padding: 0 0.1rem;
+    }
+    @media (max-width: 640px) {
+      .about-hero {
+        padding-top: 2.6rem;
+      }
+      .about-body {
+        padding-bottom: 3.6rem;
+      }
+      .about-page h2 {
+        margin-top: 2.15rem;
+      }
+      .about-close {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+        margin-top: 2rem;
+      }
+      .about-close__sep {
+        display: none;
+      }
+      .about-page .about-close a {
+        width: 100%;
+        min-height: 48px;
+        padding: 0.55rem 0;
+      }
     }
   </style>
 </BaseLayout>
