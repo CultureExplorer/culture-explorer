@@ -32,10 +32,21 @@
               '<p class="muted" style="white-space:pre-wrap;">' + notes.replace(/</g, "&lt;") + "</p>" +
             "</div>" +
             '<div class="muted">' + when + "</div>" +
+            '<button type="button" class="btn" data-remove-work="' + String(i.id || "").replace(/"/g, "") + '">Remove</button>' +
           "</div>"
         );
       }).join("");
     }
+
+    ledger.addEventListener("click", async function (event) {
+      const btn = event.target && event.target.closest && event.target.closest("[data-remove-work]");
+      if (!btn || !window.ceMemory) return;
+      const id = btn.getAttribute("data-remove-work");
+      const bundle = await window.ceMemory.load();
+      const next = (bundle.items || []).filter(function (row) { return row.id !== id; });
+      await window.ceMemory.saveItems(next);
+      paint(next);
+    });
 
     async function boot() {
       if (!window.ceMemory) {

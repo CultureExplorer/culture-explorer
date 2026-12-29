@@ -46,7 +46,7 @@
 
   const DEMO_ROME = {
     question: "Plan 3 unhurried days in Rome",
-    answer: "Give Rome three slow days, with three stops a day, and let each day keep one clear subject.\n\nDay 1 is The civic body: Roman Forum, Colosseum, and Capitoline Museums. Start on the Forum from a raised viewpoint, find the Via Sacra, then walk the Colosseum as a machine for sorting a crowd. Finish on the Capitoline, where Michelangelo’s piazza holds the museums.\n\nDay 2 is The sacred machine: Pantheon, Piazza della Rotonda, and St. Peter’s Basilica. Enter the Pantheon and watch the oculus, then stand in the square long enough to see ordinary Roman life around the portico. Cross the river for St. Peter’s and take the nave slowly.\n\nDay 3 is Baroque persuasion: Santa Maria della Vittoria, Borghese Gallery, and San Carlo alle Quattro Fontane. In the Cornaro Chapel, look for Teresa, the angel, and the hidden window. Give the Borghese a timed visit. End at Borromini’s small church on the corner, where the walls seem to breathe.\n\nThis is a fixed illustrative sample of the public Rome 3-day pacing, not a live itinerary. Leave one unplanned hour each day. Rome is kinder to people who linger.",
+    answer: "Take one part of Rome at a time, and see two or three places a day. Start with the ancient city: the Roman Forum, the Colosseum and the Capitoline Museums, where the original bronze statue of Marcus Aurelius on horseback now stands. On the second day, go from the Pantheon and the square in front of it to St. Peter's Basilica. Save the third day for Baroque Rome. See Bernini's Saint Teresa in Santa Maria della Vittoria, his Apollo and Daphne in the Borghese Gallery, and Borromini's tiny church of San Carlo alle Quattro Fontane. Book the Borghese Gallery before you travel, because entry is by reservation.",
   };
 
   const DEMO_FLORENCE = {
@@ -56,12 +56,12 @@
 
   const DEMO_UFFIZI = {
     question: "Where should I eat near the Uffizi?",
-    answer: "This is a fixed illustrative sample, not a live availability check.\n\nStay within a short walk of the Uffizi and eat in the same quarter that just asked you to look closely.\n\nI Due Fratellini, Via dei Cimatori, is a tiny sandwich window a few minutes north of the gallery. Price band: inexpensive. Order a filled roll and eat standing if the counter is busy.\n\nCantinetta dei Verrazzano, Via dei Tavolini, is a wine bar and bakery in the same historic center streets. Price band: inexpensive to moderate. A glass of wine and a focaccia is enough if you want to keep walking.\n\nOsteria del Cinghiale Bianco, Borgo Santi Apostoli, sits between the Uffizi and the river. Price band: moderate. It is a classic trattoria for a sit-down lunch of Tuscan plates rather than a museum café.\n\nPaid and Founding members can later ask the Dining Concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
+    answer: "This is a written sample, not a live check of who has a table. Hours checked on 29 December 2026.\n\nStay close to the Uffizi and eat in the same streets you have just been looking at.\n\nI Due Fratellini, Via dei Cimatori 38/r, is a small sandwich counter where you eat standing in the street, so there's nothing to book. It is a few minutes north of the gallery.\n\nCantinetta dei Verrazzano, Via dei Tavolini 18/r, is a bakery, café, and wine bar. Monday to Saturday, 8:00 to 16:00, and closed on Sunday. Hours checked on 29 December 2026. https://www.verrazzano.com/en/the-cantinetta-in-florence/\n\nOsteria del Cinghiale Bianco, Borgo San Jacopo 43/r, is across the river, a short walk from Ponte Vecchio. Dinner every day from 18:00 to 22:30, and lunch on Saturday and Sunday from 12:00 to 14:30. Hours checked on 29 December 2026. https://www.cinghialebianco.net/\n\nPaid and Founding members can later ask the Dining Concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
   };
 
   const DEMO_PRIMAVERA = {
-    question: "What's the hidden story in today's painting?",
-    answer: "Look first, and let Primavera keep its secret for a few quiet minutes.\n\nOn the right, Zephyrus, the blue-skinned wind, rushes in and seizes the nymph Chloris. Flowers leave her mouth as she turns, and the same passage becomes Flora, richly dressed, scattering roses on the ground. Read that right-hand group as one metamorphosis: pursuit, change, then spring walking forward.\n\nOn the left, Mercury raises his staff and disperses the clouds. The Three Graces dance in a linked circle between him and the center.\n\nVenus stands slightly behind the others, framed by the dark opening in the orange grove. Her quiet pose holds the picture while desire, dance, and weather move around her.\n\nThis sample is a written demonstration of the Guide’s voice, not a live answer. Signed-in members get a live reply tailored to the question they ask.",
+    question: "What's the hidden story in Primavera?",
+    answer: "The story runs from right to left. Zephyrus, the west wind, rushes in from the trees and grabs the nymph Chloris. Flowers spill from her mouth as she is changed into Flora, the goddess of spring, who walks beside her scattering roses. In the middle, Venus stands under an arch of myrtle while blindfolded Cupid aims an arrow at the Three Graces. On the far left, Mercury reaches up with his staff to stir the clouds. Botticelli borrowed the chase from Ovid, who tells it in his poem about the Roman calendar.",
   };
 
   function normalizeQuestion(value) {
@@ -88,7 +88,7 @@
   function demoFor(question) {
     const key = normalizeQuestion(question);
     if (key === normalizeQuestion(DEMO_UFFIZI.question)) return DEMO_UFFIZI;
-    if (key === normalizeQuestion("What's the hidden story in today's painting?")) return paintingDemo();
+    if (key === normalizeQuestion("What's the hidden story in Primavera?") || key === normalizeQuestion("What's the hidden story in today's painting?")) return DEMO_PRIMAVERA;
     if (key === normalizeQuestion(DEMO_ROME.question) || key.indexOf("3 unhurried days in rome") !== -1) return DEMO_ROME;
     if (key === normalizeQuestion(DEMO_FLORENCE.question) || key.indexOf("3 unhurried days in florence") !== -1) return DEMO_FLORENCE;
     return DEMO_ROME;
@@ -112,6 +112,10 @@
   function isCityGuide() {
     const work = workFromMount();
     return String(work.medium || "").toLowerCase() === "city";
+  }
+
+  function isHomeGuide() {
+    return mount.getAttribute("data-guide-place") === "home";
   }
 
   function canBookTable(q) {
@@ -204,7 +208,7 @@
       const answer = sample.answer;
       mount.innerHTML = shell(
         asked,
-        "Fixed illustrative demo from the Guide — a written sample, not a live answer. Signed-in members get live tailored answers.",
+        "This is a written sample, not a live answer. Signed-in members get a reply to the question they ask.",
         `
         <div class="ce-guide__thread" data-thread>
           <div class="ce-guide__bubble ce-guide__bubble--user">${escapeHtml(asked)}</div>
@@ -233,8 +237,10 @@
     }
     if (state.view === "gate") {
       mount.innerHTML = shell(
-        isCityGuide() ? "Ask about this city" : "Discuss this work",
-        isCityGuide()
+        isHomeGuide() ? "Ask the Guide" : isCityGuide() ? "Ask about this city" : "Discuss this work",
+        isHomeGuide()
+          ? "Sign in with your newsletter email to ask about a painting, a city, or a place to eat. Free subscribers may ask 3 questions a day."
+          : isCityGuide()
           ? "Subscribers can ask about places to see, cafés, and restaurants near today’s stops. Paid and Founding members can use the Dining Concierge for neighborhood recommendations and reservation requests. Founding Members receive priority."
           : "Subscribers can talk through the work with a guide. Free newsletter subscribers get 3 questions a day.",
         `
@@ -640,7 +646,13 @@
   function formatText(s) {
     return escapeHtml(s)
       .split(/\n{2,}/)
-      .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+      .map((p) => `<p>${linkify(p.replace(/\n/g, "<br>"))}</p>`)
       .join("");
+  }
+
+  function linkify(html) {
+    return String(html || "").replace(/https:\/\/[^\s<]+/g, function (url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>";
+    });
   }
 })();

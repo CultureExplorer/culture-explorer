@@ -185,7 +185,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="hero-copy">
       <div class="hero-pill">Featured place · Piazza della Signoria</div>
       <h1>A field guide to beauty, memory, and civilization.</h1>
-      <p class="lede">Discover one masterpiece a day, walk fourteen of the world’s great cities with real maps, ask our guide anything, and read the stories that keep civilization alive.</p>
+      <p class="lede">Spend a few quiet minutes with a great painting, then walk through Rome or Kyoto with a guide who knows what you're looking at. Subscribe free and get our essays on art, history and architecture in your inbox.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
         <a class="btn" href="#masterpiece">Explore today's masterpiece</a>
@@ -199,7 +199,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Today's Masterpiece</div>
         <h2>Before you read the plaque, look closely.</h2>
-        <p class="lede">Take three quiet minutes with today’s work—with the option to extend to ten. Notice what pulls your eye first, then tap to see a detail most people miss.</p>
+        <p class="lede">Take three quiet minutes with today’s work. You can extend that to ten.</p>
       </div>
       <div class="masterpiece-layout">
         <figure class="masterpiece-art">
@@ -229,7 +229,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="newsletter-invite__card">
         <div class="kicker">The Culture Explorer newsletter</div>
         <h2>Great art. Great books. Ideas worth keeping.</h2>
-        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a> exploring art, architecture, history, faith and philosophy through original essays.</p>
+        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a> exploring art, architecture, history, faith, and philosophy through original essays.</p>
         {featuredEssays.length > 0 && (
           <div class="newsletter-invite__essays" data-featured-essays>
             {featuredEssays.map((post) => (
@@ -348,7 +348,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Cultural Journeys</div>
         <h2>Walk fourteen great cities like you actually know them.</h2>
-        <p class="lede">Skip the rushed checklist. London, Paris, and Rome open with a 3-day route for anyone. Other 3-day tours are free for Culture Explorer newsletter subscribers. The 5-day itineraries are included with Paid, Founding, and Comp subscriptions. The 7-day itineraries are open to Founding Members only.</p>
+        <p class="lede">Anyone can try our 3-day tours of London, Paris and Rome. A free subscription opens the 3-day tours in every other city, and Paid and Founding Culture Explorer newsletter subscriptions open the longer ones.</p>
       </div>
       <div class="badge-row">
         <span>14 Cities</span>
@@ -411,7 +411,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Ask the Guide</div>
         <h2>Curious about a painting, a city, or where to eat?</h2>
-        <p class="lede" data-ce-guide-lede>This box is a fixed illustrative demo. Tap a question to read a written sample. Signed-in members get live answers tailored to their question. Free subscribers may ask 3 questions a day, Paid subscribers 30, and Founding Members without a daily limit.</p>
+        <p class="lede" data-ce-guide-lede>Tap a question to read a written sample. Signed-in members get a live answer to the question they ask. Free subscribers may ask 3 questions a day, Paid subscribers 30, and Founding Members without a daily limit.</p>
       </div>
       <form class="guide-bar" data-guide-form>
         <label class="sr-only" for="guide-prompt">Ask the Guide</label>
@@ -420,7 +420,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       </form>
       <div class="chip-row" data-guide-chips>
         <button class="chip" type="button" data-guide-chip="Plan 3 unhurried days in Rome">Plan 3 unhurried days in Rome</button>
-        <button class="chip" type="button" data-guide-chip="What's the hidden story in today's painting?">What’s the hidden story in today’s painting?</button>
+        <button class="chip" type="button" data-guide-chip="What's the hidden story in Primavera?">What’s the hidden story in Primavera?</button>
         <button class="chip" type="button" data-guide-chip="Where should I eat near the Uffizi?">Where should I eat near the Uffizi?</button>
       </div>
       <div class="guide-slot">
@@ -429,6 +429,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
           data-worker-url="https://ce-work-guide.misty-wind-15e1.workers.dev"
           data-subscribe-url="https://newsletter.thecultureexplorer.com/subscribe"
           data-work={guideWork}
+          data-guide-place="home"
         ></div>
         <link rel="stylesheet" href="/guide/work-guide.css" />
         <script type="module" src="/guide/work-guide.js"></script>
@@ -440,8 +441,8 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Films, essays, and news</div>
-        <h2>Latest Films, Essays & Art & Culture News</h2>
-        <p class="lede">A wider selection of films, essays, and news around the art, books, and traditions that still shape how we live.</p>
+        <h2>Latest film and essays</h2>
+        <p class="lede">The newest Culture Explorer Studios film, with two essays from the newsletter.</p>
       </div>
       <div class="filters" data-pillar-filters>
         <button class="chip is-on" type="button" data-pillar="all" aria-pressed="true">All</button>
@@ -492,79 +493,6 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
           </div>
         )}
       </div>
-      {rowEssays.length > 0 && (
-        <div class:list={["essay-row", `essay-count-${rowEssays.length}`]}>
-          {rowEssays.map((post) => (
-            <a
-              class="card"
-              href={post.href}
-              target="_blank"
-              rel="noopener"
-              data-pillars={post.pillars.join(" ")}
-              data-essay-fixed={post.label !== "Popular" ? "" : undefined}
-              data-essay-popular={post.label === "Popular" ? "" : undefined}
-            >
-              <div class="media wide">
-                <img src={post.image} alt={post.title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-              </div>
-              <div class="body">
-                <div class="meta">{post.label} · {post.date}</div>
-                <h3>{post.title}</h3>
-                {post.subtitle && <p data-essay-hook>{post.subtitle}</p>}
-              </div>
-            </a>
-          ))}
-        </div>
-      )}
-      {popularEssays.length >= 2 && (
-        <script is:inline define:vars={{ popularEssays }}>
-          (function () {
-            function shufflePopular() {
-            var cards = document.querySelectorAll("[data-essay-popular]");
-            if (!cards.length || !popularEssays.length) return;
-            var used = {};
-            document.querySelectorAll("[data-essay-fixed], [data-newsletter-featured]").forEach(function (card) {
-              if (card.href) used[card.href] = true;
-            });
-            var pool = popularEssays.filter(function (post) { return post.href && !used[post.href]; });
-            for (var n = pool.length - 1; n > 0; n--) {
-              var swapAt = Math.floor(Math.random() * (n + 1));
-              var held = pool[n];
-              pool[n] = pool[swapAt];
-              pool[swapAt] = held;
-            }
-            for (var i = 0; i < cards.length && i < pool.length; i++) {
-              var post = pool[i];
-              var card = cards[i];
-              card.href = post.href;
-              card.setAttribute("data-pillars", (post.pillars || []).join(" "));
-              var img = card.querySelector("img");
-              if (img) {
-                img.src = post.image;
-                img.alt = post.title;
-              }
-              var meta = card.querySelector(".meta");
-              if (meta) meta.textContent = "Popular · " + post.date;
-              var heading = card.querySelector("h3");
-              if (heading) heading.textContent = post.title;
-              var hook = card.querySelector("[data-essay-hook]");
-              if (post.subtitle) {
-                if (!hook) {
-                  hook = document.createElement("p");
-                  hook.setAttribute("data-essay-hook", "");
-                  card.querySelector(".body").appendChild(hook);
-                }
-                hook.textContent = post.subtitle;
-              } else if (hook) {
-                hook.remove();
-              }
-            }
-            }
-            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shufflePopular);
-            else shufflePopular();
-          })();
-        </script>
-      )}
       <p class="section-cta">
         <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Read the essays</a>
         <a class="btn" href="https://www.youtube.com/@CultureExplorerStudios" target="_blank" rel="noopener noreferrer">Visit the Studios</a>
@@ -617,39 +545,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">The Culture Explorer Community</div>
         <h2>Great books and great art are better with good company.</h2>
-        <p class="lede">Four member chats are waiting: The Explorer’s Journal, The Beauty Debate, Culture Explorer Studios, and the Book Club.</p>
-      </div>
-      <div class="community-grid">
-        <article class="card">
-          <div class="media wide">
-            <img src="/images/libraries/congress.jpg" alt="Library of Congress" />
-          </div>
-          <div class="body">
-            <div class="meta">Book Club</div>
-            <h3>Read across civilizations</h3>
-            <p>Read Plato beside Confucius, Augustine beside Al-Ghazali, and Dostoevsky beside Ibn Khaldun — one shared book at a time.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="media wide">
-            <img src="/images/libraries/admont.jpg" alt="Admont Abbey Library" />
-          </div>
-          <div class="body">
-            <div class="meta">Member Discussions</div>
-            <h3>Talk about what moves you</h3>
-            <p>Share a painting that stopped you cold, a street you fell in love with, or a passage you couldn’t put down.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="media wide">
-            <img src="/images/libraries/wiblingen.jpg" alt="Wiblingen Abbey library" />
-          </div>
-          <div class="body">
-            <div class="meta">Member Benefits</div>
-            <h3>A calmer corner of the internet</h3>
-            <p>Thoughtful people trading real cultural perspectives, travel finds, and honest questions — with zero noise.</p>
-          </div>
-        </article>
+        <p class="lede">Join other readers to talk about the books, buildings and paintings we cover, share what you've found on your travels, and read the classics with our Book Club.</p>
       </div>
       <p class="section-cta">
         <a class="btn" href="/community">Enter the community</a>
@@ -663,7 +559,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head member-head">
         <div class="kicker">Membership</div>
         <h2>Start free. Go deeper when you’re ready.</h2>
-        <p class="lede">A free Culture Explorer newsletter subscription opens 3-day city guides across all cities. Paid is $6 / month or $55 / year and opens the 5-day tours. The annual Paid plan saves $17/year (24%). Founding is $100 / year and opens the 7-day tours. The full comparison lives on the membership page.</p>
+        <p class="lede">A free Culture Explorer newsletter subscription gets you started. Paid members can follow our 5-day tours, and Founding members can also take the 7-day tours.</p>
       </div>
       <p class="section-cta">
         <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
@@ -845,7 +741,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       border: 0;
     }
     .member-head { max-width: 44rem; margin-left: auto; margin-right: auto; text-align: center; }
-    main section { padding-top: 3.1rem; padding-bottom: 3.2rem; }
+    main section { padding-top: 2.2rem; padding-bottom: 2.3rem; }
     .hero-proof {
       margin: 0.85rem 0 0;
       color: #fff;
@@ -1005,7 +901,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       color: var(--bronze-d);
     }
     .home-map {
-      height: min(420px, 62vh);
+      height: min(320px, 48vh);
       border: 1px solid var(--rule);
       margin-bottom: 1.6rem;
     }
@@ -1126,6 +1022,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       flex: 1;
     }
     .news-grid h3, .editorial-grid h3 { flex: 1; }
+    .news-why { margin: 0.45rem 0 0; color: var(--ink-2); font-size: 0.98rem; line-height: 1.45; }
     .city-grid h3 { flex: 0 0 auto; }
     @media (min-width: 901px) {
       .city-grid h3 { min-height: 2.3em; }

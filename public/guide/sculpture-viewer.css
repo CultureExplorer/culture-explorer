@@ -377,6 +377,20 @@ body.sv-lightbox-open {
   line-height: 1.5;
 }
 
+.sculpture-viewer .sv-scan-fallback__photos {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
 .sculpture-viewer .sv-scan-fallback a,
 .sculpture-viewer .sv-scan-external {
   color: var(--ink);

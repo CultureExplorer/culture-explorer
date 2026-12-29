@@ -45,8 +45,108 @@
   function readStops() {
     return Array.prototype.map.call(document.querySelectorAll("#day-detail .day-stop"), function (el, i) {
       var name = ((el.querySelector(".stop-name") || {}).textContent || "Stop " + (i + 1)).trim();
-      return { el: el, name: name, index: i };
+      return { el: el, name: name, index: i, id: el.getAttribute("data-stop-id") || "" };
     });
+  }
+
+  function readTourData() {
+    if (readTourData.cache) return readTourData.cache;
+    var scripts = document.scripts;
+    for (var i = 0; i < scripts.length; i++) {
+      var text = scripts[i].textContent || "";
+      var marker = "const tourData = ";
+      var at = text.indexOf(marker);
+      if (at < 0) continue;
+      var start = text.indexOf("{", at);
+      var end = text.indexOf(";\n", start);
+      if (start < 0 || end < 0) continue;
+      try {
+        readTourData.cache = JSON.parse(text.slice(start, end));
+        return readTourData.cache;
+      } catch (err) {}
+    }
+    return null;
+  }
+
+  function currentDayStops() {
+    var data = readTourData();
+    if (!data) return null;
+    var lengthBtn = document.querySelector(".tour-tab.is-on");
+    var length = (lengthBtn && lengthBtn.getAttribute("data-days")) || "3";
+    var days = data[length] || [];
+    var index = 0;
+    document.querySelectorAll("#day-tabs .day-tab").forEach(function (tab, i) {
+      if (tab.classList.contains("is-on")) index = i;
+    });
+    var day = days[index] || null;
+    return day && day.stops ? day.stops : null;
+  }
+
+  function coordsFromTour(stops) {
+    var dayStops = currentDayStops();
+    if (!dayStops || !stops.length || dayStops.length !== stops.length) return null;
+    var coords = [];
+    for (var i = 0; i < stops.length; i++) {
+      var src = dayStops[i];
+      if (!src || src.lat == null || src.lon == null) return null;
+      if (stops[i].id && src.id && stops[i].id !== src.id) return null;
+      if (!stops[i].id && src.name && stops[i].name !== src.name) return null;
+      var lat = Number(src.lat);
+      var lon = Number(src.lon);
+      if (!isFinite(lat) || !isFinite(lon)) return null;
+      coords.push([lat, lon]);
+    }
+    return coords;
+  }
+
+  function markerTitle(marker) {
+    return String((marker && marker.options && (marker.options.title || marker.options.alt)) || "");
+  }
+
+  function coordsFromMarkers(stops) {
+    var markers = markerList(currentMap());
+    if (!stops.length || markers.length !== stops.length) return null;
+    var used = {};
+    var coords = [];
+    for (var i = 0; i < stops.length; i++) {
+      var found = -1;
+      for (var m = 0; m < markers.length; m++) {
+        if (used[m]) continue;
+        if (markerTitle(markers[m]).indexOf(stops[i].name) !== -1) {
+          found = m;
+          break;
+        }
+      }
+      if (found < 0) return null;
+      used[found] = true;
+      var ll = markers[found].getLatLng();
+      coords.push([ll.lat, ll.lng]);
+    }
+    return coords;
+  }
+
+  var markerWatch = null;
+
+  function stopMarkerWatch() {
+    if (!markerWatch) return;
+    clearInterval(markerWatch);
+    markerWatch = null;
+  }
+
+  function watchForMarkers() {
+    if (markerWatch) return;
+    markerWatch = setInterval(function () {
+      if (tourLocked()) {
+        stopMarkerWatch();
+        hideFallback();
+        return;
+      }
+      var stops = readStops();
+      var coords = coordsFromTour(stops) || coordsFromMarkers(stops);
+      if (!coords) return;
+      stopMarkerWatch();
+      paintFallback(stops, coords);
+    }, 200);
   }
 
   function routeBox() {
@@ -59,6 +159,20 @@
     var map = document.getElementById("city-map");
     if (map && map.parentNode) map.parentNode.insertBefore(box, map.nextSibling);
     return box;
+  }
+
+  function mapsWalkUrl(coords) {
+    var points = (coords || []).filter(function (pair) {
+      return pair && pair.length >= 2 && isFinite(pair[0]) && isFinite(pair[1]);
+    });
+    if (points.length < 2) return "";
+    var origin = points[0][0] + "," + points[0][1];
+    var dest = points[points.length - 1][0] + "," + points[points.length - 1][1];
+    var mid = points.slice(1, -1).map(function (pair) { return pair[0] + "," + pair[1]; });
+    var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin) +
+      "&destination=" + encodeURIComponent(dest) + "&travelmode=walking";
+    if (mid.length) url += "&waypoints=" + encodeURIComponent(mid.join("|"));
+    return url;
   }
 
   function tourLocked() {
@@ -80,15 +194,26 @@
     }
     var box = routeBox();
     box.hidden = false;
+    var dayUrl = mapsWalkUrl(coords);
     var items = stops.map(function (stop, i) {
       var pair = coords[i];
-      var dir = pair
-        ? ' <a href="https://www.openstreetmap.org/?mlat=' + pair[0] + "&mlon=" + pair[1] + "#map=17/" + pair[0] + "/" + pair[1] + '" target="_blank" rel="noopener">Directions</a>'
-        : "";
+      var next = coords[i + 1];
+      var dir = "";
+      if (pair && next) {
+        dir = ' <a href="' + mapsWalkUrl([pair, next]) + '" target="_blank" rel="noopener">Walk to the next stop</a>';
+      } else if (pair) {
+        dir = ' <a href="https://www.google.com/maps/search/?api=1&query=' + pair[0] + "," + pair[1] + '" target="_blank" rel="noopener">Open this stop in Google Maps</a>';
+      }
       return "<li><button type=\"button\" class=\"ce-route-stop" + (i === selectedIndex ? " is-on" : "") + "\" data-stop-index=\"" + i + "\">" +
         "<span class=\"ce-route-num\">" + (i + 1) + "</span> " + stop.name + "</button>" + dir + "</li>";
     }).join("");
-    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">Each stop is numbered with the day. Use this list if the map is slow to load.</p><ol>" + items + "</ol>";
+    var dayLink = dayUrl
+      ? '<p class="ce-route-day"><a href="' + dayUrl + '" target="_blank" rel="noopener">Open today’s walking route in Google Maps</a></p>'
+      : "";
+    var intro = dayUrl
+      ? "Each stop is numbered with the day. The walking links open Google Maps with the stops in order. Use this list if the map is slow to load."
+      : "Each stop is numbered with the day. Use this list if the map is slow to load.";
+    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">" + intro + "</p>" + dayLink + "<ol>" + items + "</ol>";
     box.querySelectorAll("[data-stop-index]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         selectStop(Number(btn.getAttribute("data-stop-index")));
@@ -286,7 +411,6 @@
       stop.el.dataset.ceBound = "1";
       stop.el.setAttribute("tabindex", "0");
       stop.el.setAttribute("role", "button");
-      stop.el.setAttribute("aria-label", "Stop " + (stop.index + 1) + ": " + stop.name);
       stop.el.addEventListener("click", function () { selectStop(stop.index); });
       stop.el.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " ") {
@@ -295,12 +419,14 @@
         }
       });
     });
-    var map = currentMap();
-    var coords = markerList(map).map(function (marker) {
-      var ll = marker.getLatLng();
-      return [ll.lat, ll.lng];
-    });
-    paintFallback(stops, coords);
+    var coords = coordsFromTour(stops) || coordsFromMarkers(stops);
+    if (coords) {
+      stopMarkerWatch();
+      paintFallback(stops, coords);
+    } else {
+      paintFallback(stops, []);
+      watchForMarkers();
+    }
     if (stops.length) selectStop(Math.min(selectedIndex, stops.length - 1));
     binding = false;
   }
@@ -330,6 +456,8 @@
   function onDayChange() {
     selectedIndex = 0;
     saveDay();
+    stopMarkerWatch();
+    hideFallback();
     setTimeout(function () {
       if (!restoring) bindStops();
     }, 40);
@@ -383,4 +511,10 @@
     restoreDay();
     bindStops();
   }, 400);
+  setTimeout(function () {
+    if (!tourLocked()) bindStops();
+  }, 1200);
+  setTimeout(function () {
+    if (!tourLocked()) bindStops();
+  }, 2400);
 })();

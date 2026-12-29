@@ -206,7 +206,7 @@
       : "The 3-day tour is free for Culture Explorer newsletter subscribers.";
     note.textContent =
       three +
-      " The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. The 7-day itinerary is open to Founding Members only.";
+      " The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. The 7-day itinerary is open to Founding Members only.";
   }
 
   function renderGate() {
@@ -238,7 +238,7 @@
 
     if (sevenGate && state.signedIn && !state.founding) {
       const current = state.paid
-        ? "Your current Paid or Comp subscription opens the 3-day and 5-day tours."
+        ? "Your current Paid subscription opens the 3-day and 5-day tours."
         : "Your current subscription opens the 3-day tour.";
       gate.innerHTML = `
         ${preview}
@@ -255,9 +255,9 @@
     if (fiveGate && state.signedIn && !state.paid) {
       gate.innerHTML = `
         ${preview}
-        <p class="ce-tour-gate__kicker">Paid, Founding, and Comp</p>
+        <p class="ce-tour-gate__kicker">Paid and Founding</p>
         <h2 class="ce-tour-gate__title">A longer walk through ${escapeHtml(cityName)}</h2>
-        <p class="ce-tour-gate__copy">The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
+        <p class="ce-tour-gate__copy">The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
         <div class="ce-tour-gate__actions">
           <a class="btn btn-green" href="/membership/">See paid plans</a>
         </div>
@@ -273,9 +273,9 @@
     const copy = sevenGate
       ? "The 7-day itinerary is open to Founding Members only. Sign in with the email on your Founding Culture Explorer newsletter subscription, and we will send a short code."
       : fiveGate
-        ? "The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
+        ? "The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
         : "The 3-day tour is free for Culture Explorer newsletter subscribers. Sign in with the email on your subscription, and we will send a short code.";
-    const kicker = sevenGate ? "Founding Members only" : fiveGate ? "Paid, Founding, and Comp" : "For subscribers";
+    const kicker = sevenGate ? "Founding Members only" : fiveGate ? "Paid and Founding" : "For subscribers";
 
     gate.innerHTML = `
       ${preview}
@@ -296,7 +296,7 @@
         ${sevenGate
           ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
           : paidGate
-            ? `Sign in with the address on your Paid, Founding, or Comp Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
+            ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Access can take up to two days to appear.`
             : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
       </p>`;
     bindEmail();
@@ -334,7 +334,7 @@
         </div>
         <div>
           <p class="ce-tour-compare__days">5 days</p>
-          <p>Paid, Founding, and Comp</p>
+          <p>Paid and Founding</p>
         </div>
         <div>
           <p class="ce-tour-compare__days">7 days</p>

@@ -120,6 +120,24 @@
   var filters = document.querySelector(".gallery-filters");
   if (!filters) return;
 
+  if (!document.querySelector(".gallery-heading")) {
+    var heading = document.createElement("h2");
+    heading.className = "gallery-heading";
+    heading.textContent = "Works in the collection";
+    filters.insertAdjacentElement("beforebegin", heading);
+  }
+
+  var kindCounts = { all: cards.length, sculpture: 0, painting: 0, architecture: 0, artifact: 0 };
+  cards.forEach(function (card) {
+    var name = card.getAttribute("data-kind") || "";
+    if (kindCounts[name] != null) kindCounts[name] += 1;
+  });
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    var key = btn.getAttribute("data-filter") || "all";
+    var label = (btn.textContent || "").replace(/\s*\(\d+\)\s*$/, "").trim();
+    btn.textContent = label + " (" + (kindCounts[key] || 0) + ")";
+  });
+
   var tools = document.createElement("div");
   tools.className = "gallery-tools";
   tools.innerHTML =
@@ -201,6 +219,37 @@
     }
     var clear = document.getElementById("gallery-clear");
     if (clear) clear.hidden = !filtersActive();
+    remember();
+  }
+
+  function remember() {
+    var state = { kind: kind, city: city, query: query, sort: sort };
+    try { sessionStorage.setItem("ce_gallery_state", JSON.stringify(state)); } catch (err) {}
+    var params = new URLSearchParams();
+    if (kind !== "all") params.set("kind", kind);
+    if (city !== "all") params.set("city", city);
+    if (query) params.set("q", query);
+    if (sort !== "curated") params.set("sort", sort);
+    var next = params.toString();
+    var url = location.pathname + (next ? "?" + next : "") + location.hash;
+    try { history.replaceState(null, "", url); } catch (err) {}
+  }
+
+  function restore() {
+    var params = new URLSearchParams(location.search);
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("ce_gallery_state") || "null"); } catch (err) { saved = null; }
+    kind = params.get("kind") || (saved && saved.kind) || "all";
+    city = params.get("city") || (saved && saved.city) || "all";
+    query = String(params.get("q") || (saved && saved.query) || "").trim().toLowerCase();
+    sort = params.get("sort") || (saved && saved.sort) || "curated";
+    setKind(kind);
+    var search = document.getElementById("gallery-query");
+    var citySelect = document.getElementById("gallery-city");
+    var sortSelect = document.getElementById("gallery-sort");
+    if (search) search.value = query;
+    if (citySelect) citySelect.value = city;
+    if (sortSelect) sortSelect.value = sort;
   }
 
   function setKind(next) {
@@ -244,5 +293,10 @@
     if (sortSelect) sortSelect.value = "curated";
     apply();
   });
+  restore();
   apply();
+  window.addEventListener("pageshow", function () {
+    restore();
+    apply();
+  });
 })();

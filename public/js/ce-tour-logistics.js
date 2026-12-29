@@ -144,13 +144,40 @@
       return;
     }
     var walk = walkText(cityData, stopId, nextId, nextName);
-    var html = unlockedMarkup(stop, walk, stopId);
+    var html = unlockedMarkup(stop, walk, stopId, cityData.reviewed);
     if (existing && existing.getAttribute("data-ce-logistics-for") === stopId + ">" + nextId) return;
     if (existing) existing.remove();
     stopEl.insertAdjacentHTML("beforeend", html);
   }
 
-  function unlockedMarkup(stop, walk, stopId) {
+  function officialUrl(stop) {
+    return String((stop && (stop.url || stop.official)) || "").trim();
+  }
+
+  function formatReviewed(value) {
+    var raw = String(value || "").trim();
+    var match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return raw;
+    var months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December",
+    ];
+    var month = months[Number(match[2]) - 1];
+    if (!month) return raw;
+    return Number(match[3]) + " " + month + " " + match[1];
+  }
+
+  function unlockedMarkup(stop, walk, stopId, cityReviewed) {
+    var href = officialUrl(stop);
+    var official = href
+      ? '<p class="ce-logistics__official"><a href="' +
+        escapeAttr(href) +
+        '" target="_blank" rel="noopener noreferrer">Official hours and tickets</a></p>'
+      : "";
+    var access = stop.access
+      ? "<div><dt>Access</dt><dd>" + escapeHtml(stop.access) + "</dd></div>"
+      : "";
+    var reviewed = formatReviewed(stop.reviewed || cityReviewed || "");
     return (
       '<aside class="ce-logistics" data-ce-logistics-for="' +
       escapeAttr((stopId || "") + ">" + (walk.nextId || "")) +
@@ -167,7 +194,12 @@
       escapeHtml(stop.time) +
       (walk.text ? " " + escapeHtml(walk.text) : "") +
       "</dd></div>" +
+      access +
       "</dl>" +
+      official +
+      (reviewed
+        ? '<p class="ce-logistics__reviewed">Last reviewed ' + escapeHtml(reviewed) + ".</p>"
+        : "") +
       '<p class="ce-logistics__confirm">Confirm seasonal and holiday hours before you visit.</p>' +
       "</aside>"
     );

@@ -6,107 +6,156 @@
         "london-westminster-abbey": {
           "hours": "Usually Monday to Friday 9:30–15:30 last entry, Saturday 9:00–15:00 last entry. Closed to sightseeing on Sundays, when the Abbey is open for worship only.",
           "tickets": "Timed tickets are strongly advised. Book on the Abbey’s own site. Daily services are free if you come to worship rather than to tour. Arrive near opening if you want a quieter nave.",
-          "time": "Allow about 90 minutes."
+          "time": "Allow about 90 minutes.",
+          "access": "The Abbey’s visit page says most of the self-guided route is step-free. The Lady Chapel, some side chapels, the Chapter House, and the cloister steps are the exceptions.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.westminster-abbey.org/visit-us"
         },
         "london-palace-of-westminster": {
           "hours": "The square, Parliament buildings, and Elizabeth Tower can be seen from outside at any hour. Interior tours run on Saturdays year-round and Monday to Saturday during recess. Elizabeth Tower tours are separately ticketed and released in limited batches.",
           "tickets": "You do not need a ticket to walk Parliament Square or see the exterior. Book Palace or Elizabeth Tower tours well ahead on the UK Parliament site. Bring photo ID.",
-          "time": "Allow 20–30 minutes for the exterior, or about 90 minutes if you have a booked tour."
+          "time": "Allow 20–30 minutes for the exterior, or about 90 minutes if you have a booked tour.",
+          "access": "UK Parliament asks visitors without a pass to bring photo ID. Its visit page lists disability access for tours.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.parliament.uk/visiting/"
         },
         "london-national-gallery": {
           "hours": "Daily 10:00–18:00, Fridays until 21:00. Closed 24–26 December and 1 January.",
           "tickets": "The permanent collection is free. A free timed ticket helps at busy times; walk-up entry is also offered. Friday evenings are usually calmer than weekend middays.",
-          "time": "Allow 90 minutes to 2 hours."
+          "time": "Allow 90 minutes to 2 hours.",
+          "access": "The Gallery’s visit page lists additional access information for the Sainsbury Wing entrance.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.nationalgallery.org.uk/visiting/plan-your-visit"
         },
         "london-tower-of-london": {
           "hours": "Summer: Tuesday to Saturday 9:00–17:30, Sunday and Monday 10:00–17:30. Winter hours are shorter, often closing around 16:30. Closed 24–26 December and 1 January.",
           "tickets": "Book timed tickets in advance. The Crown Jewels queue is shortest at opening. Allow extra time for airport-style security.",
-          "time": "Allow 2 to 3 hours."
+          "time": "Allow 2 to 3 hours.",
+          "access": "Historic Royal Palaces notes uneven, worn surfaces, wheelchair hire, and accessible toilets, including a Changing Places toilet.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.hrp.org.uk/tower-of-london/visit/"
         },
         "london-tower-bridge": {
           "hours": "The bridge roadway is always there to cross. The Tower Bridge exhibition is usually daily 9:30–18:00, last entry 17:00. Closed 24–26 December.",
           "tickets": "You can walk the bridge for free. The towers, glass walkways, and engine rooms need a ticket; booking ahead is wise on weekends. Check lift times if a bridge lift is scheduled.",
-          "time": "Allow 20 minutes to cross and look, or about 75 minutes for the exhibition."
+          "time": "Allow 20 minutes to cross and look, or about 75 minutes for the exhibition.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.towerbridge.org.uk/"
         },
         "london-st-pauls-cathedral": {
           "hours": "Sightseeing is usually Monday to Saturday from 8:30, with last entry around 16:00. Sundays are for worship, not sightseeing.",
           "tickets": "Sightseeing tickets are timed; book ahead. Worship services are free. The dome climb is stairs only. Weekday mornings are quieter than Saturday.",
-          "time": "Allow 75–90 minutes, longer if you climb the dome."
+          "time": "Allow 75–90 minutes, longer if you climb the dome.",
+          "access": "St Paul’s says the Dome Galleries are reached by stairs only: 257 steps to the Whispering Gallery.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.stpauls.co.uk/book-tickets"
         },
         "london-british-museum": {
           "hours": "Daily 10:00–17:00, Fridays until 20:30. Closed 24–26 December.",
           "tickets": "The permanent collection is free. A free timed ticket is recommended; walk-up visits are still offered. Friday evenings are a good quieter window.",
-          "time": "Allow 2 hours."
+          "time": "Allow 2 hours.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.britishmuseum.org/visit"
         },
         "london-somerset-house": {
           "hours": "The courtyard and public site are usually open daily 8:00–23:00. Galleries and exhibitions keep their own hours.",
           "tickets": "Walking the courtyard and river terrace is free. Special exhibitions and the Courtauld Gallery are ticketed. The court can close for events.",
-          "time": "Allow 30–45 minutes, longer if you enter an exhibition."
+          "time": "Allow 30–45 minutes, longer if you enter an exhibition.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.somersethouse.org.uk/visit-us"
         },
         "london-victoria-and-albert-museum": {
           "hours": "Daily 10:00–17:45, Fridays until 22:00. Closed 24–26 December.",
           "tickets": "The permanent collection is free, and you do not need to book. Some exhibitions charge. Friday evenings are usually quieter.",
-          "time": "Allow 90 minutes to 2 hours."
+          "time": "Allow 90 minutes to 2 hours.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.vam.ac.uk/visit"
         },
         "london-banqueting-house": {
           "hours": "The Whitehall exterior can be seen at any time. Interior visits happen only on published open days, often a short summer season, and the house is frequently closed for events.",
           "tickets": "Do not plan an interior visit unless the Historic Royal Palaces calendar shows an open day. Book those tickets ahead. The Rubens ceiling is the reason to go inside.",
-          "time": "Allow 15 minutes for the exterior, or about 45 minutes on an open day."
+          "time": "Allow 15 minutes for the exterior, or about 45 minutes on an open day.",
+          "access": "Historic Royal Palaces says Banqueting House is accessible and now has a passenger lift to the main hall.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.hrp.org.uk/banqueting-house/visit/opening-and-closing-times/"
         },
         "london-southwark-cathedral": {
           "hours": "Usually Monday to Saturday 9:00–18:00 and Sunday 8:30–17:00. Services can limit sightseeing.",
           "tickets": "Entry is free; donations are welcome. Come between services if you want a quiet look at the retrochoir and Shakespeare memorial.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://cathedral.southwark.anglican.org/"
         },
         "london-guildhall": {
           "hours": "Guildhall Yard is always approachable. The Guildhall Art Gallery is usually daily 10:00–17:00. The Great Hall opens only on published public days.",
           "tickets": "The Art Gallery is free. Check whether the Great Hall is open before you cross the City for it. Weekday late mornings are usually calm.",
-          "time": "Allow 40–60 minutes."
+          "time": "Allow 40–60 minutes.",
+          "access": "The City of London visit page says the gallery has an accessible lift and routes suitable for wheelchair users.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery"
         },
         "london-temple-church": {
           "hours": "Sightseeing is usually Monday to Friday 10:00–16:00. Closed to visitors on weekends, and sometimes for legal terms or holidays.",
           "tickets": "A modest sightseeing ticket is usual. The round church is small, so a weekday visit is enough. Confirm the day’s hours; the church closes without much notice for services.",
-          "time": "Allow 30 minutes."
+          "time": "Allow 30 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.templechurch.com/"
         },
         "london-sir-john-soanes-museum": {
           "hours": "Usually Wednesday to Sunday 10:00–17:00, last admission about 16:30. Closed Monday and Tuesday.",
           "tickets": "Entry is free and walk-in. The house is small and popular, so you may wait. Arrive near opening. Do not plan this stop on a Monday or Tuesday.",
-          "time": "Allow 60–75 minutes."
+          "time": "Allow 60–75 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.soane.org/your-visit"
         },
         "london-natural-history-museum": {
           "hours": "Daily 10:00–17:50, last entry 17:30. Closed 24–26 December.",
           "tickets": "The galleries are free. A free timed ticket is optional but useful at weekends and in school holidays. Weekday mornings are easiest.",
-          "time": "Allow 90 minutes."
+          "time": "Allow 90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.nhm.ac.uk/visit.html"
         },
         "london-albert-memorial": {
           "hours": "Kensington Gardens is usually open from dawn to dusk. The memorial is an outdoor monument.",
           "tickets": "No ticket is needed. Come in clear weather if you want the mosaic canopy and park views.",
-          "time": "Allow 25–40 minutes."
+          "time": "Allow 25–40 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.royalparks.org.uk/visit/parks/kensington-gardens"
         },
         "london-royal-courts-of-justice": {
           "hours": "The building is usually open to the public Monday to Friday 9:30–16:30. Closed weekends and bank holidays.",
           "tickets": "Entry is free after bag screening. You may sit in a public gallery if a hearing is underway. Guided tours are ticketed and should be booked.",
-          "time": "Allow 30–45 minutes."
+          "time": "Allow 30–45 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.gov.uk/government/publications/attending-the-royal-courts-of-justice-and-rolls-building"
         },
         "london-tate-britain": {
           "hours": "Daily 10:00–18:00, last entry 17:30. Closed 24–26 December.",
           "tickets": "The collection is free; no booking is needed. Use the Manton Entrance on Atterbury Street while the Millbank entrance is closed for works. Exhibitions are ticketed.",
-          "time": "Allow 90 minutes."
+          "time": "Allow 90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.tate.org.uk/visit/tate-britain"
         },
         "london-greenwich-naval-college": {
           "hours": "The grounds and Painted Hall are usually open daily, typically 10:00–17:00. Some areas close for events.",
           "tickets": "The grounds are free to walk. The Painted Hall is ticketed; book if you want the chapel and hall interior. Weekday mornings are quieter.",
-          "time": "Allow 45–75 minutes."
+          "time": "Allow 45–75 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://ornc.org/"
         },
         "london-queens-house-greenwich": {
           "hours": "Usually daily 10:00–17:00. Closed 24–26 December.",
           "tickets": "Entry is free. The Great Hall and tulip stairs are the core of a short visit. Combine it with the walk up the hill.",
-          "time": "Allow 40–50 minutes."
+          "time": "Allow 40–50 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.rmg.co.uk/queens-house"
         },
         "london-royal-observatory-greenwich": {
           "hours": "Usually daily 10:00–17:00. Closed 24–26 December.",
           "tickets": "Timed tickets are recommended, especially for the Prime Meridian courtyard. Book on Royal Museums Greenwich. Clear afternoons give the best river view.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.rmg.co.uk/royal-observatory"
         }
       },
       "walks": {
@@ -128,104 +177,148 @@
         "london-somerset-house>london-tate-britain": "About 30 minutes on foot along the river, or take a bus or the Underground toward Pimlico.",
         "london-greenwich-naval-college>london-queens-house-greenwich": "About 5 minutes on foot through the grounds to the Queen’s House.",
         "london-queens-house-greenwich>london-royal-observatory-greenwich": "About 8–10 minutes on foot up the hill through Greenwich Park."
-      }
+      },
+      "reviewed": "2026-12-29"
     },
     "paris": {
       "stops": {
         "paris-notre-dame": {
           "hours": "The cathedral is usually open Monday to Friday from about 7:55 to 19:00, Thursday until 22:00, and weekends from about 8:15 to 19:30. Last entry is 30 minutes before closing.",
           "tickets": "Entry is free. A free timed reservation on the cathedral’s official site is recommended. Ignore resale “tickets.” The towers need a separate paid booking.",
-          "time": "Allow 45–60 minutes."
+          "time": "Allow 45–60 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.notredamedeparis.fr/en/visit/reservation-free/"
         },
         "paris-sainte-chapelle": {
           "hours": "Usually daily 9:00–17:00 from October to March, and until 19:00 from April to September. Closed 1 January, 1 May, and 25 December.",
           "tickets": "Timed tickets are essential. Everyone passes Palais de Justice security first, so arrive early. A combined ticket with the Conciergerie is available. Morning light is best for the glass.",
-          "time": "Allow 45–60 minutes, including security."
+          "time": "Allow 45–60 minutes, including security.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.sainte-chapelle.fr/en/"
         },
         "paris-conciegerie": {
           "hours": "Usually daily 9:30–18:00, last entry 17:30. Closed 1 May and 25 December.",
           "tickets": "A ticket is required. The combined Sainte-Chapelle ticket is the practical choice if you are doing both. Allow time for the same island security checks.",
-          "time": "Allow 45–60 minutes."
+          "time": "Allow 45–60 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris-conciergerie.fr/en/"
         },
         "paris-louvre": {
           "hours": "Monday, Thursday, Saturday, and Sunday 9:00–18:00. Wednesday and Friday 9:00–21:00. Closed Tuesday, and on 1 January, 1 May, and 25 December.",
           "tickets": "A timed ticket is strongly recommended, including for visitors with free entry. Book on the Louvre’s official site. Wednesday or Friday evenings are usually calmer than weekend middays. Do not come on a Tuesday.",
-          "time": "Allow 2.5 to 3 hours, or a full morning if you want one wing without rushing."
+          "time": "Allow 2.5 to 3 hours, or a full morning if you want one wing without rushing.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.louvre.fr/en/visit"
         },
         "paris-orangerie": {
           "hours": "Monday and Wednesday to Sunday 9:00–18:00. Closed Tuesday, 1 May, and 25 December.",
           "tickets": "A ticket is required. Timed booking is wise. The first Sunday of the month is free and needs a reserved slot. The Water Lilies rooms are the reason to come.",
-          "time": "Allow 60–75 minutes."
+          "time": "Allow 60–75 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-orangerie.fr/en"
         },
         "paris-orsay": {
           "hours": "Tuesday to Sunday 9:30–18:00, Thursday until 21:45. Closed Monday and 25 December.",
           "tickets": "Book a ticket ahead, especially during the current reception works. Thursday evenings are a good quieter window. Do not come on a Monday.",
-          "time": "Allow 2 hours."
+          "time": "Allow 2 hours.",
+          "access": "The museum’s visit page lists elevators and priority entry for visitors with disabilities, with a companion.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-orsay.fr/en/visit"
         },
         "paris-centre-pompidou": {
           "hours": "The Beaubourg building closed to the public on 22 September 2025 for renovation and is due to reopen around 2030. The piazza and exterior remain part of the walk.",
           "tickets": "There is no museum visit inside the main building during the closure. Look at the exterior, then check the Centre Pompidou site if you want a Constellation exhibition elsewhere in Paris.",
-          "time": "Allow 20–30 minutes for the square and exterior."
+          "time": "Allow 20–30 minutes for the square and exterior.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.centrepompidou.fr/en/"
         },
         "paris-place-vosges": {
           "hours": "The square and arcades are a public space, open throughout the day.",
           "tickets": "No ticket is needed. Walk the arcades and the garden; cafés keep their own hours.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris lists Square Louis XIII, the garden at the centre of Place des Vosges, as accessible to people with reduced mobility.",
+          "url": "https://www.paris.fr/lieux/square-louis-xiii-36"
         },
         "paris-montmartre": {
           "hours": "The streets are public. Shops and cafés keep their own hours; the hill is busiest from late morning to evening.",
           "tickets": "No ticket is needed for the streets. Come early if you want quieter lanes before the afternoon crowds.",
-          "time": "Allow 45–60 minutes."
+          "time": "Allow 45–60 minutes.",
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris notes a funicular to the top of the butte. Walking up means climbing the stairs, including 222 steps if you take that route.",
+          "url": "https://www.paris.fr/pages/le-sacre-coeur-de-montmartre-qui-fete-ses-150-ans-n-a-pas-pris-une-ride-30567"
         },
         "paris-cluny": {
           "hours": "Tuesday to Sunday 9:30–18:15, last entry 17:30. Closed Monday, 1 January, 1 May, and 25 December.",
           "tickets": "A ticket is required. Booking is recommended. The first Sunday of the month is free. Do not come on a Monday.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-moyenage.fr/en/"
         },
         "paris-seine-walk": {
           "hours": "The left-bank quays are public and open at all hours. Booksellers’ boxes usually open from late morning.",
           "tickets": "No ticket is needed. Stay on the upper quay or the lower walk as you prefer; watch bicycles and evening traffic.",
-          "time": "Allow 30–45 minutes."
+          "time": "Allow 30–45 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris.fr/pages/la-pietonnisation-des-rives-contribue-a-preserver-leur-authenticite-selon-l-unesco-5589"
         },
         "paris-opera-garnier": {
           "hours": "Self-guided visits are usually daily, with entry from 10:00 to about 16:00 or 17:00. The house can close for rehearsals or daytime performances.",
           "tickets": "Online booking is required; tickets are not sold as a walk-up visit on site. Check the day’s performance calendar before you go.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.operadeparis.fr/en/visits/palais-garnier"
         },
         "paris-invalides": {
           "hours": "Usually daily 10:00–18:00, with a late opening on the first Friday of the month. Closed 1 January, 1 May, and 25 December.",
           "tickets": "The Army Museum and Napoleon’s tomb are ticketed. The dome church is the essential stop. Book ahead on busy weekends.",
-          "time": "Allow 90 minutes."
+          "time": "Allow 90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html"
         },
         "paris-rodin": {
           "hours": "Tuesday to Sunday 10:00–17:45. Closed Monday, 1 January, 1 May, and 25 December. Wednesday evenings stay open later in the cooler months.",
           "tickets": "A ticket covers the hôtel and garden. Book ahead on weekends. Do not come on a Monday.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-rodin.fr/en"
         },
         "paris-pere-lachaise": {
           "hours": "Open daily. From early November to mid-March, weekday opening is about 8:00, Saturday 8:30, Sunday 9:00, closing 17:30. Summer hours run later.",
           "tickets": "Entry is free. Wear shoes for cobbles and slopes. The cemetery begins clearing visitors 15 minutes before closing.",
-          "time": "Allow 90 minutes."
+          "time": "Allow 90 minutes.",
+          "access": "The City of Paris notes the ground is uneven. Wear sturdy shoes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080"
         },
         "paris-sacre-coeur": {
           "hours": "The basilica is open daily 6:30–22:30. The dome is usually 10:15–17:30, with a midday pause.",
           "tickets": "The basilica is free. Expect a short wait between late morning and late afternoon. The dome is a separate ticket and a stair climb. Dress modestly.",
-          "time": "Allow 40–50 minutes, longer with the dome."
+          "time": "Allow 40–50 minutes, longer with the dome.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.sacre-coeur-montmartre.com/en/homepage/"
         },
         "paris-ile-saint-louis": {
           "hours": "The island streets are public and open throughout the day.",
           "tickets": "No ticket is needed. Walk the quays and the main street; shops keep their own hours.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris lists Square Barye, at the eastern tip of Île Saint-Louis, as accessible to people with reduced mobility.",
+          "url": "https://www.paris.fr/lieux/square-barye-29"
         },
         "paris-pantheon": {
           "hours": "Usually daily 10:00–18:00 from October to March, and until 18:30 from April to September. Opens at noon on the first Monday of the month. Closed 1 January, 1 May, and 25 December.",
           "tickets": "A ticket is required. Last entry is 45 minutes before closing. The crypt is the heart of the visit.",
-          "time": "Allow 60–75 minutes."
+          "time": "Allow 60–75 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris-pantheon.fr/en/"
         },
         "paris-luxembourg": {
           "hours": "The gardens open daily, with seasonal hours that usually run from morning until dusk.",
           "tickets": "No ticket is needed for the gardens. The palace and museum keep separate hours.",
-          "time": "Allow 40–50 minutes."
+          "time": "Allow 40–50 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://jardin.senat.fr/"
         }
       },
       "walks": {
@@ -249,104 +342,147 @@
         "paris-luxembourg>paris-invalides": "About 25–30 minutes on foot, or take a bus or the metro.",
         "paris-opera-garnier>paris-place-vosges": "About 35–40 minutes on foot, or take the metro, about 20–25 minutes.",
         "paris-place-vosges>paris-centre-pompidou": "About 15–18 minutes on foot west to the Centre Pompidou."
-      }
+      },
+      "reviewed": "2026-12-29"
     },
     "rome": {
       "stops": {
         "rome-forum": {
           "hours": "The Forum is part of the Colosseum archaeological park. Hours follow the season, often opening around 9:00 and closing in the late afternoon; winter closing is earlier. Closed 25 December and 1 January.",
           "tickets": "A combined Colosseum, Forum, and Palatine ticket is the usual choice. Timed booking is essential. The first Sunday of the month is free and cannot be booked ahead.",
-          "time": "Allow 90 minutes to 2 hours."
+          "time": "Allow 90 minutes to 2 hours.",
+          "access": "The Colosseum Archaeological Park says the ancient ground has frequent changes of level, with ramps, elevators, and lifts where the site allows.",
+          "reviewed": "2026-12-29",
+          "url": "https://colosseo.it/en/"
         },
         "rome-colosseum": {
           "hours": "Seasonal hours, often from about 8:30 or 9:00. From late October to February the site often closes around 16:30, with last entry earlier. Closed 25 December and 1 January.",
           "tickets": "Timed tickets are essential and sell out. Book only on the official Colosseum site. Arrive in your time window. Named tickets require ID.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "access": "The Colosseum Archaeological Park says the ancient ground has frequent changes of level, with ramps, elevators, and lifts where the site allows.",
+          "reviewed": "2026-12-29",
+          "url": "https://colosseo.it/en/"
         },
         "rome-capitoline": {
           "hours": "Usually daily 9:30–19:30, last admission one hour before closing. Closed 1 May and 25 December.",
           "tickets": "A ticket is required. The piazza itself is free. Book ahead on weekends. Late afternoon is often calmer than midday.",
-          "time": "Allow 90 minutes."
+          "time": "Allow 90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.museicapitolini.org/en"
         },
         "rome-pantheon": {
           "hours": "Usually daily 9:00–19:00, last entry 18:30. Closed 25 December and 1 January. Mass times can pause sightseeing.",
           "tickets": "A timed ticket is now required for tourist visits. Book online or buy on site. The first Sunday of the month is free. Early morning is quieter.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/"
         },
         "rome-pantheon-square": {
           "hours": "Piazza della Rotonda is a public square, open at all hours.",
           "tickets": "No ticket is needed. Come early or after dinner if you want the fountain without the thickest crowd.",
-          "time": "Allow 15–20 minutes."
+          "time": "Allow 15–20 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/pantheon"
         },
         "rome-st-peters": {
           "hours": "Usually daily from 7:00. Winter closing is about 19:00; summer hours run later. Wednesday and Sunday are the busiest days.",
           "tickets": "Entry is free, with a security line in the right-hand colonnade. Cover shoulders and knees. The dome is a separate ticket. Arrive at opening if you want a shorter line.",
-          "time": "Allow 75–90 minutes, longer with the dome."
+          "time": "Allow 75–90 minutes, longer with the dome.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.basilicasanpietro.va/en"
         },
         "rome-santa-maria-vittoria": {
           "hours": "Usually mornings until about noon, then again from about 16:00 to 18:00 or 19:00. Sunday hours are shorter. The church closes at midday.",
           "tickets": "Entry is free. Time your visit for the open window so you can see the Cornaro Chapel. Keep voices low.",
-          "time": "Allow 25–35 minutes."
+          "time": "Allow 25–35 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/church-santa-maria-della-vittoria"
         },
         "rome-borghese": {
           "hours": "Tuesday to Sunday 9:00–19:00, last entry 17:45. Closed Monday, 25 December, and 1 January.",
           "tickets": "Booking is compulsory for everyone, including free-entry days. Visits last two hours. Reserve well ahead. Do not come on a Monday.",
-          "time": "Allow the full 2-hour slot."
+          "time": "Allow the full 2-hour slot.",
+          "reviewed": "2026-12-29",
+          "url": "https://galleriaborghese.cultura.gov.it/en/visita/"
         },
         "rome-san-carlo": {
           "hours": "Usually weekdays 10:00–13:00 and 15:00–17:00 from October to April, with later afternoon hours in summer. Sunday is for Mass.",
           "tickets": "Entry is free; a donation is welcome. The church is tiny, so wait if it is full. Come in the morning window if you can.",
-          "time": "Allow 20–30 minutes."
+          "time": "Allow 20–30 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://sancarlino.org/"
         },
         "rome-ara-pacis": {
           "hours": "Usually daily 9:30–19:30, last admission one hour before closing. Closed 1 May and 25 December.",
           "tickets": "A ticket is required for non-residents. Online booking is recommended. The glass pavilion is the visit; allow time for the riverside walk around it.",
-          "time": "Allow 45–60 minutes."
+          "time": "Allow 45–60 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.arapacis.it/"
         },
         "rome-castel-sant-angelo": {
           "hours": "Tuesday to Sunday 9:00–19:30, last admission 18:30. Closed Monday, 25 December, and 1 January.",
           "tickets": "A ticket is required. Booking is recommended. Named tickets need ID. The first Sunday of the month is free. Do not come on a Monday.",
-          "time": "Allow 75–90 minutes."
+          "time": "Allow 75–90 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/"
         },
         "rome-st-peters-square": {
           "hours": "The square is open throughout the day. Access can tighten during papal audiences and major liturgies.",
           "tickets": "No ticket is needed. Stand on one of the focal discs to see the colonnade line up. Early morning is the quietest.",
-          "time": "Allow 25–40 minutes."
+          "time": "Allow 25–40 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.basilicasanpietro.va/en"
         },
         "rome-vatican-museums": {
           "hours": "Monday to Saturday 8:00–20:00, last entry 18:00. Closed Sundays except the last Sunday of the month, when entry is free 9:00–14:00. Also closed on listed Vatican holidays, including 25–26 December and 1 and 6 January.",
           "tickets": "Book timed tickets on the official Vatican Museums site. Saturday and the free last Sunday bring the longest lines. Cover shoulders and knees.",
-          "time": "Allow 3 hours if you want the Sistine Chapel without rushing."
+          "time": "Allow 3 hours if you want the Sistine Chapel without rushing.",
+          "access": "The Vatican Museums ticket page says visitors with a certified disability of at least 67%, and a companion if needed, receive free entry and skip-the-line access at the Welcome Desk.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.museivaticani.va/content/museivaticani/en.html"
         },
         "rome-trevi": {
           "hours": "The fountain and square are open at all hours. Close access to the basin can be managed with a queue or local rules.",
           "tickets": "Seeing the fountain from the square is free. Come very early or late if you want space at the rim. Watch bags in the crowd.",
-          "time": "Allow 20–30 minutes."
+          "time": "Allow 20–30 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/trevi-fountain"
         },
         "rome-appian-way": {
           "hours": "The Appian Way park is usually open from morning until sunset. Sundays are often quieter for cars. Catacombs keep separate hours and close on different weekdays.",
           "tickets": "Walking the road is free. Catacomb visits are ticketed and need a booked slot. Wear shoes for basalt paving.",
-          "time": "Allow 90 minutes, longer with a catacomb."
+          "time": "Allow 90 minutes, longer with a catacomb.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.parcoappiaantica.it/"
         },
         "rome-piazza-navona": {
           "hours": "The square is public and open at all hours.",
           "tickets": "No ticket is needed. Walk the full oval; evening is lively, morning is easier for looking.",
-          "time": "Allow 25–35 minutes."
+          "time": "Allow 25–35 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/navona-square"
         },
         "rome-trastevere": {
           "hours": "The basilica is usually open daily from morning into the evening, with a possible midday pause. Confirm the day’s hours.",
           "tickets": "Entry is free. Come outside Mass if you want a quiet look at the mosaics. Dress modestly.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/basilica-santa-maria-trastevere"
         },
         "rome-janiculum": {
           "hours": "The terrace is a public viewpoint, open throughout the day. The noon cannon is a local custom, not a ticketed event.",
           "tickets": "No ticket is needed. Clear weather is worth waiting for. The climb from Trastevere is steep.",
-          "time": "Allow 30–40 minutes."
+          "time": "Allow 30–40 minutes.",
+          "reviewed": "2026-12-29",
+          "access": "Turismo Roma lists the Janiculum as always open. The climb from Trastevere is steep.",
+          "url": "https://www.turismoroma.it/en/places/janiculum-hill"
         },
         "rome-caravaggio-san-luigi": {
-          "hours": "Usually Monday to Friday 9:30–12:45 and 14:30–18:30, Saturday morning shorter, Sunday afternoon only. The church closes at midday.",
+          "hours": "The church posts each week’s hours on its visit page. A recent week ran Monday to Saturday 9:30–12:45 and 14:30–18:30, and Sunday 12:00–12:45 and 14:30–18:30. It usually closes on the morning of the first Wednesday of the month.",
           "tickets": "Entry is free. A coin or small payment may be needed to light the Contarelli Chapel. Come in an open window and keep silence in the chapel.",
-          "time": "Allow 25–35 minutes."
+          "time": "Allow 25–35 minutes.",
+          "reviewed": "2026-12-29",
+          "url": "https://saintlouis-rome.net/visiter/"
         }
       },
       "walks": {
@@ -370,6 +506,1826 @@
         "rome-trastevere>rome-janiculum": "About 15–20 minutes on foot uphill to the Janiculum terrace.",
         "rome-trevi>rome-san-carlo": "About 8–10 minutes on foot to San Carlo alle Quattro Fontane.",
         "rome-san-carlo>rome-caravaggio-san-luigi": "About 18–20 minutes on foot west to San Luigi dei Francesi."
+      },
+      "reviewed": "2026-12-29"
+    },
+    "florence": {
+      "stops": {
+        "florence-duomo": {
+          "hours": "The cathedral is free Monday to Saturday 10:15–15:45. It is closed to visitors on Sundays and religious holidays. The whole complex is closed on 25 December, 1 January, and Easter Sunday. Dome climb hours are separate and need a booked slot.",
+          "tickets": "No ticket is needed for the cathedral itself. Ignore unofficial skip-the-line offers. The dome, baptistery, museum, and bell tower need an Opera del Duomo pass bought only at tickets.duomo.firenze.it. Cover shoulders and knees.",
+          "time": "Allow 30–40 minutes in the cathedral, longer if you climb the dome.",
+          "url": "https://duomo.firenze.it/en/discover/cathedral",
+          "reviewed": "2026-12-29"
+        },
+        "florence-baptistery": {
+          "hours": "Usually daily 8:30–19:30. On the first Sunday of the month hours are 8:30–13:30. Closed 25 December, 1 January, and Easter Sunday. The vault mosaics are under restoration and not visible.",
+          "tickets": "A pass is required. There is no baptistery-only ticket. The Ghiberti, Giotto, or Brunelleschi pass covers it. Buy on the Opera del Duomo site. The north door on Via de’ Martelli is the usual entrance.",
+          "time": "Allow about 30 minutes.",
+          "url": "https://duomo.firenze.it/en/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-signoria": {
+          "hours": "Piazza della Signoria is a public square, open throughout the day. The Loggia dei Lanzi is an open gallery on the square.",
+          "tickets": "No ticket is needed for the square or the loggia. Palazzo Vecchio is a separate visit.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://musefirenze.it/en/museum/museo-di-palazzo-vecchio/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-uffizi": {
+          "hours": "Tuesday to Sunday 8:15–18:30. Last entry 17:30. Closed Mondays, 1 January, and 25 December.",
+          "tickets": "A timed ticket is strongly advised. Book on the Uffizi Galleries site. Do not come on a Monday. The first Sunday of the month is free.",
+          "time": "Allow 2 to 3 hours.",
+          "url": "https://www.uffizi.it/en/the-uffizi",
+          "reviewed": "2026-12-29"
+        },
+        "florence-accademia": {
+          "hours": "Tuesday to Sunday 8:15–18:50. Last admission 40 minutes before closing. Closed Mondays, 1 January, and 25 December.",
+          "tickets": "Booking is strongly advised. B-Ticket is the official seller. The first Sunday of the month is free and cannot be booked ahead. Do not come on a Monday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.galleriaaccademiafirenze.it/en/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-bargello": {
+          "hours": "Tuesday to Sunday 8:15–18:50. Last entry 40 minutes before closing. Closed Mondays and 1 January.",
+          "tickets": "A ticket is required. Booking is recommended. A combined ticket with the Accademia is available. The first Sunday of the month is free. Do not come on a Monday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://bargellomusei.it/musei/museo-nazionale-del-bargello/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-ponte-vecchio": {
+          "hours": "The bridge is a public street and open throughout the day. Shops keep their own hours.",
+          "tickets": "No ticket is needed. Walk the bridge and look back from the riverbank if you want the shops over the water.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://www.comune.fi.it/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-pitti": {
+          "hours": "Tuesday to Sunday. From 1 January 2027 the Palatine Gallery is open 8:15–18:30, last admission 17:30. The Gallery of Modern Art and the Costume Museum open 10:45–18:00, last admission 17:00. Closed Mondays, 1 January, and 25 December.",
+          "tickets": "A ticket is required. Book on the Uffizi Galleries site. Do not come on a Monday. The first Sunday of the month is free.",
+          "time": "Allow 2 hours for the palace museums.",
+          "url": "https://www.uffizi.it/en/pitti-palace",
+          "reviewed": "2026-12-29"
+        },
+        "florence-boboli": {
+          "hours": "Open daily. Closing is seasonal: about 16:30 in January, February, November, and December, and later in warmer months. Last admission is one hour before closing. Closed the first and last Monday of each month and on 25 December. Until 1 March 2027 only the Pitti Palace and Porta Romana gates are open.",
+          "tickets": "A ticket is required. A combined Pitti ticket is the usual choice if you visit both. Check which gates are open before you walk around the hill.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.uffizi.it/en/boboli-garden",
+          "reviewed": "2026-12-29"
+        },
+        "florence-opera-duomo": {
+          "hours": "Usually daily 8:30–19:00. Closed 25 December, 1 January, and Easter Sunday. Confirm the day’s hours on the Opera site.",
+          "tickets": "A pass is required. The museum is included in the Ghiberti, Giotto, and Brunelleschi passes. This is where the original Gates of Paradise are kept.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://duomo.firenze.it/en/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-palazzo-vecchio": {
+          "hours": "Monday to Wednesday and Friday to Sunday 9:00–19:00. Thursday 9:00–14:00. Last tickets one hour before closing. Closed 25 December. Holiday hours can change.",
+          "tickets": "A ticket is required for the museum. Book on the Florence civic museums site. The Arnolfo Tower has shorter hours and needs its own ticket. Civic events can close rooms at short notice.",
+          "time": "Allow 75–90 minutes, longer with the tower.",
+          "url": "https://musefirenze.it/en/museum/museo-di-palazzo-vecchio/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-orsanmichele": {
+          "hours": "Tuesday to Sunday 8:30–18:30. Last entry 40 minutes before closing. Closed Mondays and 1 January. On free Sundays from November 2026 the sculpture museum is temporarily closed; the church remains visitable.",
+          "tickets": "A ticket is required for the museum. B-Ticket is the official seller. Large bags are not allowed. There is no step-free access.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://bargellomusei.it/en/museum/orsanmichele/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-san-lorenzo": {
+          "hours": "The church complex is usually Monday to Saturday 10:00–17:30, last entry 16:30. Sunday is for worship. Closed 1 January. The Medici Chapels and the Laurentian Library keep separate hours and tickets.",
+          "tickets": "A ticket covers the basilica, Old Sacristy, cloisters, and crypt. Buy at the basilica. Dress modestly. Do not treat this ticket as entry to the Medici Chapels.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://sanlorenzofirenze.it/info-visite/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-medici-chapel": {
+          "hours": "Tuesday to Sunday 8:15–18:50. Last entry 40 minutes before closing. Closed Mondays. Holiday hours can change.",
+          "tickets": "A ticket is required. B-Ticket is the official seller. Michelangelo’s Secret Room needs a separate reservation. Small bags only. Do not come on a Monday.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://bargellomusei.it/en/museum/cappelle-medicee/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-library-laurenziana": {
+          "hours": "The monumental area is usually Monday to Friday 10:00–13:30, last admission 13:00. Closed Saturday, Sunday, and listed holidays. Tuesday and Thursday afternoons are for accompanied visits only.",
+          "tickets": "A ticket is required. Buy at the desk or through the library’s official seller. Do not plan this stop on a weekend.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.bmlonline.it/en/settore-monumentale/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-santa-croce": {
+          "hours": "Monday to Saturday 9:30–17:30, last admission 17:00. Sunday and listed religious holidays 14:00–17:30. Closed 25 December. Holiday hours can change.",
+          "tickets": "A ticket is required for the tourist visit. Book on the Opera di Santa Croce site. Worshippers use a separate entrance. Cover shoulders and legs.",
+          "time": "Allow about 50 minutes.",
+          "url": "https://www.santacroceopera.it/en/organise-your-visit/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-oltrarno": {
+          "hours": "The Oltrarno streets are public and open throughout the day. Workshops and churches keep their own hours.",
+          "tickets": "No ticket is needed for the streets. Santo Spirito and other churches may ask for modest dress.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.comune.fi.it/",
+          "reviewed": "2026-12-29"
+        },
+        "florence-san-miniato": {
+          "hours": "Monday to Saturday 9:30–13:00 and 15:30–19:00. Sunday 8:15–13:00 and 15:30–19:00. Closed to visitors during liturgies.",
+          "tickets": "Entry is free. No booking is needed for individuals. Come outside Mass if you want a quiet look at the nave and mosaic.",
+          "time": "Allow 40–50 minutes, plus the climb.",
+          "url": "https://sanminiatoalmonte.it/contatti/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "florence-duomo>florence-baptistery": "About 2 minutes on foot across the square to the Baptistery.",
+        "florence-baptistery>florence-signoria": "About 8–10 minutes on foot south to Piazza della Signoria.",
+        "florence-uffizi>florence-accademia": "About 15–20 minutes on foot north to the Accademia.",
+        "florence-accademia>florence-bargello": "About 12–15 minutes on foot south to the Bargello.",
+        "florence-ponte-vecchio>florence-pitti": "About 8–10 minutes on foot across the bridge and up to Palazzo Pitti.",
+        "florence-pitti>florence-boboli": "About 5 minutes on foot; the gardens are behind the palace.",
+        "florence-baptistery>florence-opera-duomo": "About 3–4 minutes on foot to the Opera del Duomo Museum.",
+        "florence-signoria>florence-palazzo-vecchio": "About 2 minutes on foot; the palace stands on the square.",
+        "florence-palazzo-vecchio>florence-orsanmichele": "About 4–5 minutes on foot north to Orsanmichele.",
+        "florence-san-lorenzo>florence-medici-chapel": "About 2 minutes on foot; the chapels are entered from the same complex.",
+        "florence-medici-chapel>florence-library-laurenziana": "About 2 minutes on foot; the library is in the cloister of San Lorenzo.",
+        "florence-orsanmichele>florence-bargello": "About 5 minutes on foot east to the Bargello.",
+        "florence-accademia>florence-opera-duomo": "About 8–10 minutes on foot south to the Opera del Duomo Museum.",
+        "florence-santa-croce>florence-ponte-vecchio": "About 12–15 minutes on foot west to Ponte Vecchio.",
+        "florence-ponte-vecchio>florence-oltrarno": "About 8–10 minutes on foot across the bridge into the Oltrarno.",
+        "florence-boboli>florence-san-miniato": "About 25–35 minutes on foot, mostly uphill, or take a bus or taxi toward San Miniato."
+      }
+    },
+    "kyoto": {
+      "stops": {
+        "kyoto-kinkakuji": {
+          "hours": "Usually daily 9:00–17:00. Open year-round.",
+          "tickets": "A ticket is required. Buy at the temple. Arrive near opening if you want the pond before the thickest crowd.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.shokoku-ji.jp/kinkakuji/access/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-ryoanji": {
+          "hours": "From December to February, 8:30–16:30, gate closes 17:00. From March to November, 8:00–17:00, gate closes 17:30. Open year-round.",
+          "tickets": "A ticket is required. The official visit time is about 30–40 minutes. The rock garden is viewed from the veranda.",
+          "time": "Allow 40–50 minutes.",
+          "url": "http://www.ryoanji.jp/smph/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-ginkakuji": {
+          "hours": "From December to February, 9:00–16:30. From March to November, 8:30–17:00. Open year-round. The visit is the garden; the pavilion interior stays closed.",
+          "tickets": "A ticket is required. Buy at the temple. The official visit is about 30 minutes.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.shokoku-ji.jp/ginkakuji/access/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-fushimi": {
+          "hours": "The shrine precinct is open throughout the day, every day. Prayer reception keeps shorter daytime hours.",
+          "tickets": "No admission ticket is listed. Walk the torii path at your own pace. Parking at the precinct closes over New Year.",
+          "time": "Allow 75–90 minutes for the lower paths, longer if you climb.",
+          "url": "https://inari.jp/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-kiyomizu": {
+          "hours": "From 1 January to 25 March 2027, 6:00–18:00. The temple stays open every day.",
+          "tickets": "Grounds admission is charged. Buy at the temple. Early morning is quieter. The approach road is closed to vehicles from 8:00 to 19:00.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.kiyomizudera.or.jp/access/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-kyomizu-pottery": {
+          "hours": "Kiyomizu-zaka, Chawan-zaka, and Gojo-zaka are public approach streets. Shops keep their own hours.",
+          "tickets": "No ticket is needed for the streets. Come in daytime if you want the pottery shops open.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.kiyomizudera.or.jp/faq/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-arashiyama": {
+          "hours": "The city bamboo walk is usually 9:00–17:00 and may close without notice. Nearby streets are public roads.",
+          "tickets": "No ticket is listed for the bamboo walk. Arrive near opening if you want a quieter path.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.city.kyoto.lg.jp/tokei/page/0000281566.html",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-tenryuji": {
+          "hours": "The garden is usually 8:30–17:00, last entry 16:50. The halls are 8:30–16:45, last entry 16:30.",
+          "tickets": "A garden ticket is required. Halls cost extra. The garden ticket is the usual choice for this stop.",
+          "time": "Allow 50–70 minutes.",
+          "url": "https://www.tenryuji.com/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-nijo": {
+          "hours": "Usually 8:45–16:00, grounds close 17:00. Closed 29–31 December. In January, Ninomaru Palace is closed on Tuesdays and from 1 to 3 January.",
+          "tickets": "A ticket is required. Entry plus Ninomaru Palace is the fuller visit. Honmaru Palace needs a separate web reservation. Allow about 2 hours.",
+          "time": "Allow about 2 hours.",
+          "url": "https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-station-view": {
+          "hours": "Kyoto Station is open from early morning until the last train. The plaza and tower area are public.",
+          "tickets": "No ticket is needed to walk the station area. Kyoto Tower keeps its own hours.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://eki.jr-odekake.net/top?id=0610116",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-toji": {
+          "hours": "The gates are usually 5:00–17:00. The Kondo and Kodo are 8:00–17:00, last entry 16:30. The pagoda interior opens only in special periods.",
+          "tickets": "The precinct can be walked without a hall ticket. Paid halls have their own tickets. The official visit is 30–60 minutes.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://toji.or.jp/admission/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-nishi-honganji": {
+          "hours": "The gates are usually open from early morning until late afternoon. Anyone may visit the precinct.",
+          "tickets": "Entry is free. A free guided precinct tour runs at posted times. The national-treasure halls open only on announced days.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.hongwanji.kyoto/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-daitokuji": {
+          "hours": "The complex does not publish one set of hours. Subtemples keep separate hours. Daisen-in is usually 9:00–16:30.",
+          "tickets": "The precinct lanes are free to walk. Paid subtemples sell their own tickets. Check the subtemple you want before you go.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://daitokuji.org/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-philosopher": {
+          "hours": "The Philosopher’s Path is a public walking path. No visitor hours or ticket are posted.",
+          "tickets": "No ticket is needed. Daylight is the practical time to walk it.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.city.kyoto.lg.jp/kensetu/page/0000353631.html",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-gion": {
+          "hours": "Gion’s streets are public. There are no posted visiting hours.",
+          "tickets": "No ticket is needed. Stay on public streets. Do not photograph geiko or maiko, and do not enter private lanes.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.city.kyoto.lg.jp/sankan/page/0000214071.html",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-sanju": {
+          "hours": "From 16 November to 31 March, 9:00–16:00, tickets until 15:30. From 1 April to 15 November, 8:30–17:00. Open year-round.",
+          "tickets": "A ticket is required. Buy at the temple. Photography inside is restricted.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.sanjusangendo.jp/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-nishiki": {
+          "hours": "Nishiki is a public market street. Each shop sets its own hours. Many shops close on Wednesdays. Around New Year many shops close.",
+          "tickets": "No ticket is needed. Do not eat while walking, as the market association asks.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.kyoto-nishiki.or.jp/contact/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-heian": {
+          "hours": "From November to February the shrine is 6:00–17:00. The garden is 8:30–17:00, last entry 16:30.",
+          "tickets": "The shrine itself has no listed fee. The garden is ticketed. Buy the garden ticket if you want the pond circuit.",
+          "time": "Allow 45–60 minutes with the garden.",
+          "url": "https://www.heianjingu.or.jp/visit/worship/",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-imperial": {
+          "hours": "Kyoto Gyoen, the park, is open 24 hours and free. The palace visit is separate: from October to February, last entry 15:20, exit by 16:00. The palace is closed Mondays and from 28 December to 4 January.",
+          "tickets": "The park needs no ticket. The palace visit is free and needs no reservation, with entry at Seisho-mon and a bag check. Confirm the palace calendar before you go.",
+          "time": "Allow 40 minutes for the park, or about 50 minutes more for a palace tour.",
+          "url": "https://sankan.kunaicho.go.jp/multilingual/information.html",
+          "reviewed": "2026-12-29"
+        },
+        "kyoto-katsura": {
+          "hours": "Visits are by reservation through the Imperial Household Agency. Closed Mondays and from 28 December to 4 January. Garden works continue through March 2027.",
+          "tickets": "Advance reservation is required. Visitors must be of junior-high age or older. Groups are small. The tour is guided and the buildings are not entered. Book on the agency site.",
+          "time": "Allow about 60 minutes for the tour, plus travel.",
+          "url": "https://sankan.kunaicho.go.jp/multilingual/information.html",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "kyoto-kinkakuji>kyoto-ryoanji": "About 20–25 minutes on foot, or a short bus or taxi ride.",
+        "kyoto-ryoanji>kyoto-ginkakuji": "This is a cross-city hop. Take a bus or taxi, about 30–40 minutes.",
+        "kyoto-fushimi>kyoto-kiyomizu": "Take the train or a bus toward Kiyomizu-dera, about 25–35 minutes.",
+        "kyoto-kiyomizu>kyoto-kyomizu-pottery": "About 8–10 minutes on foot down the approach streets.",
+        "kyoto-arashiyama>kyoto-tenryuji": "About 5 minutes on foot; Tenryu-ji is beside the bamboo grove.",
+        "kyoto-tenryuji>kyoto-nijo": "Take the train or a bus toward Nijo Castle, about 30–40 minutes.",
+        "kyoto-station-view>kyoto-toji": "About 15–20 minutes on foot south to To-ji, or take a bus.",
+        "kyoto-toji>kyoto-nishi-honganji": "About 15–20 minutes on foot north to Nishi Hongan-ji.",
+        "kyoto-ryoanji>kyoto-daitokuji": "About 35–45 minutes on foot, or take a bus toward Daitoku-ji.",
+        "kyoto-philosopher>kyoto-ginkakuji": "About 8–10 minutes on foot; the path ends near Ginkaku-ji.",
+        "kyoto-ginkakuji>kyoto-gion": "Take a bus toward Gion, about 25–35 minutes.",
+        "kyoto-fushimi>kyoto-sanju": "Take the train toward Shichijo, about 15–20 minutes, then walk to Sanjusangen-do.",
+        "kyoto-sanju>kyoto-nishiki": "About 25–30 minutes on foot, or take a bus toward Shijo.",
+        "kyoto-station-view>kyoto-nishiki": "About 20–25 minutes on foot north to Nishiki, or take the subway one stop.",
+        "kyoto-nishiki>kyoto-nishi-honganji": "About 20–25 minutes on foot southwest to Nishi Hongan-ji.",
+        "kyoto-ginkakuji>kyoto-philosopher": "About 8–10 minutes on foot to the start of the Philosopher’s Path.",
+        "kyoto-philosopher>kyoto-heian": "About 20–25 minutes on foot south to Heian Shrine.",
+        "kyoto-kyomizu-pottery>kyoto-gion": "About 12–15 minutes on foot down to Gion.",
+        "kyoto-fushimi>kyoto-toji": "Take the train toward To-ji, about 15–20 minutes.",
+        "kyoto-nijo>kyoto-daitokuji": "Take a bus north toward Daitoku-ji, about 20–30 minutes.",
+        "kyoto-daitokuji>kyoto-imperial": "About 25–35 minutes on foot south to the Imperial Palace Park, or take a bus.",
+        "kyoto-tenryuji>kyoto-katsura": "Take the train toward Katsura, about 20–30 minutes. The villa visit is by reservation."
+      }
+    },
+    "bangkok": {
+      "stops": {
+        "bangkok-grand-palace-wat-phra-kaew": {
+          "hours": "Usually daily from 8:30. Official pages list closing between 15:30 and 16:30, so plan to be inside by mid-afternoon. Royal ceremonies can close the palace at short notice.",
+          "tickets": "A ticket is required for foreign visitors. Buy on the official palace site or at the gate. Dress code is enforced: covered shoulders and knees, no sleeveless tops. Enter by the Mani Noppharat Gate.",
+          "time": "Allow 2 hours.",
+          "url": "https://www.royalgrandpalace.th/en/visit/practical-information",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-pho": {
+          "hours": "Usually daily 8:00–19:30.",
+          "tickets": "A ticket is required for foreign visitors. Cover shoulders and knees. Shoes come off in the religious buildings.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.watpho.com/en/contact/plan",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-arun": {
+          "hours": "Usually daily 8:00–18:00. The ubosot closes earlier, around 17:00.",
+          "tickets": "A ticket is required for foreign visitors. Dress modestly. The prang climb has its own small fee.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-arun-ratchawararam-ratchawaramahawihan",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-national-museum": {
+          "hours": "Usually 9:00–16:00. Closed Mondays, Tuesdays, and public holidays.",
+          "tickets": "A ticket is required. Do not plan this stop on a Monday or Tuesday. A combined ticket with the Royal Barges Museum is available.",
+          "time": "Allow 90 minutes.",
+          "url": "https://smartmuseum.finearts.go.th/th/museum/bangkok-national/",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-suthat-giant-swing": {
+          "hours": "The temple is usually daily 8:00–20:00. The Giant Swing stands in the square outside.",
+          "tickets": "A modest ticket is listed for the temple. The Giant Swing can be seen from the street without a ticket.",
+          "time": "Allow 35–45 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-suthatthepwararam-ratchaworamahawihan",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-loha-prasat": {
+          "hours": "Usually daily 8:00–17:00.",
+          "tickets": "A small ticket is listed. The metal castle is climbed by a spiral stair.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-ratchanatdaram-worawihan-loha-prasat",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-benchamabophit": {
+          "hours": "Weekdays usually 8:00–17:00. Sunday and public holidays usually 10:00–17:00. Confirm the day’s hours before you go.",
+          "tickets": "A small ticket is listed for foreign visitors. Dress modestly. Morning is the quieter window.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-benchamabophit",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-jim-thompson-house": {
+          "hours": "Usually daily 10:00–17:00. The last guided tour starts at 17:00.",
+          "tickets": "A ticket is required. The house is visited by guided tour only. Shoes come off. Bags larger than a small bag go in lockers.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://jimthompsonhouse.org/visitor-information/",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-saket": {
+          "hours": "Usually 7:00–19:00.",
+          "tickets": "A ticket is listed for foreign visitors. The Golden Mount is a stair climb of about 320 steps.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-saket-and-the-golden-mount",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-talat-noi": {
+          "hours": "Talat Noi is a neighbourhood of public streets. No district-wide hours are posted. The small Talat Noi Museum keeps its own days and hours.",
+          "tickets": "No ticket is needed for the streets.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/talat-noi",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-chinatown": {
+          "hours": "Yaowarat is a public market street. Shops keep their own hours. Evenings are the busiest.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.tourismthailand.org/attraction/china-town",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-traimit": {
+          "hours": "The temple is usually daily 8:00–17:00. The Yaowarat Chinatown Heritage Center is Tuesday to Sunday 8:00–17:00 and closed Mondays.",
+          "tickets": "A small ticket is charged for foreign visitors. Confirm the current fee at the temple.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-traimit-withayaram",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-thonburi-khlongs": {
+          "hours": "The khlongs are working waterways. Boat trips run in daytime. There is no single posted visiting hour for the canals.",
+          "tickets": "A boat is the practical way to see the khlongs. Agree the route and fare before you leave the pier.",
+          "time": "Allow 60–90 minutes.",
+          "url": "https://www.tourismthailand.org/Articles/wander-through-kudi-chin-en",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-royal-barges-museum": {
+          "hours": "Usually daily 9:00–17:00. Closed New Year’s Day and Songkran.",
+          "tickets": "A ticket is required. Official pages list different foreigner fees, so confirm at the desk. Groups should book ahead.",
+          "time": "Allow 45–60 minutes.",
+          "url": "http://www.virtualmuseum.finearts.go.th/royalbarges/index.php/en/about-us/contact-us.html",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-prayun": {
+          "hours": "Usually daily 8:00–17:00.",
+          "tickets": "No fee is listed. The chedi interior is open to visitors. Dress modestly.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.tourismthailand.org/Attraction/wat-prayurawongsawat-worawihan",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-phra-sumen-fort": {
+          "hours": "The fort and Santichaiprakan Park sit on the river at Phra Athit Road. Treat this as an outdoor stop.",
+          "tickets": "No ticket is listed. Treat this as an outdoor stop.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.tourismthailand.org/Articles/1-day-at-banglamphu",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-wat-ratchabophit": {
+          "hours": "Usually daily 9:00–17:00.",
+          "tickets": "Admission is free. Dress modestly.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.tourismthailand.org/attraction/wat-ratchabophit-sathitmahasimaram",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-vimanmek-mansion": {
+          "hours": "Vimanmek Mansion is not open to visitors. Ananta Samakhom Throne Hall is also closed. Royal Plaza is usually open daily 6:00–22:00.",
+          "tickets": "Do not plan an interior visit unless an official notice says the mansion has reopened. The plaza and the exterior of the throne hall can be seen from outside.",
+          "time": "Allow 25–40 minutes for the exterior.",
+          "url": "https://www.royaloffice.th/",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-bang-pa-in": {
+          "hours": "Usually daily 8:00–16:00.",
+          "tickets": "A ticket is required for foreign visitors. Palace dress code applies. This is a day trip from Bangkok.",
+          "time": "Allow 90 minutes, plus travel.",
+          "url": "https://www.royaloffice.th/",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-ayutthaya-wat-phra-si-sanphet": {
+          "hours": "The historical park is usually daily 8:00–18:00. Ticket sales at this temple usually run 8:30–17:00.",
+          "tickets": "A ticket is required. Buy at the site. Wear shoes for uneven brick.",
+          "time": "Allow 60–75 minutes.",
+          "url": "http://virtualhistoricalpark.finearts.go.th/ayutthaya/index.php/en/map.html",
+          "reviewed": "2026-12-29"
+        },
+        "bangkok-ayutthaya-wat-mahathat": {
+          "hours": "The historical park is usually daily 8:00–18:00. Ticket sales at this temple usually run 8:00–17:00.",
+          "tickets": "A ticket is required. Buy at the site. A park pass is also offered.",
+          "time": "Allow 45–60 minutes.",
+          "url": "http://virtualhistoricalpark.finearts.go.th/ayutthaya/index.php/en/map.html",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "bangkok-grand-palace-wat-phra-kaew>bangkok-wat-pho": "About 10–15 minutes on foot south to Wat Pho.",
+        "bangkok-wat-pho>bangkok-wat-arun": "Take the short ferry across the river from Tha Tian, about 10–15 minutes including the wait.",
+        "bangkok-national-museum>bangkok-wat-suthat-giant-swing": "About 20–25 minutes on foot, or take a taxi or tuk-tuk.",
+        "bangkok-wat-suthat-giant-swing>bangkok-loha-prasat": "About 10–12 minutes on foot to Loha Prasat.",
+        "bangkok-wat-benchamabophit>bangkok-jim-thompson-house": "Take a taxi or the canal boat and a short walk, about 25–35 minutes.",
+        "bangkok-jim-thompson-house>bangkok-wat-saket": "Take a taxi or tuk-tuk, about 20–30 minutes.",
+        "bangkok-talat-noi>bangkok-chinatown": "About 15–20 minutes on foot north into Yaowarat.",
+        "bangkok-chinatown>bangkok-wat-traimit": "About 10–15 minutes on foot to Wat Traimit.",
+        "bangkok-thonburi-khlongs>bangkok-royal-barges-museum": "About 10–15 minutes by boat or on foot along the khlong, depending on where the boat stops.",
+        "bangkok-royal-barges-museum>bangkok-wat-prayun": "Take a boat or taxi back across toward Wat Prayun, about 25–40 minutes.",
+        "bangkok-phra-sumen-fort>bangkok-wat-ratchabophit": "About 20–25 minutes on foot, or take a taxi.",
+        "bangkok-wat-ratchabophit>bangkok-vimanmek-mansion": "Take a taxi toward Dusit, about 20–30 minutes.",
+        "bangkok-bang-pa-in>bangkok-ayutthaya-wat-phra-si-sanphet": "This is a further drive north. Allow about 30–40 minutes by car or taxi.",
+        "bangkok-ayutthaya-wat-phra-si-sanphet>bangkok-ayutthaya-wat-mahathat": "About 15–20 minutes on foot, or a short tuk-tuk ride."
+      }
+    },
+    "prague": {
+      "stops": {
+        "prague-prague-castle": {
+          "hours": "The castle grounds are usually daily 6:00–22:00. The historical buildings are usually 9:00–17:00. Gardens close in winter from November to February.",
+          "tickets": "A circuit ticket is required for the interiors. Buy at castle info centres. The ticket is valid two days. Security screening is at the gates.",
+          "time": "Allow 2 to 3 hours for the castle circuit.",
+          "url": "https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours",
+          "reviewed": "2026-12-29"
+        },
+        "prague-st-vitus-cathedral": {
+          "hours": "In winter the cathedral is usually Monday to Saturday 9:00–16:00 and Sunday 12:00–17:00. January hours can be shorter on some days. Last entry is before closing.",
+          "tickets": "A castle circuit ticket is required. The free part of the cathedral has been closed during construction, so plan on the ticketed visit.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/st.-vitus-cathedral-10330",
+          "reviewed": "2026-12-29"
+        },
+        "prague-st-georges-basilica": {
+          "hours": "Usually daily 9:00–17:00 as part of the castle historical buildings.",
+          "tickets": "Included in the castle circuit ticket. It sits a short walk behind the cathedral.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.hrad.cz/en/prague-castle-for-visitors/opening-hours",
+          "reviewed": "2026-12-29"
+        },
+        "prague-charles-bridge": {
+          "hours": "The bridge is a public pedestrian bridge, open throughout the day.",
+          "tickets": "No ticket is needed. Early morning is quieter.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-st-nicholas-mala-strana": {
+          "hours": "In January, 9:00–17:00 on 1–3 January and 9:00–16:00 from 4 to 31 January. Last entry 15 minutes before closing.",
+          "tickets": "A ticket is required. Buy at the church box office. Visitor passes are not accepted.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.stnicholas.cz/en/tours/opening-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-wallenstein-garden": {
+          "hours": "The garden is open 1 April to 31 October. It is closed to the public in the winter season.",
+          "tickets": "No ticket is listed for the garden in season. Do not plan an interior garden visit in winter. The palace exterior can still be seen from the street.",
+          "time": "Allow 20–30 minutes in season.",
+          "url": "https://www.senat.cz/informace/pro_verejnost/valdstejnska_zahrada/index-eng.php",
+          "reviewed": "2026-12-29"
+        },
+        "prague-old-town-square": {
+          "hours": "The square is public and open throughout the day. The clock apostles appear hourly from 8:00 to 23:00.",
+          "tickets": "No ticket is needed to see the clock from the square. The tower climb is a separate ticket.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://prague.eu/en/objevujte/old-town-square-staromestske-namesti/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-josefov": {
+          "hours": "Jewish Museum sites are closed Saturdays and listed Jewish holidays. On other days the Old Jewish Cemetery is usually 9:00–16:30 and the Old-New Synagogue 9:00–17:00. Winter hours can be shorter.",
+          "tickets": "A Jewish Town ticket is required. The Old-New Synagogue is included; separate tickets are no longer sold. Buy online. The ticket is valid for three opening days.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.jewishmuseum.cz/en/info/visit/opening-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-municipal-house": {
+          "hours": "The ticket office is usually daily 10:00–19:00. Interiors are visited on guided tours.",
+          "tickets": "A guided tour ticket is required. Book a listed tour. The café and public rooms keep their own hours.",
+          "time": "Allow about 60 minutes for a tour.",
+          "url": "https://www.obecnidum.cz/en/tours/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-clementinum": {
+          "hours": "Usually daily 8:00–21:00. The library hall is seen on a guided tour only. Courtyards are usually 6:00–22:00.",
+          "tickets": "A tour ticket is required. Buy through Prague City Tourism. The library is viewed, not entered. There are stairs and no lift.",
+          "time": "Allow 50–60 minutes.",
+          "url": "https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-strahov-library": {
+          "hours": "Usually daily 9:00–17:00. Tickets until 16:15, last entry 16:30. Closed 24–25 December. Holiday hours change.",
+          "tickets": "A ticket is required. The regular tour looks into the halls and does not enter them. Book online if you can.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.strahovskyklaster.cz/en/for-visitors/what-you-can-visit/strahov-library",
+          "reviewed": "2026-12-29"
+        },
+        "prague-loreta": {
+          "hours": "Usually daily 10:00–17:00.",
+          "tickets": "A ticket is required. Online tickets are sold on the Loreta site.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.loreta.cz/en/loreto-museum/opening-hours",
+          "reviewed": "2026-12-29"
+        },
+        "prague-petrin": {
+          "hours": "Petřín gardens are a public park. The lookout tower keeps seasonal hours, often 10:00–18:00 in autumn and winter.",
+          "tickets": "No ticket is needed for the hill. The tower is ticketed. A funicular runs up the hill when it is in service.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://prague.eu/en/objevujte/petrin-gardens-petrinske-sady/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-rudolfinum": {
+          "hours": "Galerie Rudolfinum is usually Tuesday to Sunday 10:00–18:00, Thursday until 20:00. Closed Mondays. Last entry 30 minutes before closing.",
+          "tickets": "Exhibition admission is often free; confirm the current show. Concert tickets are separate.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.rudolfinum.cz/en/contacts/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-estates-theatre": {
+          "hours": "The theatre is visited on guided tours. There is no walk-in interior visit. Tour days vary.",
+          "tickets": "A tour ticket is required. Check the National Theatre tour calendar before you go. A performance ticket is a separate booking.",
+          "time": "Allow about 50 minutes for a tour.",
+          "url": "https://www.narodni-divadlo.cz/en/show/guided-tours-at-the-estatestheatre-en-1941033",
+          "reviewed": "2026-12-29"
+        },
+        "prague-st-agnes-convent": {
+          "hours": "Usually Tuesday to Sunday 10:00–18:00. Closed Mondays. Holiday hours can change. The garden is open daily, with shorter winter hours.",
+          "tickets": "A ticket is required for the permanent exhibition. The garden is free.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.ngprague.cz/en/about/buildings/convent-of-st-agnes-of-bohemia",
+          "reviewed": "2026-12-29"
+        },
+        "prague-vysehrad": {
+          "hours": "The grounds are free and open year-round. The basilica is usually November to March, Monday to Saturday 10:00–17:00 and Sunday 11:00–17:00.",
+          "tickets": "No ticket is needed for the grounds. The basilica and casemates are ticketed separately.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://praha-vysehrad.cz/en/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-brevnov-monastery": {
+          "hours": "Weekend guided tours start Saturday at 10:00 and 14:00, and Sunday at 11:00 and 14:00. Weekday tours are by arrangement, usually between 9:00 and 16:00. The garden is free daily 6:45–20:00.",
+          "tickets": "A guided tour is required for the interior. Weekend tours need no booking for small groups. Arrange weekday tours in advance. Pay in cash at the monastery.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.brevnov.cz/cs/prohlidky",
+          "reviewed": "2026-12-29"
+        },
+        "prague-troja-palace": {
+          "hours": "The château season runs 1 April to 29 October. In winter the château is closed. Winter gardens keep shorter hours and close in frost.",
+          "tickets": "Do not plan an interior visit in winter. Check the garden notice if you still want the grounds.",
+          "time": "Allow 20–30 minutes for the exterior in winter.",
+          "url": "https://www.ghmp.cz/en/opening-hours-and-admission/ghmp-zamek-troja/",
+          "reviewed": "2026-12-29"
+        },
+        "prague-karlstejn-castle": {
+          "hours": "In January and February 2027 the basic tour runs Friday to Sunday, 10:00–15:00. Chapel tours stay closed through April.",
+          "tickets": "A guided tour ticket is required. Book ahead. This is a day trip from Prague.",
+          "time": "Allow 2 hours at the castle, plus travel.",
+          "url": "https://www.hrad-karlstejn.cz/en/plan-your-visit/opening-hours",
+          "reviewed": "2026-12-29"
+        },
+        "prague-old-town-hall-orloj": {
+          "hours": "From January to March the tower is usually daily 10:00–19:00. From April to December it is usually 9:00–20:00. The clock can be seen from the square without a ticket.",
+          "tickets": "A tower ticket is required for the climb. Buy through Prague City Tourism. The first hour after opening is discounted.",
+          "time": "Allow 40–50 minutes for the tower.",
+          "url": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "prague-prague-castle>prague-st-vitus-cathedral": "About 3–5 minutes on foot inside the castle to St Vitus.",
+        "prague-st-vitus-cathedral>prague-st-georges-basilica": "About 3–4 minutes on foot behind the cathedral.",
+        "prague-charles-bridge>prague-st-nicholas-mala-strana": "About 8–10 minutes on foot up to Lesser Town Square.",
+        "prague-st-nicholas-mala-strana>prague-wallenstein-garden": "About 6–8 minutes on foot to Wallenstein Garden.",
+        "prague-old-town-square>prague-josefov": "About 8–10 minutes on foot north to Josefov.",
+        "prague-josefov>prague-municipal-house": "About 12–15 minutes on foot to the Municipal House.",
+        "prague-old-town-square>prague-clementinum": "About 6–8 minutes on foot to the Clementinum.",
+        "prague-clementinum>prague-josefov": "About 8–10 minutes on foot north to Josefov.",
+        "prague-strahov-library>prague-loreta": "About 6–8 minutes on foot to the Loreta.",
+        "prague-loreta>prague-petrin": "About 10–12 minutes on foot to Petřín.",
+        "prague-municipal-house>prague-rudolfinum": "About 12–15 minutes on foot to the Rudolfinum.",
+        "prague-rudolfinum>prague-estates-theatre": "About 10–12 minutes on foot to the Estates Theatre.",
+        "prague-st-agnes-convent>prague-vysehrad": "Take the metro or a tram, about 25–35 minutes.",
+        "prague-vysehrad>prague-brevnov-monastery": "This is a cross-city hop. Take a tram or taxi, about 30–40 minutes.",
+        "prague-troja-palace>prague-karlstejn-castle": "Return to the centre, then take the train to Karlštejn. Allow about 1.5 to 2 hours in total.",
+        "prague-karlstejn-castle>prague-old-town-hall-orloj": "Take the train back to Prague, about 45–60 minutes, then walk or take transit to Old Town Square."
+      }
+    },
+    "istanbul": {
+      "stops": {
+        "istanbul-hagia-sophia": {
+          "hours": "The visitor gallery is usually daily 9:00–19:30 in winter, with the ticket office closing at 19:00. On Friday the gallery closes from 12:00 to 14:00 for prayer. Confirm the day’s hours on the museum portal.",
+          "tickets": "Foreign visitors need a ticket for the gallery route. Enter by the visitor gate opposite the Fountain of Ahmed III. Dress modestly. A Museum Pass does not cover this visit.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://muze.gen.tr/muze-detay/ayasofya",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-blue-mosque": {
+          "hours": "An active mosque. Visitor access pauses around prayer, especially Friday midday. Confirm the visiting window on site.",
+          "tickets": "Entry is free. Cover shoulders and knees. Women should cover their hair. Shoes come off. Confirm the visiting window on site.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/sultanahmet-camii",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-basilica-cistern": {
+          "hours": "Usually daily 9:00–18:00. The ticket office keeps the same hours.",
+          "tickets": "A ticket is required. Card payment only. Buy on the official cistern site or at the desk. Large bags and strollers are not allowed.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://yerebatansarnici.gov.tr/en/",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-topkapi-palace": {
+          "hours": "Usually 9:00–17:30. Ticket office 9:00–17:00. Closed Tuesdays.",
+          "tickets": "A ticket is required. The Harem is included in the combined ticket. Do not come on a Tuesday. Book on the national palaces site.",
+          "time": "Allow 2 to 3 hours.",
+          "url": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-istanbul-archaeological-museums": {
+          "hours": "Usually daily 9:00–18:30 in the winter museum schedule. Some halls may be closed.",
+          "tickets": "A ticket is required for foreign visitors. The Alexander Sarcophagus is in this museum.",
+          "time": "Allow 90 minutes.",
+          "url": "https://muze.gov.tr/muze-detay?DistId=IAR&SectionId=IAR01&lang=en",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-hippodrome-of-constantinople": {
+          "hours": "Sultanahmet Square, the former Hippodrome, is a public square open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://goturkiye.com/istanbul/hippodrome",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-suleymaniye-mosque": {
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
+          "tickets": "Entry is free. Dress modestly. Confirm the visiting window on site.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.ktb.gov.tr/EN-113783/suleymaniye-mosque.html",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-grand-bazaar": {
+          "hours": "Usually 8:30–19:00. Closed Sundays and religious holidays.",
+          "tickets": "No ticket is needed. Do not plan this stop on a Sunday.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/kapalicarsi",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-galata-tower": {
+          "hours": "Usually daily from 8:30. Closing time changes. Confirm the ticket-office closing time before you go.",
+          "tickets": "A ticket is required for foreign visitors. Under-18s visit with a parent.",
+          "time": "Allow 45–60 minutes, including the queue.",
+          "url": "https://muze.gov.tr/",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-rustem-pasha-mosque": {
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
+          "tickets": "Entry is free. Dress modestly. The tiled porch is the reason to come.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://visit.istanbul/rustem-pasha-mosque",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-chora-church": {
+          "hours": "Kariye is a mosque. Confirm the day’s visiting rules and ticket on site.",
+          "tickets": "Confirm the day’s visiting rules on site before you go. Dress modestly.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/kariye-camii",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-theodosian-walls": {
+          "hours": "The surviving walls can be walked beside or, in places, along the top.",
+          "tickets": "No ticket is listed for walking the walls. Wear shoes for uneven stone.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://goturkiye.com/istanbul/istanbul-city-walls",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-fener-and-balat": {
+          "hours": "Fener and Balat are neighbourhood streets, open throughout the day. Churches and synagogues keep their own hours.",
+          "tickets": "No ticket is needed for the streets.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://goturkiye.com/istanbul/fener-and-balat-neighbourhoods",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-dolmabahce-palace": {
+          "hours": "Usually 9:00–17:30. Ticket office 9:00–17:00. Closed Mondays, New Year’s Day, and the first days of the religious feasts.",
+          "tickets": "A ticket is required. The visit is by timed palace route. Do not come on a Monday.",
+          "time": "Allow 90 minutes to 2 hours.",
+          "url": "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-pera-museum": {
+          "hours": "Tuesday to Saturday 10:00–19:00, Friday until 22:00. Sunday 12:00–18:00. Closed Mondays, 1 January, and the first days of the religious feasts.",
+          "tickets": "A ticket is required. Friday evening from 18:00 to 22:00 is free. Do not come on a Monday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.peramuzesi.org.tr/ziyaret",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-spice-bazaar": {
+          "hours": "The bazaar receives visitors every day. Confirm the day’s hours on site.",
+          "tickets": "No ticket is needed. Confirm the day’s hours on site.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/misir-carsisi",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-new-mosque": {
+          "hours": "An active mosque. Visitor access pauses around prayer. Confirm the visiting window on site.",
+          "tickets": "Entry is free. Dress modestly.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/yeni-cami-1",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-turkish-and-islamic-arts-museum": {
+          "hours": "Usually daily 9:00–18:30 in the winter museum schedule.",
+          "tickets": "A ticket is required for foreign visitors.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://muze.gov.tr/",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-rumeli-fortress": {
+          "hours": "Usually 9:00–17:00 in winter. Closed Mondays.",
+          "tickets": "A ticket is required. Do not come on a Monday. The walls are steep.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://muze.gov.tr/",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-ortakoy-mosque": {
+          "hours": "An active mosque on the Bosphorus. Visitor access pauses around prayer. Confirm the visiting window on site.",
+          "tickets": "Entry is free. Dress modestly. The square outside is public.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/yeni-cami-1",
+          "reviewed": "2026-12-29"
+        },
+        "istanbul-maidens-tower": {
+          "hours": "Usually daily 9:00–18:00 in winter. The ticket office may close earlier. Boats depend on weather.",
+          "tickets": "A ticket is required. Official pages list different fees, so confirm when you buy. Boats leave from Salacak and Karaköy.",
+          "time": "Allow 60–75 minutes, including the boat.",
+          "url": "https://muze.gov.tr/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "istanbul-hagia-sophia>istanbul-blue-mosque": "About 6–8 minutes on foot across the square to the Blue Mosque.",
+        "istanbul-blue-mosque>istanbul-basilica-cistern": "About 6–8 minutes on foot to the Basilica Cistern.",
+        "istanbul-topkapi-palace>istanbul-istanbul-archaeological-museums": "About 5 minutes on foot; the museums are beside the palace grounds.",
+        "istanbul-istanbul-archaeological-museums>istanbul-hippodrome-of-constantinople": "About 12–15 minutes on foot down to the Hippodrome.",
+        "istanbul-suleymaniye-mosque>istanbul-grand-bazaar": "About 12–15 minutes on foot down to the Grand Bazaar.",
+        "istanbul-grand-bazaar>istanbul-galata-tower": "About 25–30 minutes on foot across the Galata Bridge, or take the tram.",
+        "istanbul-grand-bazaar>istanbul-rustem-pasha-mosque": "About 10–12 minutes on foot down toward the Spice Bazaar.",
+        "istanbul-chora-church>istanbul-theodosian-walls": "About 15–20 minutes on foot west to the walls.",
+        "istanbul-theodosian-walls>istanbul-fener-and-balat": "About 25–30 minutes on foot downhill toward Fener, or take a bus.",
+        "istanbul-galata-tower>istanbul-dolmabahce-palace": "Take a tram or taxi along the Bosphorus, about 20–30 minutes.",
+        "istanbul-dolmabahce-palace>istanbul-pera-museum": "Take a taxi or walk back toward Beyoğlu, about 25–35 minutes.",
+        "istanbul-spice-bazaar>istanbul-new-mosque": "About 3–4 minutes on foot; the mosque is beside the bazaar.",
+        "istanbul-new-mosque>istanbul-turkish-and-islamic-arts-museum": "About 20–25 minutes on foot up to the Hippodrome, or take the tram.",
+        "istanbul-rumeli-fortress>istanbul-ortakoy-mosque": "Take a bus or taxi south along the Bosphorus, about 20–30 minutes.",
+        "istanbul-ortakoy-mosque>istanbul-maidens-tower": "Take a ferry or taxi toward Üsküdar or the tower boat, about 25–40 minutes."
+      }
+    },
+    "new-york-city": {
+      "stops": {
+        "new-york-city-statue-of-liberty": {
+          "hours": "The island is usually daily 9:00–16:30. Closed Thanksgiving and Christmas. Ferries run daily except those holidays.",
+          "tickets": "A ferry ticket is required. Buy only from Statue City Cruises. Arrive 30 minutes before the ticket time for security. Pedestal and crown tickets are limited and extra.",
+          "time": "Allow 3 to 4 hours for the ferry and the island.",
+          "url": "https://www.nps.gov/stli/planyourvisit/index.htm",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-brooklyn-bridge": {
+          "hours": "The promenade is open at all times. The walkway may be narrowed for works.",
+          "tickets": "No ticket is needed. Stay on the pedestrian path.",
+          "time": "Allow 40–50 minutes to walk the bridge.",
+          "url": "https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-hall": {
+          "hours": "City Hall tours are by reservation. Group tours are usually Tuesdays; individual tours Wednesdays and Thursdays.",
+          "tickets": "Tours are free and must be reserved. Bring photo ID. Arrive on time. If you do not have a tour, the exterior can be seen from the park.",
+          "time": "Allow 20 minutes for the exterior, or about 60 minutes for a booked tour.",
+          "url": "https://www.nyc.gov/site/designcommission/tours-events/city-hall-tours/city-hall.page",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-grand-central-terminal": {
+          "hours": "Usually daily 5:15–2:00. Shops keep their own hours.",
+          "tickets": "No ticket is needed for the terminal.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.grandcentralterminal.com/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-nypl-schwarzman": {
+          "hours": "Hours vary by day, often 10:00–18:00 or later. Closed on some holidays, including 1 January. Last entry 15 minutes before closing.",
+          "tickets": "Entry is free. The Rose Main Reading Room has a short morning visiting window. Check the day’s hours on the library site.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.nypl.org/locations/schwarzman",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-empire-state-building": {
+          "hours": "Open 365 days. Hours run from morning into the night and change around holidays.",
+          "tickets": "A timed ticket is required. Book on the official site. Mornings and evenings are usually quieter than midday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.esbnyc.com/visit/hours-of-operation",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-metropolitan-museum-of-art": {
+          "hours": "Usually 10:00–17:00. Closed Wednesdays, Thanksgiving, 25 December, 1 January, and the first Monday in May.",
+          "tickets": "A ticket is required for out-of-state visitors. New York residents pay what they wish. Do not come on a Wednesday. Some galleries close for renovation.",
+          "time": "Allow 2 to 3 hours.",
+          "url": "https://www.metmuseum.org/plan-your-visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-central-park": {
+          "hours": "Usually daily 6:00–1:00.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 45–60 minutes for Bethesda Terrace and Bow Bridge.",
+          "url": "https://www.centralparknyc.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-frick-collection": {
+          "hours": "Usually 10:30–17:30. Closed Tuesdays. Last tickets one hour before closing.",
+          "tickets": "A timed ticket is recommended. Visitors must be 10 or older. Do not come on a Tuesday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.frick.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-trinity-church": {
+          "hours": "Usually daily 8:30–16:00. Security check at the door.",
+          "tickets": "No ticket is needed for an ordinary visit. Services keep their own times.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://trinitychurchnyc.org/visit-history/places/trinity-church",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-federal-hall": {
+          "hours": "Usually Wednesday to Sunday 10:00–16:00. Closed Mondays and Tuesdays, and on Thanksgiving, Christmas, and New Year’s Day.",
+          "tickets": "Entry is free. The exterior and the Washington statue can be seen when the interior is closed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.nps.gov/feha/planyourvisit/index.htm",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-woolworth-building": {
+          "hours": "Treat this as an exterior stop unless a tour is offered that day.",
+          "tickets": "Treat this as an exterior stop unless a tour is officially offered. Do not assume the lobby is open to visitors.",
+          "time": "Allow 15–20 minutes for the exterior.",
+          "url": "https://www.nyc.gov/",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-morgan-library": {
+          "hours": "Tuesday to Thursday and Saturday to Sunday 10:30–17:00. Friday 10:30–20:00. Closed Mondays, Thanksgiving, Christmas, and New Year’s Day.",
+          "tickets": "A ticket is required. Friday 17:00–20:00 is free with a reservation. Do not come on a Monday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.themorgan.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-st-patricks-cathedral": {
+          "hours": "Usually daily 6:45–20:45.",
+          "tickets": "No ticket is needed for an ordinary visit. Men remove hats. No food inside.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.saintpatrickscathedral.org/faqs",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-rockefeller-center": {
+          "hours": "The plaza is public. Top of the Rock is usually daily 8:00 to midnight, last entry 23:10.",
+          "tickets": "No ticket is needed for the plaza. The observation deck is ticketed; book ahead.",
+          "time": "Allow 30–40 minutes for the plaza, longer for the deck.",
+          "url": "https://www.rockefellercenter.com/",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-chrysler-building": {
+          "hours": "Treat this as an exterior stop unless a tour is offered that day.",
+          "tickets": "Treat this as an exterior stop unless the lobby is officially open that day.",
+          "time": "Allow 15–20 minutes for the exterior.",
+          "url": "https://www.grandcentralterminal.com/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-james-a-farley-building": {
+          "hours": "Moynihan Train Hall is usually daily 5:00–1:00. Closed 1:00–5:00.",
+          "tickets": "No ticket is needed to walk the hall.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://moynihantrainhall.nyc/about/faq/",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-guggenheim-museum": {
+          "hours": "Usually daily 10:30–17:30. Holiday weeks can run longer hours. Last tickets about 15 minutes before closing.",
+          "tickets": "A ticket is required. Reserve ahead. Some evenings are pay-what-you-wish.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.guggenheim.org/plan-your-visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-american-museum-of-natural-history": {
+          "hours": "Usually daily 10:00–17:30. Closed Thanksgiving and Christmas. Holiday weeks can run longer hours.",
+          "tickets": "A ticket is required for out-of-state visitors. New York residents pay what they wish for general admission.",
+          "time": "Allow 2 hours.",
+          "url": "https://www.amnh.org/plan-your-visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-st-john-the-divine": {
+          "hours": "Usually Monday to Saturday 9:30–17:00 and Sunday 12:00–17:00.",
+          "tickets": "Entry is free; a donation is suggested. A highlights tour is offered at posted times.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.stjohndivine.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "new-york-city-met-cloisters": {
+          "hours": "Usually 10:00–16:30 or 17:00. Closed Wednesdays, Thanksgiving, 25 December, and 1 January.",
+          "tickets": "A ticket is required. One Met ticket covers the Fifth Avenue building and the Cloisters on the same day. Do not come on a Wednesday.",
+          "time": "Allow 90 minutes, plus travel.",
+          "url": "https://www.metmuseum.org/plan-your-visit/met-cloisters",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "new-york-city-statue-of-liberty>new-york-city-brooklyn-bridge": "Return by ferry to Battery Park, then take the subway or walk toward the Brooklyn Bridge. Allow about 45–60 minutes.",
+        "new-york-city-brooklyn-bridge>new-york-city-hall": "About 15–20 minutes on foot from the Manhattan end of the bridge to City Hall.",
+        "new-york-city-grand-central-terminal>new-york-city-nypl-schwarzman": "About 8–10 minutes on foot west to the library.",
+        "new-york-city-nypl-schwarzman>new-york-city-empire-state-building": "About 10–12 minutes on foot south to the Empire State Building.",
+        "new-york-city-metropolitan-museum-of-art>new-york-city-central-park": "About 10–15 minutes on foot into the park toward Bethesda Terrace.",
+        "new-york-city-central-park>new-york-city-frick-collection": "About 8–10 minutes on foot east to the Frick.",
+        "new-york-city-statue-of-liberty>new-york-city-trinity-church": "Return by ferry, then walk or take the subway to Trinity Church. Allow about 40–50 minutes.",
+        "new-york-city-trinity-church>new-york-city-federal-hall": "About 5 minutes on foot to Federal Hall.",
+        "new-york-city-hall>new-york-city-woolworth-building": "About 4–5 minutes on foot to the Woolworth Building.",
+        "new-york-city-nypl-schwarzman>new-york-city-morgan-library": "About 8–10 minutes on foot to the Morgan.",
+        "new-york-city-st-patricks-cathedral>new-york-city-rockefeller-center": "About 4–5 minutes on foot to Rockefeller Center.",
+        "new-york-city-rockefeller-center>new-york-city-chrysler-building": "About 12–15 minutes on foot to the Chrysler Building.",
+        "new-york-city-federal-hall>new-york-city-woolworth-building": "About 10–12 minutes on foot north to the Woolworth Building.",
+        "new-york-city-grand-central-terminal>new-york-city-chrysler-building": "About 4–5 minutes on foot to the Chrysler Building.",
+        "new-york-city-chrysler-building>new-york-city-nypl-schwarzman": "About 10–12 minutes on foot west to the library.",
+        "new-york-city-morgan-library>new-york-city-empire-state-building": "About 6–8 minutes on foot to the Empire State Building.",
+        "new-york-city-empire-state-building>new-york-city-james-a-farley-building": "About 15–18 minutes on foot west to Moynihan Train Hall.",
+        "new-york-city-rockefeller-center>new-york-city-frick-collection": "About 20–25 minutes on foot north, or take the subway.",
+        "new-york-city-central-park>new-york-city-guggenheim-museum": "About 15–20 minutes on foot to the Guggenheim.",
+        "new-york-city-american-museum-of-natural-history>new-york-city-st-john-the-divine": "About 25–30 minutes on foot north, or take the subway.",
+        "new-york-city-st-john-the-divine>new-york-city-met-cloisters": "Take the subway toward Fort Tryon Park, about 30–40 minutes."
+      }
+    },
+    "venice": {
+      "stops": {
+        "venice-piazza-san-marco": {
+          "hours": "Piazza San Marco is a public square, open throughout the day. High water can cover the pavement.",
+          "tickets": "No ticket is needed for the square. The basilica and palace are separate visits.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://www.basilicasanmarco.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-san-marco": {
+          "hours": "Tourist entry is by timed slot. The 10:00–10:30 slot is held for worship. Sunday and feast-day liturgies can suspend tourist access. Prayer access is usually daily 7:30–19:30.",
+          "tickets": "A timed ticket is required for the tourist visit. Book on the basilica ticket site. A basilica ticket also covers some other churches, including Torcello, within six months. Named tickets, limited per account.",
+          "time": "Allow 30–40 minutes. The basilica visit itself is short.",
+          "url": "https://www.basilicasanmarco.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-doges": {
+          "hours": "Winter, 1 November to 31 March: 9:00–18:00, last entry 17:00. Summer hours run later. Holiday hours change.",
+          "tickets": "A ticket is required. The St Mark’s Square ticket covers the palace and the Correr museums. Untimed tickets enter the palace from 12:00.",
+          "time": "Allow 90 minutes.",
+          "url": "https://palazzoducale.visitmuve.it/informazioni-pratiche/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-academia": {
+          "hours": "Tuesday to Sunday 9:00–19:00. Ticket sales until 18:00. Closed Mondays.",
+          "tickets": "A ticket is required. Book online. The first Sunday of the month is free and cannot be booked. Do not come on a Monday.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.gallerieaccademia.it/visita/orari-e-biglietti/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-frari": {
+          "hours": "Winter, 1 November to Easter: Monday to Saturday 9:00–18:00, Sunday and holidays 13:00–18:00. Last entry 30 minutes before closing. Closed Christmas, Easter, and Ferragosto.",
+          "tickets": "A ticket is required. Buy at the desk. The Frari does not accept the Chorus Pass.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.basilicadeifrari.it/orari-delle-visite/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-scuola-rocco": {
+          "hours": "Usually daily 9:30–17:30. Ticket office closes 17:00. Closed 1 January, Easter, and Christmas.",
+          "tickets": "A ticket is required. Tickets are sold on site, not online.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.scuolagrandesanrocco.org/informazioni/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-salute": {
+          "hours": "Winter basilica, 1 November to 31 March: 9:30–12:30 and 15:00–17:30. The main rotunda is free. The sacristy keeps shorter hours.",
+          "tickets": "The basilica is free. The sacristy and cupola are ticketed. A St Mark’s ticket covers the sacristy.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://basilicasalutevenezia.it/orari-e-visite-turistiche/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-san-giorgio": {
+          "hours": "The basilica is usually daily 9:00–18:00. The campanile is temporarily closed for maintenance.",
+          "tickets": "Entry to the basilica is free. Take vaporetto line 2 to San Giorgio.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.abbaziasangiorgio.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-zattere": {
+          "hours": "The Zattere is a public waterfront, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.comune.venezia.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-rialto": {
+          "hours": "The Rialto Bridge is a public bridge, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.comune.venezia.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-ca-doro": {
+          "hours": "The gallery is closed for restoration. The national museums page says reopening is planned for spring 2027.",
+          "tickets": "Do not plan an interior visit. The Gothic façade can still be seen from the Grand Canal.",
+          "time": "Allow 15–20 minutes for the exterior.",
+          "url": "https://museiveneto.cultura.gov.it/musei/galleria-giorgio-franchetti-alla-ca-doro/sede",
+          "reviewed": "2026-12-29"
+        },
+        "venice-miracoli": {
+          "hours": "Chorus church visits are usually Monday to Saturday 10:30–17:00. Closed Sundays and major holidays.",
+          "tickets": "Church access is free. Confirm the day’s hours, because some Chorus churches close without much notice.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://chorusvenezia.org/visita/chiesa-di-santa-maria-dei-miracoli/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-santi-giovanni": {
+          "hours": "Tourist visits Monday to Saturday 9:00–17:45. Sunday and holidays 12:00–17:45.",
+          "tickets": "A small offering is requested. Come on a weekday morning if you can.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://santigiovanniepaolo.it/orari-e-celebrazioni/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-peggy": {
+          "hours": "Usually daily 10:00–18:00. Last entry 17:00. Closed Tuesdays and 25 December.",
+          "tickets": "A ticket is required. An online time slot is advised. Do not come on a Tuesday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.guggenheim-venice.it/en/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-arsenal": {
+          "hours": "The Arsenal walls can be seen from the surrounding streets. Interior access is limited and not a regular museum visit.",
+          "tickets": "No ticket is needed to walk the exterior.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.comune.venezia.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-jewish-ghetto": {
+          "hours": "The Ghetto streets are public. The Jewish Museum keeps its own hours.",
+          "tickets": "No ticket is needed for the streets. Confirm museum hours before you plan an interior visit.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.museoebraicovenezia.it/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-torcello": {
+          "hours": "From November to the end of February the basilica is usually 10:00–17:00, last entry 16:30. Closed 25 December and 1 January.",
+          "tickets": "A ticket is required. A St Mark’s ticket covers the basilica. Take ACTV line 12 and check the return boat.",
+          "time": "Allow 60–75 minutes, plus the boat.",
+          "url": "https://www.patriarcatovenezia.it/basilica-di-santa-maria-assunta-di-torcello/",
+          "reviewed": "2026-12-29"
+        },
+        "venice-murano": {
+          "hours": "Murano is a public island. Workshops keep their own hours. Vaporetto line 12 and other lines serve the island.",
+          "tickets": "No ticket is needed to walk the island. Validate your vaporetto ticket before boarding.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://actv.avmspa.it/it/content/orari-servizio-di-navigazione-0",
+          "reviewed": "2026-12-29"
+        },
+        "venice-burano": {
+          "hours": "Burano is a public island. ACTV line 12 serves it from Fondamente Nove.",
+          "tickets": "No ticket is needed to walk the island. Check the last boat back.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://actv.avmspa.it/it/content/orari-servizio-di-navigazione-0",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "venice-piazza-san-marco>venice-san-marco": "About 2 minutes on foot; the basilica is on the square.",
+        "venice-san-marco>venice-doges": "About 2 minutes on foot; the palace is beside the basilica.",
+        "venice-academia>venice-frari": "About 12–15 minutes on foot to the Frari.",
+        "venice-frari>venice-scuola-rocco": "About 2 minutes on foot; the Scuola is next to the Frari.",
+        "venice-salute>venice-san-giorgio": "Take vaporetto line 2 across the basin, about 10–15 minutes.",
+        "venice-san-giorgio>venice-zattere": "Take the vaporetto back toward the Zattere, about 15–20 minutes.",
+        "venice-rialto>venice-ca-doro": "About 8–10 minutes on foot along the canal to Ca’ d’Oro.",
+        "venice-ca-doro>venice-miracoli": "About 8–10 minutes on foot to Santa Maria dei Miracoli.",
+        "venice-scuola-rocco>venice-santi-giovanni": "About 20–25 minutes on foot to Santi Giovanni e Paolo.",
+        "venice-academia>venice-peggy": "About 5–6 minutes on foot to the Peggy Guggenheim Collection.",
+        "venice-peggy>venice-salute": "About 5–6 minutes on foot to the Salute.",
+        "venice-zattere>venice-arsenal": "About 30–35 minutes on foot, or take a vaporetto toward the Arsenale.",
+        "venice-arsenal>venice-san-giorgio": "Take a vaporetto across to San Giorgio, about 15–20 minutes.",
+        "venice-zattere>venice-salute": "About 10–12 minutes on foot to the Salute.",
+        "venice-jewish-ghetto>venice-santi-giovanni": "About 20–25 minutes on foot to Santi Giovanni e Paolo.",
+        "venice-santi-giovanni>venice-arsenal": "About 15–18 minutes on foot to the Arsenal.",
+        "venice-torcello>venice-murano": "Take ACTV line 12 back toward Murano. Allow about 30–45 minutes including the wait.",
+        "venice-murano>venice-burano": "Take ACTV line 12 from Murano to Burano, about 30–40 minutes."
+      }
+    },
+    "edinburgh": {
+      "stops": {
+        "edinburgh-edinburgh-castle": {
+          "hours": "From 2 January to 31 March, usually 9:30–17:00, last entry 16:00. On 1 January the castle opens at 11:00. Closed 25–26 December. Confirm the day’s hours.",
+          "tickets": "A timed ticket is strongly advised. Book on the castle site. If online tickets are sold out, door tickets may not be available. Allow at least 2 hours.",
+          "time": "Allow 2 hours.",
+          "url": "https://www.edinburghcastle.scot/plan-your-visit/opening-times/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-st-giles-cathedral": {
+          "hours": "Hours vary by day. Last admission is one hour before closing. Confirm the day’s hours on the cathedral site.",
+          "tickets": "Visitors who are not Scotland residents need a ticket. Book for fast-track entry. Under-16s enter free with an adult.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.stgilescathedral.org.uk/visit-us",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-palace-of-holyroodhouse": {
+          "hours": "Usually Thursday to Monday. Winter hours are often 9:30–16:30, last admission 15:15. Closed around Christmas. Extra opening days are listed on the Royal Collection calendar.",
+          "tickets": "A ticket is required. Book ahead. Leave cameras unused in the State Apartments.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.rct.uk/visit/palace-of-holyroodhouse",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-gladstones-land": {
+          "hours": "The house is open daily 10:00–15:00 from 24 December to 7 January. From 8 January until late December the house is closed. Check the property page before you go.",
+          "tickets": "A ticket is required. Self-guided visits end before the last guided tour.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.nts.org.uk/visit/places/gladstones-land/planning-your-visit",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-grassmarket": {
+          "hours": "The Grassmarket is a public street, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–30 minutes.",
+          "url": "https://www.edinburgh.gov.uk/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-greyfriars-kirkyard": {
+          "hours": "The kirkyard is open 24 hours. The kirk itself keeps seasonal visiting hours.",
+          "tickets": "No ticket is needed for the kirkyard.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://greyfriarskirk.com/visit/kirkyard/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-scott-monument": {
+          "hours": "From October to March, usually 10:00–16:00.",
+          "tickets": "A ticket is required to climb. Buy from the city museums service.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://cultureedinburgh.com/scott-monument",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-calton-hill": {
+          "hours": "Calton Hill is public open space. The Nelson Monument is a separate paid climb.",
+          "tickets": "No ticket is needed for the hill.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.edinburgh.gov.uk/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-charlotte-square": {
+          "hours": "The square’s streets are public. The central garden is a separate enclosed space.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.edinburgh.gov.uk/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-scottish-national-gallery": {
+          "hours": "Usually daily 10:00–17:00. Closed 25–26 December. Last admission 16:45.",
+          "tickets": "The collection is free. Some exhibitions charge.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.nationalgalleries.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-scottish-national-portrait-gallery": {
+          "hours": "Usually daily 10:00–17:00. Closed 25–26 December. Last admission 16:45.",
+          "tickets": "The collection is free. Some exhibitions charge.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.nationalgalleries.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-scottish-national-gallery-of-modern-art": {
+          "hours": "Usually daily 10:00–17:00. Closed 25–26 December. The top floor of Modern One has been closed; confirm before you go.",
+          "tickets": "The collection is free. Some exhibitions charge.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.nationalgalleries.org/visit/modern-one",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-writers-museum": {
+          "hours": "Usually daily 10:00–17:00. Last entry 16:30.",
+          "tickets": "Entry is free.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.edinburghmuseums.org.uk/venue/writers-museum",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-dean-village": {
+          "hours": "Dean Village is a public neighbourhood, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.edinburgh.gov.uk/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-royal-botanic-garden": {
+          "hours": "In January the garden is open daily 10:00–16:00. Closed 25 December and 1 January.",
+          "tickets": "The garden is free. The Palm Houses are ticketed and close earlier than the garden.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.rbge.org.uk/visit/royal-botanic-garden-edinburgh/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-arthurs-seat": {
+          "hours": "Holyrood Park is open 24 hours. The Radical Road has been closed for rockfall.",
+          "tickets": "No ticket is needed. Wear shoes for the climb.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.historicenvironment.scot/visit/all/holyrood-park/plan-your-visit/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-leith-shore": {
+          "hours": "The Shore is a public waterfront, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.edinburgh.gov.uk/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-royal-yacht-britannia": {
+          "hours": "From January to March, first entry 10:00, last entry 15:00, close 17:00. Closed 25 December and 1 January.",
+          "tickets": "A ticket is required. Book online. Allow about 2 hours.",
+          "time": "Allow about 2 hours.",
+          "url": "https://www.royalyachtbritannia.co.uk/visit/opening-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-craigmillar-castle": {
+          "hours": "From October to March, usually daily 10:00–16:00. Last entry 45 minutes before closing in winter. Closed around Christmas and New Year.",
+          "tickets": "A ticket is required. Book on Historic Environment Scotland.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.historicenvironment.scot/visit/all/craigmillar-castle/plan-your-visit/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-rosslyn-chapel": {
+          "hours": "Monday to Saturday 9:00–17:00. Sunday 12:00–17:00. Closed 24–25 December and 1 January.",
+          "tickets": "A timed ticket is required. Book ahead. No photography inside.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://www.rosslynchapel.com/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "edinburgh-national-museum-of-scotland": {
+          "hours": "Usually daily 10:00–17:00. Closed 25 December. Holiday hours can be shorter.",
+          "tickets": "The galleries are free. Some exhibitions charge.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.nms.ac.uk/national-museum-of-scotland/plan-your-visit",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "edinburgh-edinburgh-castle>edinburgh-st-giles-cathedral": "About 8–10 minutes on foot down the Royal Mile to St Giles’.",
+        "edinburgh-st-giles-cathedral>edinburgh-palace-of-holyroodhouse": "About 15–20 minutes on foot down the Royal Mile to Holyrood.",
+        "edinburgh-gladstones-land>edinburgh-grassmarket": "About 5–6 minutes on foot down to the Grassmarket.",
+        "edinburgh-grassmarket>edinburgh-greyfriars-kirkyard": "About 4–5 minutes on foot to Greyfriars Kirkyard.",
+        "edinburgh-scott-monument>edinburgh-calton-hill": "About 12–15 minutes on foot to Calton Hill.",
+        "edinburgh-calton-hill>edinburgh-charlotte-square": "About 20–25 minutes on foot west to Charlotte Square.",
+        "edinburgh-scottish-national-gallery>edinburgh-scottish-national-portrait-gallery": "About 8–10 minutes on foot to the Portrait Gallery.",
+        "edinburgh-scottish-national-portrait-gallery>edinburgh-scottish-national-gallery-of-modern-art": "Take a bus or walk west, about 30–40 minutes on foot.",
+        "edinburgh-writers-museum>edinburgh-dean-village": "About 20–25 minutes on foot to Dean Village.",
+        "edinburgh-dean-village>edinburgh-royal-botanic-garden": "About 20–25 minutes on foot north to the Botanics.",
+        "edinburgh-arthurs-seat>edinburgh-leith-shore": "Take a bus or taxi toward Leith, about 20–30 minutes.",
+        "edinburgh-leith-shore>edinburgh-royal-yacht-britannia": "About 12–15 minutes on foot to the Britannia.",
+        "edinburgh-craigmillar-castle>edinburgh-rosslyn-chapel": "Take a bus or taxi, about 25–35 minutes.",
+        "edinburgh-rosslyn-chapel>edinburgh-national-museum-of-scotland": "Take a bus back to the centre, about 30–40 minutes."
+      }
+    },
+    "jerusalem": {
+      "stops": {
+        "jerusalem-western-wall": {
+          "hours": "The prayer plaza is open 24 hours, every day.",
+          "tickets": "Entry is free. Dress modestly. Security screening is at the plaza entrances. On ceremony evenings the plaza can be crowded.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://thekotel.org/en/visitor-information/directions/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-dome-of-the-rock": {
+          "hours": "Non-Muslim visitor hours are posted at the site and change. Confirm the day’s access before you go.",
+          "tickets": "Confirm the day’s access before you go. Dress modestly. Do not plan this visit without checking the current entry rules.",
+          "time": "Allow 40–50 minutes if access is open.",
+          "url": "https://whc.unesco.org/en/list/148/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-al-aqsa-mosque": {
+          "hours": "Non-Muslim visitor hours are posted at the site and change. Visitors are generally not admitted inside the mosque.",
+          "tickets": "Confirm the day’s access before you go. Dress modestly.",
+          "time": "Allow 20–30 minutes from the plaza if the compound is open.",
+          "url": "https://whc.unesco.org/en/list/148/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-church-of-the-holy-sepulchre": {
+          "hours": "Winter, October to March: usually 4:00–19:00 daily. Summer hours run later. Christmas Day opens later.",
+          "tickets": "Entry is free. Come early if you want a quieter look at the Edicule. A daily procession is held in the afternoon in winter.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-via-dolorosa": {
+          "hours": "The Via Dolorosa is a public street through the Old City markets. Friday afternoon has a Catholic procession in winter.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://israel.travel/church-of-the-holy-sepulchre/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-church-of-st-anne": {
+          "hours": "Monday to Saturday 8:00–12:00 and 14:00–16:00. Closed Sundays.",
+          "tickets": "A small ticket is listed. Daily liturgy is free. Do not come on a Sunday.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://ste-anne-jerusalem.org/en/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-mount-of-olives": {
+          "hours": "The viewpoint is a public hillside. Individual churches keep their own hours.",
+          "tickets": "No ticket is needed for the viewpoint.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://israel.travel/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-garden-of-gethsemane": {
+          "hours": "The sanctuary is usually 8:00–17:00 in winter. The grotto keeps a midday pause.",
+          "tickets": "Entry is free. Keep quiet in the church.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-church-of-mary-magdalene": {
+          "hours": "Listed visiting hours are Tuesday, Thursday, and Saturday 10:00–12:00. Confirm before you go.",
+          "tickets": "Entry is free during the open window. Do not plan this stop outside those hours.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-tower-of-david": {
+          "hours": "Sunday 12:00–17:00. Monday, Wednesday, and Thursday 9:00–17:00. Tuesday 9:00–20:00. Friday and Saturday 9:00–15:00. Last entry one hour before closing.",
+          "tickets": "A ticket is required. The ticket includes the Phasael viewpoint.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://www.tod.org.il/en/faqs/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-armenian-quarter-st-james": {
+          "hours": "Access to the cathedral is tied to services. Listed windows include early morning and mid-afternoon. Confirm on the day.",
+          "tickets": "Entry is free during the open window. Dress modestly. The quarter streets are public.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-the-cardo": {
+          "hours": "The Cardo and the Jewish Quarter streets are public.",
+          "tickets": "No ticket is needed for the street and the excavated Cardo walk.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://whc.unesco.org/en/list/148/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-jaffa-gate": {
+          "hours": "Jaffa Gate is a public gate, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 15–20 minutes.",
+          "url": "https://israel.travel/the-gates-of-jerusalem/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-damascus-gate": {
+          "hours": "Damascus Gate is a public gate, open throughout the day. The market inside is busiest in daytime.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://israel.travel/the-gates-of-jerusalem/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-muristan-and-old-city-markets": {
+          "hours": "The Muristan and the market streets are public. Shops keep their own hours.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://israel.travel/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-israel-museum": {
+          "hours": "Sunday closed. Monday, Wednesday, and Thursday 10:00–16:00. Tuesday 16:00–20:00. Friday 10:00–14:00. Saturday 10:00–16:00.",
+          "tickets": "A ticket is required. Do not come on a Sunday. The Shrine of the Book is on the same campus.",
+          "time": "Allow 2 hours.",
+          "url": "https://www.imj.org.il/en/content/visitor-information",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-shrine-of-the-book": {
+          "hours": "The Shrine of the Book follows Israel Museum hours. Closed Sundays.",
+          "tickets": "Included with the Israel Museum ticket. Do not come on a Sunday.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.imj.org.il/en/content/visitor-information",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-rockefeller-museum": {
+          "hours": "The Israel Museum lists the Rockefeller Archaeological Museum as temporarily closed to visitors. Reserved guided tours have been offered separately.",
+          "tickets": "Do not plan a walk-in visit. Check the Tower of David and Israel Museum notices before you go.",
+          "time": "Allow 20 minutes if you only see the exterior.",
+          "url": "https://www.imj.org.il/en/content/visitor-information",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-dormition-abbey": {
+          "hours": "Monday to Saturday 9:00–17:00. Sunday 11:30–17:00. Holiday exceptions are posted.",
+          "tickets": "Entry is free. Dress modestly.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://dormitio.net/oeffnungszeiten/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-the-cenacle": {
+          "hours": "Usually 8:00–18:00. Closed on Yom Kippur.",
+          "tickets": "Entry is free. Confirm the day’s hours, because the room is administered separately from the abbey.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        },
+        "jerusalem-ein-kerem": {
+          "hours": "The Church of the Visitation is usually open morning and afternoon, with a midday pause. Winter afternoon closing is earlier. Closed on Yom Kippur.",
+          "tickets": "Entry is free. This is a trip out of the Old City.",
+          "time": "Allow 45–60 minutes, plus travel.",
+          "url": "https://www.cicts.org/our-services/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "jerusalem-western-wall>jerusalem-dome-of-the-rock": "About 5–8 minutes on foot to the Temple Mount entrance. Access depends on the day’s visitor hours.",
+        "jerusalem-dome-of-the-rock>jerusalem-al-aqsa-mosque": "About 3–5 minutes on foot across the compound.",
+        "jerusalem-church-of-the-holy-sepulchre>jerusalem-via-dolorosa": "About 6–8 minutes on foot to the start of the Via Dolorosa.",
+        "jerusalem-via-dolorosa>jerusalem-church-of-st-anne": "About 6–8 minutes on foot to St Anne’s, near the Lions’ Gate.",
+        "jerusalem-mount-of-olives>jerusalem-garden-of-gethsemane": "About 10–15 minutes on foot downhill to Gethsemane.",
+        "jerusalem-garden-of-gethsemane>jerusalem-church-of-mary-magdalene": "About 3–4 minutes on foot; the church is on the same slope.",
+        "jerusalem-tower-of-david>jerusalem-armenian-quarter-st-james": "About 5–6 minutes on foot into the Armenian Quarter.",
+        "jerusalem-armenian-quarter-st-james>jerusalem-the-cardo": "About 5–6 minutes on foot to the Cardo.",
+        "jerusalem-jaffa-gate>jerusalem-damascus-gate": "About 15–20 minutes on foot along the walls or through the markets.",
+        "jerusalem-damascus-gate>jerusalem-muristan-and-old-city-markets": "About 8–10 minutes on foot south to the Muristan.",
+        "jerusalem-israel-museum>jerusalem-shrine-of-the-book": "About 3–4 minutes on foot; the shrine is on the museum campus.",
+        "jerusalem-shrine-of-the-book>jerusalem-rockefeller-museum": "Take a bus or taxi toward the Old City, about 20–30 minutes.",
+        "jerusalem-dormition-abbey>jerusalem-the-cenacle": "About 2 minutes on foot; the Cenacle is beside the abbey.",
+        "jerusalem-the-cenacle>jerusalem-ein-kerem": "Take a bus or taxi to Ein Kerem, about 25–35 minutes."
+      }
+    },
+    "boston": {
+      "stops": {
+        "location-boston-boston-common": {
+          "hours": "Boston Common is a public park. City rules close parks from 11:30 p.m. to 6:00 a.m., except for walking through.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.boston.gov/parks/boston-common",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-massachusetts-state-house": {
+          "hours": "The building is open weekdays, roughly 9:00–17:00. Closed weekends and holidays. Free tours run weekdays from about 10:00 to 15:30.",
+          "tickets": "Tours are free. Self-guided visits for small groups start at the Doric Hall desk. Security screening is required.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.sec.state.ma.us/divisions/state-house-tours/schedule-tour.htm",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-beacon-hill-acorn-street": {
+          "hours": "Beacon Hill streets are public and open throughout the day.",
+          "tickets": "No ticket is needed. Acorn Street is residential; keep voices low.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.boston.gov/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-old-south-meeting-house": {
+          "hours": "Usually daily 10:00–17:00 unless otherwise noted.",
+          "tickets": "A ticket is required. One ticket covers Old South Meeting House and the Old State House.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://revolutionaryspaces.org/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-old-state-house": {
+          "hours": "Usually daily 10:00–17:00 unless otherwise noted.",
+          "tickets": "A ticket is required. The same ticket covers Old South Meeting House.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://revolutionaryspaces.org/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-faneuil-hall": {
+          "hours": "Confirm the day’s hours on the National Park Service page. The Great Hall can close for city events.",
+          "tickets": "Entry is free. Check the day’s hours before you cross town for the hall.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.nps.gov/bost/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-paul-revere-house": {
+          "hours": "Winter, 1 November to 14 April: usually daily 10:00–16:15. Closed Thanksgiving, Christmas Eve, Christmas, and New Year’s Day.",
+          "tickets": "A ticket is required. Buy at the booth. Groups of 10 or more need a reservation.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.paulreverehouse.org/hours-prices/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-old-north-church": {
+          "hours": "Tuesday to Saturday 10:00–17:00. Sunday 12:30–17:00 after the morning service. Closed for tourism in January and February except school vacation week, 13–20 February.",
+          "tickets": "A ticket is required for the tourist visit. Sunday worship is separate.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.oldnorth.com/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-copps-hill-burying-ground": {
+          "hours": "Usually daily about 9:00–16:00.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.boston.gov/cemeteries/copps-hill",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-trinity-church": {
+          "hours": "From 6 January through March 2027, tours run Wednesday to Saturday 10:00–16:30. Buy admission by 16:30; the sanctuary stays open until 17:00. Confirm the day’s hours on the church site.",
+          "tickets": "A tour ticket is required when tours are running. A free exterior audio tour is offered.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://trinitychurchboston.org/tours/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-boston-public-library": {
+          "hours": "Monday to Thursday 9:00–20:00. Friday and Saturday 9:00–17:00. Sunday 11:00–17:00. Closed 1 January.",
+          "tickets": "Entry is free. A historic library tour is offered at posted times.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.bpl.org/locations/central/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-boston-public-garden": {
+          "hours": "The Public Garden is a public park. City rules close parks from 11:30 p.m. to 6:00 a.m.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.boston.gov/parks/public-garden",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-museum-of-fine-arts": {
+          "hours": "Closed Tuesdays. Sunday, Monday, Wednesday, and Saturday 10:00–17:00. Thursday and Friday 10:00–22:00. Last entry 30 minutes before closing.",
+          "tickets": "A ticket is required. Advance tickets are recommended. Do not come on a Tuesday.",
+          "time": "Allow 2 hours.",
+          "url": "https://www.mfa.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-isabella-stewart-gardner-museum": {
+          "hours": "Closed Tuesdays and Fridays. Monday and Wednesday 11:00–17:00. Thursday 11:00–21:00. Saturday and Sunday 10:00–17:00.",
+          "tickets": "A ticket is required. Advance tickets are recommended. Thursday evening is free with a ticket released two days prior. Do not come on a Tuesday or Friday.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.gardnermuseum.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-back-bay-fens": {
+          "hours": "The Back Bay Fens is a public park. City rules close parks from 11:30 p.m. to 6:00 a.m.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.boston.gov/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-harvard-yard": {
+          "hours": "Harvard Yard stays open to the public. The visitor center closes over the winter recess.",
+          "tickets": "No ticket is needed to walk the Yard. Student tours need registration when the visitor center is open.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.harvard.edu/visit/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-harvard-art-museums": {
+          "hours": "Tuesday to Sunday 10:00–17:00. Closed Mondays and 1 January.",
+          "tickets": "Entry is free. Weekend advance registration is encouraged. Do not come on a Monday.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://harvardartmuseums.org/visit",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-mount-auburn-cemetery": {
+          "hours": "Grounds 8:00–17:00. Pedestrian entrances 8:30–16:00. Washington Tower is closed for the season until April 2027.",
+          "tickets": "No ticket is needed. No pets, bikes, or jogging.",
+          "time": "Allow 60–75 minutes.",
+          "url": "https://mountauburn.org/current-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-uss-constitution": {
+          "hours": "Usually Wednesday to Sunday 10:00–16:00. Closed Mondays and Tuesdays, and on Thanksgiving, Christmas, and New Year’s Day.",
+          "tickets": "Entry is free. Visitors 18 and older need photo ID. Do not come on a Monday or Tuesday.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.nps.gov/bost/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-bunker-hill-monument": {
+          "hours": "Off-season, mid-October to late May: Wednesday to Sunday 13:00–16:00. Closed Mondays and Tuesdays. Last climb 30 minutes before closing. The grounds are open 24 hours.",
+          "tickets": "The climb is free. Numbers are limited. Do not come on a Monday or Tuesday if you want to climb.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.nps.gov/bost/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "location-boston-boston-harbor-long-wharf": {
+          "hours": "Long Wharf is a public waterfront, open throughout the day.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.boston.gov/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "location-boston-boston-common>location-boston-massachusetts-state-house": "About 6–8 minutes on foot up to the State House.",
+        "location-boston-massachusetts-state-house>location-boston-beacon-hill-acorn-street": "About 6–8 minutes on foot into Beacon Hill.",
+        "location-boston-old-south-meeting-house>location-boston-old-state-house": "About 4–5 minutes on foot to the Old State House.",
+        "location-boston-old-state-house>location-boston-faneuil-hall": "About 4–5 minutes on foot to Faneuil Hall.",
+        "location-boston-paul-revere-house>location-boston-old-north-church": "About 5–6 minutes on foot to Old North Church.",
+        "location-boston-old-north-church>location-boston-copps-hill-burying-ground": "About 3–4 minutes on foot to Copp’s Hill.",
+        "location-boston-trinity-church>location-boston-boston-public-library": "About 4–5 minutes on foot across Copley Square.",
+        "location-boston-boston-public-library>location-boston-boston-public-garden": "About 12–15 minutes on foot to the Public Garden.",
+        "location-boston-museum-of-fine-arts>location-boston-isabella-stewart-gardner-museum": "About 8–10 minutes on foot to the Gardner Museum.",
+        "location-boston-isabella-stewart-gardner-museum>location-boston-back-bay-fens": "About 6–8 minutes on foot into the Fens.",
+        "location-boston-harvard-yard>location-boston-harvard-art-museums": "About 4–5 minutes on foot; the museums are beside the Yard.",
+        "location-boston-harvard-art-museums>location-boston-mount-auburn-cemetery": "Take a bus or taxi, about 15–20 minutes.",
+        "location-boston-uss-constitution>location-boston-bunker-hill-monument": "About 10–12 minutes on foot to Bunker Hill.",
+        "location-boston-bunker-hill-monument>location-boston-boston-harbor-long-wharf": "Take the ferry or walk and take transit, about 25–35 minutes."
+      }
+    },
+    "san-francisco": {
+      "stops": {
+        "san-francisco-golden-gate-bridge": {
+          "hours": "In Pacific Standard Time the east sidewalk is open to pedestrians 5:00–18:30. Gates close at 18:30. Some construction nights close the sidewalk an hour early.",
+          "tickets": "No ticket is needed. Pedestrians use the east sidewalk only.",
+          "time": "Allow 45–60 minutes to walk out and back from the plaza.",
+          "url": "https://www.goldengate.org/bridge/visiting-the-bridge/bikes-pedestrians/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-fort-point": {
+          "hours": "The fort is open Thursday to Monday 10:00–17:00. The roof closes at 16:30. Closed Tuesdays and Wednesdays, Thanksgiving, Christmas, and New Year’s Day. The exterior is accessible every day.",
+          "tickets": "Entry is free. Do not plan an interior visit on a Tuesday or Wednesday.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.nps.gov/fopo/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-palace-of-fine-arts": {
+          "hours": "The park is open 5:00 to midnight. Intermittent closures are posted for statue repairs.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://sfrecpark.org/Facilities/Facility/Details/Palace-of-Fine-Arts-423",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-alcatraz-island": {
+          "hours": "Open every day except Thanksgiving, Christmas, and New Year’s Day. Low-season hours are about 8:30–16:30 on Sunday and Monday, and until 18:30 Tuesday to Saturday.",
+          "tickets": "A ferry ticket is required. Buy only from Alcatraz City Cruises. Book ahead; tickets often sell out. Plan at least a few hours.",
+          "time": "Allow 3 hours.",
+          "url": "https://www.nps.gov/alca/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-ferry-building": {
+          "hours": "Usually daily 6:00–22:00. Closed Thanksgiving and Christmas. Shop hours vary. The farmers market runs Tuesday, Thursday, and Saturday.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.ferrybuildingmarketplace.com/visit",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-coit-tower": {
+          "hours": "November to March, usually daily 10:00–17:00. Closed Thanksgiving, Christmas, and New Year’s Day.",
+          "tickets": "Elevator tickets are sold in the gift shop. The murals are the reason to go up.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://sfrecpark.org/Facilities/Facility/Details/Coit-Tower-290",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-chinatown-dragon-gate": {
+          "hours": "Chinatown streets are public. Shops keep their own hours.",
+          "tickets": "No ticket is needed.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://www.sf.gov/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-grace-cathedral": {
+          "hours": "Monday to Saturday 10:00–17:00. Sunday 13:00–17:00. The cathedral may close for services.",
+          "tickets": "A sightseeing ticket is required. Prayer visits are free during sightseeing hours. Timed tickets are used.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://gracecathedral.org/series/sightseeing-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-city-hall": {
+          "hours": "Monday to Friday 8:00–18:00. Closed weekends. Security screening at the door.",
+          "tickets": "Entry is free on weekdays. Docent tours are Fridays at 11:00 and 13:00. Do not plan an interior visit on a weekend.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.sf.gov/location/city-hall",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-de-young-museum": {
+          "hours": "Tuesday to Sunday 9:30–17:15. Closed Mondays. Holiday weeks can add an opening day. Last ticket one hour before closing.",
+          "tickets": "A ticket is required. Book ahead. A same-day ticket includes the Legion of Honor. Do not come on a Monday.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.famsf.org/visit/de-young",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-japanese-tea-garden": {
+          "hours": "Open daily from 9:00. November to February last entry is 16:30.",
+          "tickets": "A timed ticket is required. Some weekday mornings are free. San Francisco residents enter free with ID.",
+          "time": "Allow 40–50 minutes.",
+          "url": "https://gggp.org/visit/admissions-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-conservatory-of-flowers": {
+          "hours": "Thursday to Tuesday 10:00–16:30. Last entry 16:00. Closed Wednesdays.",
+          "tickets": "A ticket is required. Do not come on a Wednesday.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://gggp.org/visit/admissions-hours/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-legion-of-honor": {
+          "hours": "Tuesday to Sunday 9:30–17:15. Closed Mondays. Last ticket one hour before closing.",
+          "tickets": "A ticket is required. A same-day ticket includes the de Young. Do not come on a Monday.",
+          "time": "Allow 90 minutes.",
+          "url": "https://www.famsf.org/visit/legion-of-honor",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-lands-end": {
+          "hours": "Lands End is closed from one hour after sunset until 6:00 a.m.",
+          "tickets": "No ticket is needed. Stay on the trail.",
+          "time": "Allow 45–60 minutes.",
+          "url": "https://www.nps.gov/goga/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-sutro-baths": {
+          "hours": "The ruins are in the Golden Gate National Recreation Area. Lands End hours apply: closed from one hour after sunset until 6:00 a.m.",
+          "tickets": "No ticket is needed. The rocks are uneven.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://www.nps.gov/goga/planyourvisit/hours.htm",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-painted-ladies-alamo-square": {
+          "hours": "Alamo Square is a public park. The houses are private.",
+          "tickets": "No ticket is needed. Look from the park; do not enter the houses.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://sfrecpark.org/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-mission-dolores": {
+          "hours": "Monday to Friday 10:00–16:00. Saturday and Sunday 10:00–17:00.",
+          "tickets": "A visit is self-guided. No reservation is listed. Confirm whether the museum rooms are open that day.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.missiondolores.org/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-balmy-alley": {
+          "hours": "Balmy Alley is a public alley. Murals are on the walls and garages.",
+          "tickets": "No ticket is needed. The alley is residential; keep the visit quiet.",
+          "time": "Allow 20–25 minutes.",
+          "url": "https://www.sf.gov/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-twin-peaks": {
+          "hours": "Twin Peaks is a public viewpoint.",
+          "tickets": "No ticket is needed. Clear weather is worth waiting for.",
+          "time": "Allow 25–35 minutes.",
+          "url": "https://sfrecpark.org/",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-cable-car-museum": {
+          "hours": "Tuesday to Thursday 10:00–16:00. Friday to Sunday 10:00–17:00. Closed Mondays, New Year’s Day, Thanksgiving, and Christmas.",
+          "tickets": "Entry is free. Do not come on a Monday.",
+          "time": "Allow 30–40 minutes.",
+          "url": "https://www.cablecarmuseum.org/info.html",
+          "reviewed": "2026-12-29"
+        },
+        "san-francisco-asian-art-museum": {
+          "hours": "Hours change by month. Late Thursday nights resume in January. Confirm the current hours on the museum site. Closed New Year’s Day, Thanksgiving, and Christmas.",
+          "tickets": "A ticket is required. Timed tickets are encouraged. Do not come on a closed day.",
+          "time": "Allow 75–90 minutes.",
+          "url": "https://about.asianart.org/plan-your-visit/",
+          "reviewed": "2026-12-29"
+        }
+      },
+      "walks": {
+        "san-francisco-golden-gate-bridge>san-francisco-fort-point": "About 15–20 minutes on foot down to Fort Point.",
+        "san-francisco-fort-point>san-francisco-palace-of-fine-arts": "About 25–35 minutes on foot, or take a bus or taxi.",
+        "san-francisco-alcatraz-island>san-francisco-ferry-building": "Return by the Alcatraz ferry to Pier 33, then walk or take a streetcar to the Ferry Building. Allow about 30–40 minutes.",
+        "san-francisco-ferry-building>san-francisco-coit-tower": "About 20–25 minutes on foot up to Coit Tower, or take a bus.",
+        "san-francisco-chinatown-dragon-gate>san-francisco-grace-cathedral": "About 10–12 minutes on foot up to Grace Cathedral.",
+        "san-francisco-grace-cathedral>san-francisco-city-hall": "About 20–25 minutes on foot, or take a bus or cable car.",
+        "san-francisco-de-young-museum>san-francisco-japanese-tea-garden": "About 3–4 minutes on foot; the garden is beside the museum.",
+        "san-francisco-japanese-tea-garden>san-francisco-conservatory-of-flowers": "About 12–15 minutes on foot through Golden Gate Park.",
+        "san-francisco-legion-of-honor>san-francisco-lands-end": "About 8–10 minutes on foot to the Lands End trail.",
+        "san-francisco-lands-end>san-francisco-sutro-baths": "About 10–12 minutes on foot down to the Sutro Baths.",
+        "san-francisco-painted-ladies-alamo-square>san-francisco-mission-dolores": "About 20–25 minutes on foot, or take a bus.",
+        "san-francisco-mission-dolores>san-francisco-balmy-alley": "About 20–25 minutes on foot, or take a bus into the Mission.",
+        "san-francisco-twin-peaks>san-francisco-cable-car-museum": "Take a bus or taxi down, about 20–30 minutes.",
+        "san-francisco-cable-car-museum>san-francisco-asian-art-museum": "About 15–20 minutes on foot to the Asian Art Museum."
       }
     }
   }

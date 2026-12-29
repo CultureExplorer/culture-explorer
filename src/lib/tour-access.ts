@@ -14,6 +14,6 @@ export function isOpenThreeDayTourCity(slug: string): boolean {
 export const TOUR_TIER_COPY = {
   threeOpen: "The 3-day tour is open to everyone.",
   threeFree: "The 3-day tour is free for Culture Explorer newsletter subscribers.",
-  five: "The 5-day itinerary is included with Paid, Founding, and Comp Culture Explorer newsletter subscriptions.",
+  five: "The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions.",
   seven: "The 7-day itinerary is open to Founding Members only.",
 } as const

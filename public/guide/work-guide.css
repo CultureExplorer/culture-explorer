@@ -125,6 +125,8 @@
 .ce-guide__hint a,
 .ce-guide__demo-note a {
   color: var(--ce-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 .ce-guide__textlink {
   border: 0;
