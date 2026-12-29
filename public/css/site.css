@@ -80,6 +80,60 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   z-index: 0;
   isolation: isolate;
 }
+.ce-map-label {
+  background: transparent;
+  border: 0;
+}
+.ce-map-label span {
+  display: inline-block;
+  padding: 0 3px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 11px/1.1 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.12);
+}
+.leaflet-tooltip.ce-city-tooltip {
+  padding: 1px 4px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 10px/1.15 Georgia, "Times New Roman", serif;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.12);
+}
+.leaflet-tooltip.ce-city-tooltip::before {
+  border-top-color: #d0c0a6;
+}
+@media (max-width: 519px) {
+  .ce-map-label span {
+    font-size: 10px;
+    padding: 0 3px;
+  }
+}
+.maplibregl-canvas,
+.maplibregl-map {
+  outline: none;
+}
+.leaflet-control-attribution {
+  max-width: min(100%, 280px);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 519px) {
+  .leaflet-control-attribution {
+    max-width: 168px;
+    font-size: 9px;
+  }
+}
+@media (max-width: 700px) {
+  #journeys-map.journeys-map {
+    height: min(400px, 62vh);
+  }
+}
 .guide-slot .ce-guide { max-width: none; width: 100%; }
 #ask-the-guide,
 [data-ce-guide] { scroll-margin-top: 6.2rem; }
@@ -649,17 +703,31 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   background: transparent;
   border: 0;
 }
+.ce-city-pin {
+  background: transparent;
+  border: 0;
+}
+.ce-city-pin span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 8px;
+  border-radius: 50%;
+  background: #6a4824;
+  border: 2px solid #fbf6ec;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.35);
+}
 .ce-stop-pin span {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #6a4824;
   color: #fbf6ec;
-  font: 600 0.78rem/1 Jost, sans-serif;
-  border: 2px solid #fbf6ec;
-  box-shadow: 0 1px 4px rgba(22, 17, 12, 0.28);
+  font: 600 10px/1 Jost, sans-serif;
+  border: 1.5px solid #fbf6ec;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.28);
 }
 .ce-stop-pin.is-on span {
   background: #3b5538;
@@ -673,24 +741,36 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 2px 6px;
-  background: #fbf6ec;
-  border: 1px solid #d0c0a6;
-  color: #16110c;
-  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
-  white-space: nowrap;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  color: #2a2118;
+  font: 600 10px/1.15 Georgia, "Times New Roman", serif;
+  white-space: normal;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 1px 0 #fff;
 }
 .ce-stop-label.is-on span {
-  border-color: #3b5538;
   color: #243524;
 }
+.ce-nearby-label {
+  background: transparent;
+  border: 0;
+}
+.ce-nearby-label span {
+  display: inline-block;
+  padding: 0 3px;
+  color: #3d342c;
+  font: 600 10px/1.15 "Noto Sans", "Segoe UI", sans-serif;
+  white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 1px 0 #fff;
+}
 .leaflet-tooltip.ce-stop-tooltip {
+  padding: 1px 4px;
   background: #fbf6ec;
   border: 1px solid #d0c0a6;
   color: #16110c;
-  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  font: 600 10px/1.15 Georgia, "Times New Roman", serif;
   box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
 }
 .leaflet-popup-content {
