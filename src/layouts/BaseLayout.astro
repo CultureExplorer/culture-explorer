@@ -71,6 +71,14 @@ const jsonLd = isHome
   <title>{title}</title>
   {description && <meta name="description" content={description} />}
   <link rel="canonical" href={canonical} />
+  <script is:inline>
+    window.cePagePath = function () {
+      var path = location.pathname || "/";
+      var match = path.match(/^\/c\/(launch-email|footer|welcome-free|welcome-paid|welcome-founding|x)(\/.*)?$/);
+      if (!match) return path;
+      return match[2] || "/";
+    };
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Culture Explorer" />
   <meta property="og:title" content={title} />
@@ -222,14 +230,20 @@ const jsonLd = isHome
       background: #f4ead8;
     }
     @media (width <= 1280px) {
+      .header-inner { gap: 10px; }
+      .nav { gap: 4px; }
       .nav a.btn {
-        padding: 0.48rem 0.58rem;
-        font-size: 0.7rem;
+        padding: 0.42rem 0.48rem;
+        font-size: 0.68rem;
       }
       .nav a.nav-session.is-signed-in {
-        flex-basis: 11.5rem;
-        max-width: 11.5rem;
+        flex-basis: 10.5rem;
+        max-width: 10.5rem;
       }
+    }
+    @media (width <= 1180px) and (width > 900px) {
+      .header-inner { flex-wrap: wrap; padding: 0.45rem 0; }
+      .nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
     }
     @media (width <= 900px) {
       .site-header { position: sticky; }
@@ -289,6 +303,7 @@ const jsonLd = isHome
       <nav class="nav" id="site-nav">
         <a class:list={["btn", active === "see" && "is-active"]} href="/see">Today's Masterpiece</a>
         <a class:list={["btn", active === "atlas" && "is-active"]} href="/atlas">Art Gallery</a>
+        <a class="btn" href="https://newsletter.thecultureexplorer.com" target="_blank" rel="noopener">Essays</a>
         <a class:list={["btn", active === "journeys" && "is-active"]} href="/journeys">City Guides</a>
         <a class:list={["btn", active === "guide" && "is-active"]} href="/#ask-the-guide">Ask the Guide</a>
         <a class:list={["btn", active === "inheritance" && "is-active"]} href="/inheritance">Inheritance</a>
@@ -410,6 +425,7 @@ const jsonLd = isHome
   <script is:inline src="/js/look-extend.js"></script>
   <script is:inline src="/js/look-controls.js"></script>
   <script is:inline src="/js/look-reveal.js"></script>
+  <script is:inline src="/js/look-complete.js"></script>
   <script is:inline src="/js/ce-work-alt.js"></script>
   <script is:inline src="/js/work-sources.js"></script>
   <slot name="end" />

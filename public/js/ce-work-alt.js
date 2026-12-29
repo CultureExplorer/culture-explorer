@@ -10,7 +10,7 @@
     }
     var src = img.getAttribute("src") || "";
     var slug = "";
-    var path = location.pathname.replace(/\/$/, "");
+    var path = ((window.cePagePath && window.cePagePath()) || location.pathname).replace(/\/$/, "");
     var workMatch = path.match(/\/works\/([^/]+)$/);
     if (workMatch) slug = workMatch[1];
     if (!slug) slug = new URLSearchParams(location.search).get("id") || "";

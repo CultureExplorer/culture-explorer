@@ -1,0 +1,58 @@
+{
+  "london": {
+    "5": "The 5-day London itinerary adds Banqueting House in Whitehall, Temple Church, and Sir John Soane’s Museum, still at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day London itinerary is for Founding Members only. It adds Tate Britain and a Greenwich day at the Old Royal Naval College, the Queen’s House, and the Royal Observatory, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "paris": {
+    "5": "The 5-day Paris itinerary adds the Musée de Cluny, the Palais Garnier, and Père Lachaise, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Paris itinerary is for Founding Members only. It adds the Panthéon, the Jardin du Luxembourg, and the Île Saint-Louis, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "rome": {
+    "5": "The 5-day Rome itinerary adds the Ara Pacis, Castel Sant’Angelo, and the Vatican Museums, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Rome itinerary is for Founding Members only. It adds the Appian Way, Santa Maria in Trastevere, and the Janiculum, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "florence": {
+    "5": "The 5-day Florence itinerary adds the Museo dell’Opera del Duomo, Orsanmichele, and the Medici Chapels, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Florence itinerary is for Founding Members only. It adds Santa Croce, the Oltrarno streets, and San Miniato al Monte, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "new-york-city": {
+    "5": "The 5-day New York itinerary adds Trinity Church, the Morgan Library, and the Chrysler Building, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day New York itinerary is for Founding Members only. It adds the Guggenheim, the Cathedral of St. John the Divine, and the Met Cloisters, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "kyoto": {
+    "5": "The 5-day Kyoto itinerary adds Tō-ji, the Philosopher’s Path, and Fushimi Inari, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Kyoto itinerary is for Founding Members only. It adds Kiyomizu-dera, Heian Shrine, and Katsura Imperial Villa, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "istanbul": {
+    "5": "The 5-day Istanbul itinerary adds the Chora church, the Theodosian Walls, and Dolmabahçe Palace, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Istanbul itinerary is for Founding Members only. It adds the Spice Bazaar, Rumeli Fortress, and the Üsküdar waterfront by the Maiden’s Tower, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "venice": {
+    "5": "The 5-day Venice itinerary adds the Rialto Bridge, Ca’ d’Oro, and the Scuola Grande di San Rocco, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Venice itinerary is for Founding Members only. It adds the Venetian Ghetto and a lagoon day at Torcello, Murano, and Burano, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "bangkok": {
+    "5": "The 5-day Bangkok itinerary adds Wat Traimit and the Golden Buddha, Chinatown, and the Thonburi canals, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Bangkok itinerary is for Founding Members only. It adds Vimanmek Mansion and a day upriver to Bang Pa-In and Ayutthaya, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "prague": {
+    "5": "The 5-day Prague itinerary adds the Clementinum library, the Strahov Monastery Library, and Petřín Hill, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Prague itinerary is for Founding Members only. It adds Vyšehrad, Troja Palace, and a day excursion to Karlštejn Castle, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "edinburgh": {
+    "5": "The 5-day Edinburgh itinerary adds the Scottish National Gallery, the Writers’ Museum, and Dean Village, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Edinburgh itinerary is for Founding Members only. It adds Arthur’s Seat, Rosslyn Chapel, and the Royal Yacht Britannia, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "jerusalem": {
+    "5": "The 5-day Jerusalem itinerary adds the Tower of David, the Armenian Quarter, and Damascus Gate, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Jerusalem itinerary is for Founding Members only. It adds the Shrine of the Book, the Israel Museum, and Ein Kerem, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "boston": {
+    "5": "The 5-day Boston itinerary adds Trinity Church in Copley Square, the Boston Public Library, and the Isabella Stewart Gardner Museum, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day Boston itinerary is for Founding Members only. It adds Harvard Yard, Mount Auburn Cemetery, and the USS Constitution, at two or three places a day, with opening hours, ticket tips, and walking times."
+  },
+  "san-francisco": {
+    "5": "The 5-day San Francisco itinerary adds the de Young Museum, the Japanese Tea Garden, and the Legion of Honor, at two or three places a day. Opening hours, ticket tips, and walking times are included with the unlocked route.",
+    "7": "The 7-day San Francisco itinerary is for Founding Members only. It adds the Painted Ladies at Alamo Square, Mission Dolores, and Twin Peaks, at two or three places a day, with opening hours, ticket tips, and walking times."
+  }
+}

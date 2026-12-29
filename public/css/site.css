@@ -760,6 +760,18 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   text-transform: uppercase;
   color: var(--bronze-d);
 }
+.ce-route-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  width: 100%;
+  padding-left: 1.7rem;
+}
+.ce-tour-teaser__longer {
+  margin: 0.75rem 0 0.4rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
 
 .gallery-tools {
   display: grid;
@@ -877,6 +889,18 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   color: var(--ink-3);
   font-size: 0.88rem;
   margin-top: 0.12rem;
+}
+.work-sources__credits-label {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.work-sources__credits {
+  color: var(--ink-3);
+  font-size: 0.88rem;
 }
 
 .tier-note {

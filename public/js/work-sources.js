@@ -3,7 +3,7 @@
   if (!root) return;
 
   function slugFromPage() {
-    var path = (location.pathname || "").replace(/\/$/, "");
+    var path = ((window.cePagePath && window.cePagePath()) || location.pathname || "").replace(/\/$/, "");
     var match = path.match(/\/works\/([^/]+)$/);
     if (match) return decodeURIComponent(match[1]);
     try {
@@ -64,19 +64,89 @@
     }).join("");
     var heading = entry.heading || "Museum Record & Sources";
     var intro = entry.intro || entry.lede || "Where this work lives, and a trusted place to read more.";
+    var credits = creditBlock(entry.credits || []);
     block.innerHTML =
       "<h2>" + escapeHtml(heading) + "</h2>" +
       '<p class="work-sources__lede">' + escapeHtml(intro) + "</p>" +
-      "<ul>" + items + "</ul>";
+      "<ul>" + items + "</ul>" +
+      credits;
     block.hidden = false;
+  }
+
+  function creditBlock(credits) {
+    if (!credits.length) return "";
+    var lines = credits.map(function (row) {
+      return "<li>" + escapeHtml(row) + "</li>";
+    }).join("");
+    return '<p class="work-sources__credits-label">Photograph credits</p><ul class="work-sources__credits">' + lines + "</ul>";
+  }
+
+  function uniqueCredits(rows) {
+    var seen = {};
+    var out = [];
+    rows.forEach(function (row) {
+      var text = String(row || "").trim();
+      if (!text || seen[text]) return;
+      seen[text] = true;
+      out.push(text);
+    });
+    return out;
+  }
+
+  function creditsFromSculpture(config) {
+    var photos = (config && config.photos) || [];
+    return uniqueCredits(photos.map(function (photo) {
+      if (!photo || !photo.credit || !photo.license) return "";
+      var label = photo.label ? photo.label + ": " : "";
+      return label + photo.credit + " (" + photo.license + ")";
+    }));
+  }
+
+  function creditFromText(text) {
+    var match = String(text || "").match(/Photo by [^.]+(?:\.[0-9])?[^.]*\./);
+    return match ? match[0].replace(/\.$/, "") : "";
+  }
+
+  function creditsFromPage() {
+    var found = [];
+    var blurb = document.getElementById("work-blurb");
+    var visible = creditFromText(blurb && blurb.textContent);
+    if (visible) found.push(visible);
+    var slug = slugFromPage();
+    document.querySelectorAll("script").forEach(function (script) {
+      var source = script.textContent || "";
+      var marker = "const pool = ";
+      var at = source.indexOf(marker);
+      if (at < 0 || !slug) return;
+      var start = source.indexOf("[", at);
+      var end = source.indexOf("];", start);
+      if (start < 0 || end < 0) return;
+      try {
+        var pool = JSON.parse(source.slice(start, end + 1));
+        var work = pool.find(function (row) { return row && row.id === slug; });
+        var credit = creditFromText(work && work.cardBlurb);
+        if (credit) found.push(credit);
+      } catch (err) {}
+    });
+    return uniqueCredits(found);
   }
 
   function loadAndRender() {
     var slug = slugFromPage();
     if (!slug) return;
-    fetch("/data/work-sources.json")
-      .then(function (res) { return res.ok ? res.json() : {}; })
-      .then(function (data) { render(data[slug] || null); })
+    Promise.all([
+      fetch("/data/work-sources.json").then(function (res) { return res.ok ? res.json() : {}; }),
+      fetch("/guide/sculptures/" + encodeURIComponent(slug) + ".json").then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; }),
+    ])
+      .then(function (pair) {
+        var entry = (pair[0] && pair[0][slug]) || null;
+        if (!entry) {
+          render(null);
+          return;
+        }
+        var credits = uniqueCredits(creditsFromSculpture(pair[1]).concat(creditsFromPage()));
+        render(Object.assign({}, entry, { credits: credits }));
+      })
       .catch(function () { render(null); });
   }
 
