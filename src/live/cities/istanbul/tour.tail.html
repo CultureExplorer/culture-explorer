@@ -47,7 +47,7 @@ const tourData = {"3":[{"day":1,"title":"Byzantium and the Imperial Dome","focus
           d.stops.map(function (s) {
             const paras = String(s.shortGuide || "").replace(/\r\n/g, "\n").trim().split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean);
             const copy = paras.map(function (p) { return "<p>" + p.replace(/</g, "&lt;") + "</p>"; }).join("");
-            return "<article class=\"day-stop\">" +
+            return "<article class=\"day-stop\"" + (s.id ? " data-stop-id=\"" + String(s.id).replace(/\"/g, "") + "\"" : "") + ">" +
               (s.image ? "<img src=\"" + s.image + "\" alt=\"" + s.name + "\">" : "<div class=\"ph\"></div>") +
               "<h3 class=\"stop-name\">" + s.name + "</h3>" +
               (s.kind ? "<div class=\"stop-kind\">" + s.kind + "</div>" : "") +

@@ -7,60 +7,6 @@ export type NewsItem = {
   image: string
   imageWidth: number
   imageHeight: number
-  why?: string
-}
-
-const OWNED_NEWS_IMAGES: { test: RegExp; src: string; width: number; height: number }[] = [
-  { test: /\b(viking|shipwreck|cuba|sword|norse)\b/i, src: "/images/street.jpg", width: 1200, height: 800 },
-  { test: /\b(guggenheim)\b/i, src: "/images/library.jpg", width: 1200, height: 800 },
-  { test: /\b(british museum|lewis chessmen|sutton hoo|london)\b/i, src: "/images/books.jpg", width: 1200, height: 800 },
-  { test: /\b(vatican|sistine)\b/i, src: "/images/vatican.jpg", width: 1200, height: 800 },
-  { test: /\b(rome|colosseum|amphitheat)\b/i, src: "/images/colosseum.jpg", width: 1200, height: 800 },
-  { test: /\b(venice|venetian)\b/i, src: "/images/venice.jpg", width: 1200, height: 800 },
-  { test: /\b(florence|uffizi|leonardo|last supper)\b/i, src: "/images/florence.jpg", width: 1200, height: 800 },
-  { test: /\b(india|hindu|delhi|new delhi)\b/i, src: "/images/taj.jpg", width: 1200, height: 800 },
-  { test: /\b(egypt|egyptian|pharaoh|pyramid|tutankhamun|saqqara|ramesses)\b/i, src: "/images/statue.jpg", width: 1200, height: 800 },
-  { test: /\b(maya|inca|peru|andes|latin america|earthquake)\b/i, src: "/images/street.jpg", width: 1200, height: 800 },
-  { test: /\b(cathedral|church|chapel|basilica|sacred|fresco)\b/i, src: "/images/hagia.jpg", width: 1200, height: 800 },
-  { test: /\b(mosque|ottoman|istanbul)\b/i, src: "/images/mosque.jpg", width: 1200, height: 800 },
-  { test: /\b(kyoto|japan|buddh|tokyo)\b/i, src: "/images/kyoto.jpg", width: 1200, height: 800 },
-  { test: /\b(statue|sculpture|bronze|marble|relief)\b/i, src: "/images/statue.jpg", width: 1200, height: 800 },
-  { test: /\b(museum|gallery|collection|restitut|looted)\b/i, src: "/images/sculpture.jpg", width: 1200, height: 800 },
-  { test: /\b(library|book|printing|manuscript|scroll)\b/i, src: "/images/libraries/congress.jpg", width: 1200, height: 800 },
-  { test: /\b(glass|stained|mosaic)\b/i, src: "/images/glass.jpg", width: 1200, height: 800 },
-]
-
-function ownedNewsImage(title: string): { url: string; width: number; height: number } {
-  for (const row of OWNED_NEWS_IMAGES) {
-    if (row.test.test(title)) return { url: row.src, width: row.width, height: row.height }
-  }
-  return { url: "/images/street.jpg", width: 1200, height: 800 }
-}
-
-function whyItMatters(title: string): string {
-  const text = title.toLowerCase()
-  if (/\b(cost of seeing|ticket|admission)/.test(text)) return "The price of entry decides who can still stand in front of the work."
-  if (/\b(restor|conserv|reopen|cleaned|grime)/.test(text)) return "A repair or reopening decides whether people can still stand in front of the work."
-  if (/\b(restitut|looted|loan)/.test(text)) return "Where an object lives changes who can see it and who is asked to care for it."
-  if (/\b(excavat|archaeolog|unearthed|uncovered|tomb|shipwreck|relief|mirror|bakery|mosaic|sarcophag|found hundreds|found in)\b/.test(text)) return "A new find can change a story that people thought was already settled."
-  if (/\b(museum|gallery|collection|layoff)/.test(text)) return "A museum decision changes what the public can actually see."
-  if (/\b(heritage|cathedral|temple|mosque|church|chapel|site|earthquake|permafrost|unesco)/.test(text)) return "A heritage place is easier to lose than to rebuild, and the loss stays visible."
-  if (/\b(vermeer|leonardo|painting|attribution)/.test(text)) return "A question about who made a picture changes how carefully people look at it."
-  if (/\b(fresco|sistine|chapel)/.test(text)) return "A painted room is easy to damage, and hard to look at once the surface fails."
-  if (/\b(sword|fan|shoes|lime|bread|bones|study|identified|hinted|interpretation)/.test(text)) return "A closer look at an old object can change what people thought they already knew."
-  if (/\b(arson|rebuild|retreat)/.test(text)) return "A damaged place forces a public choice about what is worth keeping."
-  return "This story is about something made to last, and about whether it is still being looked after."
-}
-
-function withOwnedNewsImage(item: NewsItem): NewsItem {
-  const owned = ownedNewsImage(item.title)
-  return {
-    ...item,
-    image: owned.url,
-    imageWidth: owned.width,
-    imageHeight: owned.height,
-    why: whyItMatters(item.title),
-  }
 }
 
 export type StudioVideo = {
@@ -244,8 +190,12 @@ function sameStory(a: string, b: string): boolean {
   return shared >= 2
 }
 
-async function chooseImage(_itemXml: string, _href: string, title: string): Promise<{ url: string; width: number; height: number } | null> {
-  return ownedNewsImage(title)
+async function chooseImage(itemXml: string, href: string): Promise<{ url: string; width: number; height: number } | null> {
+  const fromFeed = imageChoices(feedImages(itemXml))
+  if (fromFeed[0]) return fromFeed[0]
+  const html = await getText(href, "text/html")
+  const fromPage = imageChoices(html ? pageImages(html) : [])
+  return fromPage[0] || null
 }
 
 type Candidate = Omit<NewsItem, "image" | "imageWidth" | "imageHeight"> & { xml: string }
@@ -299,7 +249,7 @@ async function collectNews(options: NewsLoadOptions = {}): Promise<NewsItem[]> {
   for (const item of ranked) {
     let image: { url: string; width: number; height: number } | null = null
     try {
-      image = await chooseImage(item.xml, item.href, item.title)
+      image = await chooseImage(item.xml, item.href)
     } catch {
       image = null
     }
@@ -313,7 +263,6 @@ async function collectNews(options: NewsLoadOptions = {}): Promise<NewsItem[]> {
         image: image.url,
         imageWidth: image.width,
         imageHeight: image.height,
-        why: whyItMatters(item.title),
       })
     } else {
       withoutImage.push(item)
@@ -389,9 +338,9 @@ export async function loadNewsArchive(): Promise<{ current: NewsItem[]; previous
   } catch {
     live = []
   }
-  const all = mergeNews([live, stored]).map(withOwnedNewsImage)
+  const all = mergeNews([live, stored]).filter((item) => item.image)
   await persistArchive(all)
-  const current = (await loadNews()).map(withOwnedNewsImage)
+  const current = (await loadNews()).filter((item) => item.image)
   const currentKeys = new Set(current.map(newsKey))
   const previous = all.filter((item) => !currentKeys.has(newsKey(item)))
   return { current, previous, all }

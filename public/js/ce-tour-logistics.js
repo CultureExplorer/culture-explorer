@@ -150,16 +150,34 @@
     stopEl.insertAdjacentHTML("beforeend", html);
   }
 
+  function officialUrl(stop) {
+    return String((stop && (stop.url || stop.official)) || "").trim();
+  }
+
+  function formatReviewed(value) {
+    var raw = String(value || "").trim();
+    var match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return raw;
+    var months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December",
+    ];
+    var month = months[Number(match[2]) - 1];
+    if (!month) return raw;
+    return Number(match[3]) + " " + month + " " + match[1];
+  }
+
   function unlockedMarkup(stop, walk, stopId, cityReviewed) {
-    var official = stop.official
+    var href = officialUrl(stop);
+    var official = href
       ? '<p class="ce-logistics__official"><a href="' +
-        escapeAttr(stop.official) +
+        escapeAttr(href) +
         '" target="_blank" rel="noopener noreferrer">Official hours and tickets</a></p>'
       : "";
     var access = stop.access
       ? "<div><dt>Access</dt><dd>" + escapeHtml(stop.access) + "</dd></div>"
       : "";
-    var reviewed = stop.reviewed || cityReviewed || "";
+    var reviewed = formatReviewed(stop.reviewed || cityReviewed || "");
     return (
       '<aside class="ce-logistics" data-ce-logistics-for="' +
       escapeAttr((stopId || "") + ">" + (walk.nextId || "")) +

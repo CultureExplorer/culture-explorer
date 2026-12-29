@@ -7,155 +7,155 @@
           "hours": "Usually Monday to Friday 9:30–15:30 last entry, Saturday 9:00–15:00 last entry. Closed to sightseeing on Sundays, when the Abbey is open for worship only.",
           "tickets": "Timed tickets are strongly advised. Book on the Abbey’s own site. Daily services are free if you come to worship rather than to tour. Arrive near opening if you want a quieter nave.",
           "time": "Allow about 90 minutes.",
-          "official": "https://www.westminster-abbey.org/visit-us",
           "access": "The Abbey’s visit page says most of the self-guided route is step-free. The Lady Chapel, some side chapels, the Chapter House, and the cloister steps are the exceptions.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.westminster-abbey.org/visit-us"
         },
         "london-palace-of-westminster": {
           "hours": "The square, Parliament buildings, and Elizabeth Tower can be seen from outside at any hour. Interior tours run on Saturdays year-round and Monday to Saturday during recess. Elizabeth Tower tours are separately ticketed and released in limited batches.",
           "tickets": "You do not need a ticket to walk Parliament Square or see the exterior. Book Palace or Elizabeth Tower tours well ahead on the UK Parliament site. Bring photo ID.",
           "time": "Allow 20–30 minutes for the exterior, or about 90 minutes if you have a booked tour.",
-          "official": "https://www.parliament.uk/visiting/",
           "access": "UK Parliament asks visitors without a pass to bring photo ID. Its visit page lists disability access for tours.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.parliament.uk/visiting/"
         },
         "london-national-gallery": {
           "hours": "Daily 10:00–18:00, Fridays until 21:00. Closed 24–26 December and 1 January.",
           "tickets": "The permanent collection is free. A free timed ticket helps at busy times; walk-up entry is also offered. Friday evenings are usually calmer than weekend middays.",
           "time": "Allow 90 minutes to 2 hours.",
-          "official": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
           "access": "The Gallery’s visit page lists additional access information for the Sainsbury Wing entrance.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.nationalgallery.org.uk/visiting/plan-your-visit"
         },
         "london-tower-of-london": {
           "hours": "Summer: Tuesday to Saturday 9:00–17:30, Sunday and Monday 10:00–17:30. Winter hours are shorter, often closing around 16:30. Closed 24–26 December and 1 January.",
           "tickets": "Book timed tickets in advance. The Crown Jewels queue is shortest at opening. Allow extra time for airport-style security.",
           "time": "Allow 2 to 3 hours.",
-          "official": "https://www.hrp.org.uk/tower-of-london/visit/",
           "access": "Historic Royal Palaces notes uneven, worn surfaces, wheelchair hire, and accessible toilets, including a Changing Places toilet.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.hrp.org.uk/tower-of-london/visit/"
         },
         "london-tower-bridge": {
           "hours": "The bridge roadway is always there to cross. The Tower Bridge exhibition is usually daily 9:30–18:00, last entry 17:00. Closed 24–26 December.",
           "tickets": "You can walk the bridge for free. The towers, glass walkways, and engine rooms need a ticket; booking ahead is wise on weekends. Check lift times if a bridge lift is scheduled.",
           "time": "Allow 20 minutes to cross and look, or about 75 minutes for the exhibition.",
-          "official": "https://www.towerbridge.org.uk/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.towerbridge.org.uk/"
         },
         "london-st-pauls-cathedral": {
           "hours": "Sightseeing is usually Monday to Saturday from 8:30, with last entry around 16:00. Sundays are for worship, not sightseeing.",
           "tickets": "Sightseeing tickets are timed; book ahead. Worship services are free. The dome climb is stairs only. Weekday mornings are quieter than Saturday.",
           "time": "Allow 75–90 minutes, longer if you climb the dome.",
-          "official": "https://www.stpauls.co.uk/book-tickets",
           "access": "St Paul’s says the Dome Galleries are reached by stairs only: 257 steps to the Whispering Gallery.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.stpauls.co.uk/book-tickets"
         },
         "london-british-museum": {
           "hours": "Daily 10:00–17:00, Fridays until 20:30. Closed 24–26 December.",
           "tickets": "The permanent collection is free. A free timed ticket is recommended; walk-up visits are still offered. Friday evenings are a good quieter window.",
           "time": "Allow 2 hours.",
-          "official": "https://www.britishmuseum.org/visit",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.britishmuseum.org/visit"
         },
         "london-somerset-house": {
           "hours": "The courtyard and public site are usually open daily 8:00–23:00. Galleries and exhibitions keep their own hours.",
           "tickets": "Walking the courtyard and river terrace is free. Special exhibitions and the Courtauld Gallery are ticketed. The court can close for events.",
           "time": "Allow 30–45 minutes, longer if you enter an exhibition.",
-          "official": "https://www.somersethouse.org.uk/visit-us",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.somersethouse.org.uk/visit-us"
         },
         "london-victoria-and-albert-museum": {
           "hours": "Daily 10:00–17:45, Fridays until 22:00. Closed 24–26 December.",
           "tickets": "The permanent collection is free, and you do not need to book. Some exhibitions charge. Friday evenings are usually quieter.",
           "time": "Allow 90 minutes to 2 hours.",
-          "official": "https://www.vam.ac.uk/visit",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.vam.ac.uk/visit"
         },
         "london-banqueting-house": {
           "hours": "The Whitehall exterior can be seen at any time. Interior visits happen only on published open days, often a short summer season, and the house is frequently closed for events.",
           "tickets": "Do not plan an interior visit unless the Historic Royal Palaces calendar shows an open day. Book those tickets ahead. The Rubens ceiling is the reason to go inside.",
           "time": "Allow 15 minutes for the exterior, or about 45 minutes on an open day.",
-          "official": "https://www.hrp.org.uk/banqueting-house/visit/opening-and-closing-times/",
           "access": "Historic Royal Palaces says Banqueting House is accessible and now has a passenger lift to the main hall.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.hrp.org.uk/banqueting-house/visit/opening-and-closing-times/"
         },
         "london-southwark-cathedral": {
           "hours": "Usually Monday to Saturday 9:00–18:00 and Sunday 8:30–17:00. Services can limit sightseeing.",
           "tickets": "Entry is free; donations are welcome. Come between services if you want a quiet look at the retrochoir and Shakespeare memorial.",
           "time": "Allow 30–40 minutes.",
-          "official": "https://cathedral.southwark.anglican.org/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://cathedral.southwark.anglican.org/"
         },
         "london-guildhall": {
           "hours": "Guildhall Yard is always approachable. The Guildhall Art Gallery is usually daily 10:00–17:00. The Great Hall opens only on published public days.",
           "tickets": "The Art Gallery is free. Check whether the Great Hall is open before you cross the City for it. Weekday late mornings are usually calm.",
           "time": "Allow 40–60 minutes.",
-          "official": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
           "access": "The City of London visit page says the gallery has an accessible lift and routes suitable for wheelchair users.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery"
         },
         "london-temple-church": {
           "hours": "Sightseeing is usually Monday to Friday 10:00–16:00. Closed to visitors on weekends, and sometimes for legal terms or holidays.",
           "tickets": "A modest sightseeing ticket is usual. The round church is small, so a weekday visit is enough. Confirm the day’s hours; the church closes without much notice for services.",
           "time": "Allow 30 minutes.",
-          "official": "https://www.templechurch.com/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.templechurch.com/"
         },
         "london-sir-john-soanes-museum": {
           "hours": "Usually Wednesday to Sunday 10:00–17:00, last admission about 16:30. Closed Monday and Tuesday.",
           "tickets": "Entry is free and walk-in. The house is small and popular, so you may wait. Arrive near opening. Do not plan this stop on a Monday or Tuesday.",
           "time": "Allow 60–75 minutes.",
-          "official": "https://www.soane.org/your-visit",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.soane.org/your-visit"
         },
         "london-natural-history-museum": {
           "hours": "Daily 10:00–17:50, last entry 17:30. Closed 24–26 December.",
           "tickets": "The galleries are free. A free timed ticket is optional but useful at weekends and in school holidays. Weekday mornings are easiest.",
           "time": "Allow 90 minutes.",
-          "official": "https://www.nhm.ac.uk/visit.html",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.nhm.ac.uk/visit.html"
         },
         "london-albert-memorial": {
           "hours": "Kensington Gardens is usually open from dawn to dusk. The memorial is an outdoor monument.",
           "tickets": "No ticket is needed. Come in clear weather if you want the mosaic canopy and park views.",
           "time": "Allow 25–40 minutes.",
-          "official": "https://www.royalparks.org.uk/visit/parks/kensington-gardens",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.royalparks.org.uk/visit/parks/kensington-gardens"
         },
         "london-royal-courts-of-justice": {
           "hours": "The building is usually open to the public Monday to Friday 9:30–16:30. Closed weekends and bank holidays.",
           "tickets": "Entry is free after bag screening. You may sit in a public gallery if a hearing is underway. Guided tours are ticketed and should be booked.",
           "time": "Allow 30–45 minutes.",
-          "official": "https://www.gov.uk/government/publications/attending-the-royal-courts-of-justice-and-rolls-building",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.gov.uk/government/publications/attending-the-royal-courts-of-justice-and-rolls-building"
         },
         "london-tate-britain": {
           "hours": "Daily 10:00–18:00, last entry 17:30. Closed 24–26 December.",
           "tickets": "The collection is free; no booking is needed. Use the Manton Entrance on Atterbury Street while the Millbank entrance is closed for works. Exhibitions are ticketed.",
           "time": "Allow 90 minutes.",
-          "official": "https://www.tate.org.uk/visit/tate-britain",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.tate.org.uk/visit/tate-britain"
         },
         "london-greenwich-naval-college": {
           "hours": "The grounds and Painted Hall are usually open daily, typically 10:00–17:00. Some areas close for events.",
           "tickets": "The grounds are free to walk. The Painted Hall is ticketed; book if you want the chapel and hall interior. Weekday mornings are quieter.",
           "time": "Allow 45–75 minutes.",
-          "official": "https://ornc.org/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://ornc.org/"
         },
         "london-queens-house-greenwich": {
           "hours": "Usually daily 10:00–17:00. Closed 24–26 December.",
           "tickets": "Entry is free. The Great Hall and tulip stairs are the core of a short visit. Combine it with the walk up the hill.",
           "time": "Allow 40–50 minutes.",
-          "official": "https://www.rmg.co.uk/queens-house",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.rmg.co.uk/queens-house"
         },
         "london-royal-observatory-greenwich": {
           "hours": "Usually daily 10:00–17:00. Closed 24–26 December.",
           "tickets": "Timed tickets are recommended, especially for the Prime Meridian courtyard. Book on Royal Museums Greenwich. Clear afternoons give the best river view.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://www.rmg.co.uk/royal-observatory",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.rmg.co.uk/royal-observatory"
         }
       },
       "walks": {
@@ -178,7 +178,7 @@
         "london-greenwich-naval-college>london-queens-house-greenwich": "About 5 minutes on foot through the grounds to the Queen’s House.",
         "london-queens-house-greenwich>london-royal-observatory-greenwich": "About 8–10 minutes on foot up the hill through Greenwich Park."
       },
-      "reviewed": "29 December 2026"
+      "reviewed": "2026-12-29"
     },
     "paris": {
       "stops": {
@@ -186,139 +186,139 @@
           "hours": "The cathedral is usually open Monday to Friday from about 7:55 to 19:00, Thursday until 22:00, and weekends from about 8:15 to 19:30. Last entry is 30 minutes before closing.",
           "tickets": "Entry is free. A free timed reservation on the cathedral’s official site is recommended. Ignore resale “tickets.” The towers need a separate paid booking.",
           "time": "Allow 45–60 minutes.",
-          "official": "https://www.notredamedeparis.fr/en/visit/reservation-free/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.notredamedeparis.fr/en/visit/reservation-free/"
         },
         "paris-sainte-chapelle": {
           "hours": "Usually daily 9:00–17:00 from October to March, and until 19:00 from April to September. Closed 1 January, 1 May, and 25 December.",
           "tickets": "Timed tickets are essential. Everyone passes Palais de Justice security first, so arrive early. A combined ticket with the Conciergerie is available. Morning light is best for the glass.",
           "time": "Allow 45–60 minutes, including security.",
-          "official": "https://www.sainte-chapelle.fr/en/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.sainte-chapelle.fr/en/"
         },
         "paris-conciegerie": {
           "hours": "Usually daily 9:30–18:00, last entry 17:30. Closed 1 May and 25 December.",
           "tickets": "A ticket is required. The combined Sainte-Chapelle ticket is the practical choice if you are doing both. Allow time for the same island security checks.",
           "time": "Allow 45–60 minutes.",
-          "official": "https://www.paris-conciergerie.fr/en/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris-conciergerie.fr/en/"
         },
         "paris-louvre": {
           "hours": "Monday, Thursday, Saturday, and Sunday 9:00–18:00. Wednesday and Friday 9:00–21:00. Closed Tuesday, and on 1 January, 1 May, and 25 December.",
           "tickets": "A timed ticket is strongly recommended, including for visitors with free entry. Book on the Louvre’s official site. Wednesday or Friday evenings are usually calmer than weekend middays. Do not come on a Tuesday.",
           "time": "Allow 2.5 to 3 hours, or a full morning if you want one wing without rushing.",
-          "official": "https://www.louvre.fr/en/visit",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.louvre.fr/en/visit"
         },
         "paris-orangerie": {
           "hours": "Monday and Wednesday to Sunday 9:00–18:00. Closed Tuesday, 1 May, and 25 December.",
           "tickets": "A ticket is required. Timed booking is wise. The first Sunday of the month is free and needs a reserved slot. The Water Lilies rooms are the reason to come.",
           "time": "Allow 60–75 minutes.",
-          "official": "https://www.musee-orangerie.fr/en",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-orangerie.fr/en"
         },
         "paris-orsay": {
           "hours": "Tuesday to Sunday 9:30–18:00, Thursday until 21:45. Closed Monday and 25 December.",
           "tickets": "Book a ticket ahead, especially during the current reception works. Thursday evenings are a good quieter window. Do not come on a Monday.",
           "time": "Allow 2 hours.",
-          "official": "https://www.musee-orsay.fr/en/visit",
           "access": "The museum’s visit page lists elevators and priority entry for visitors with disabilities, with a companion.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-orsay.fr/en/visit"
         },
         "paris-centre-pompidou": {
           "hours": "The Beaubourg building closed to the public on 22 September 2025 for renovation and is due to reopen around 2030. The piazza and exterior remain part of the walk.",
           "tickets": "There is no museum visit inside the main building during the closure. Look at the exterior, then check the Centre Pompidou site if you want a Constellation exhibition elsewhere in Paris.",
           "time": "Allow 20–30 minutes for the square and exterior.",
-          "official": "https://www.centrepompidou.fr/en/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.centrepompidou.fr/en/"
         },
         "paris-place-vosges": {
           "hours": "The square and arcades are a public space, open throughout the day.",
           "tickets": "No ticket is needed. Walk the arcades and the garden; cafés keep their own hours.",
           "time": "Allow 30–40 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.paris.fr/lieux/square-louis-xiii-36",
-          "access": "The City of Paris lists Square Louis XIII, the garden at the centre of Place des Vosges, as accessible to people with reduced mobility."
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris lists Square Louis XIII, the garden at the centre of Place des Vosges, as accessible to people with reduced mobility.",
+          "url": "https://www.paris.fr/lieux/square-louis-xiii-36"
         },
         "paris-montmartre": {
           "hours": "The streets are public. Shops and cafés keep their own hours; the hill is busiest from late morning to evening.",
           "tickets": "No ticket is needed for the streets. Come early if you want quieter lanes before the afternoon crowds.",
           "time": "Allow 45–60 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.paris.fr/pages/le-sacre-coeur-de-montmartre-qui-fete-ses-150-ans-n-a-pas-pris-une-ride-30567",
-          "access": "The City of Paris notes a funicular to the top of the butte. Walking up means climbing the stairs, including 222 steps if you take that route."
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris notes a funicular to the top of the butte. Walking up means climbing the stairs, including 222 steps if you take that route.",
+          "url": "https://www.paris.fr/pages/le-sacre-coeur-de-montmartre-qui-fete-ses-150-ans-n-a-pas-pris-une-ride-30567"
         },
         "paris-cluny": {
           "hours": "Tuesday to Sunday 9:30–18:15, last entry 17:30. Closed Monday, 1 January, 1 May, and 25 December.",
           "tickets": "A ticket is required. Booking is recommended. The first Sunday of the month is free. Do not come on a Monday.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://www.musee-moyenage.fr/en/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-moyenage.fr/en/"
         },
         "paris-seine-walk": {
           "hours": "The left-bank quays are public and open at all hours. Booksellers’ boxes usually open from late morning.",
           "tickets": "No ticket is needed. Stay on the upper quay or the lower walk as you prefer; watch bicycles and evening traffic.",
           "time": "Allow 30–45 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.paris.fr/pages/la-pietonnisation-des-rives-contribue-a-preserver-leur-authenticite-selon-l-unesco-5589"
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris.fr/pages/la-pietonnisation-des-rives-contribue-a-preserver-leur-authenticite-selon-l-unesco-5589"
         },
         "paris-opera-garnier": {
           "hours": "Self-guided visits are usually daily, with entry from 10:00 to about 16:00 or 17:00. The house can close for rehearsals or daytime performances.",
           "tickets": "Online booking is required; tickets are not sold as a walk-up visit on site. Check the day’s performance calendar before you go.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://www.operadeparis.fr/en/visits/palais-garnier",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.operadeparis.fr/en/visits/palais-garnier"
         },
         "paris-invalides": {
           "hours": "Usually daily 10:00–18:00, with a late opening on the first Friday of the month. Closed 1 January, 1 May, and 25 December.",
           "tickets": "The Army Museum and Napoleon’s tomb are ticketed. The dome church is the essential stop. Book ahead on busy weekends.",
           "time": "Allow 90 minutes.",
-          "official": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html"
         },
         "paris-rodin": {
           "hours": "Tuesday to Sunday 10:00–17:45. Closed Monday, 1 January, 1 May, and 25 December. Wednesday evenings stay open later in the cooler months.",
           "tickets": "A ticket covers the hôtel and garden. Book ahead on weekends. Do not come on a Monday.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://www.musee-rodin.fr/en",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.musee-rodin.fr/en"
         },
         "paris-pere-lachaise": {
           "hours": "Open daily. From early November to mid-March, weekday opening is about 8:00, Saturday 8:30, Sunday 9:00, closing 17:30. Summer hours run later.",
           "tickets": "Entry is free. Wear shoes for cobbles and slopes. The cemetery begins clearing visitors 15 minutes before closing.",
           "time": "Allow 90 minutes.",
-          "official": "https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080",
           "access": "The City of Paris notes the ground is uneven. Wear sturdy shoes.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080"
         },
         "paris-sacre-coeur": {
           "hours": "The basilica is open daily 6:30–22:30. The dome is usually 10:15–17:30, with a midday pause.",
           "tickets": "The basilica is free. Expect a short wait between late morning and late afternoon. The dome is a separate ticket and a stair climb. Dress modestly.",
           "time": "Allow 40–50 minutes, longer with the dome.",
-          "official": "https://www.sacre-coeur-montmartre.com/en/homepage/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.sacre-coeur-montmartre.com/en/homepage/"
         },
         "paris-ile-saint-louis": {
           "hours": "The island streets are public and open throughout the day.",
           "tickets": "No ticket is needed. Walk the quays and the main street; shops keep their own hours.",
           "time": "Allow 30–40 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.paris.fr/lieux/square-barye-29",
-          "access": "The City of Paris lists Square Barye, at the eastern tip of Île Saint-Louis, as accessible to people with reduced mobility."
+          "reviewed": "2026-12-29",
+          "access": "The City of Paris lists Square Barye, at the eastern tip of Île Saint-Louis, as accessible to people with reduced mobility.",
+          "url": "https://www.paris.fr/lieux/square-barye-29"
         },
         "paris-pantheon": {
           "hours": "Usually daily 10:00–18:00 from October to March, and until 18:30 from April to September. Opens at noon on the first Monday of the month. Closed 1 January, 1 May, and 25 December.",
           "tickets": "A ticket is required. Last entry is 45 minutes before closing. The crypt is the heart of the visit.",
           "time": "Allow 60–75 minutes.",
-          "official": "https://www.paris-pantheon.fr/en/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.paris-pantheon.fr/en/"
         },
         "paris-luxembourg": {
           "hours": "The gardens open daily, with seasonal hours that usually run from morning until dusk.",
           "tickets": "No ticket is needed for the gardens. The palace and museum keep separate hours.",
           "time": "Allow 40–50 minutes.",
-          "official": "https://jardin.senat.fr/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://jardin.senat.fr/"
         }
       },
       "walks": {
@@ -343,7 +343,7 @@
         "paris-opera-garnier>paris-place-vosges": "About 35–40 minutes on foot, or take the metro, about 20–25 minutes.",
         "paris-place-vosges>paris-centre-pompidou": "About 15–18 minutes on foot west to the Centre Pompidou."
       },
-      "reviewed": "29 December 2026"
+      "reviewed": "2026-12-29"
     },
     "rome": {
       "stops": {
@@ -351,138 +351,138 @@
           "hours": "The Forum is part of the Colosseum archaeological park. Hours follow the season, often opening around 9:00 and closing in the late afternoon; winter closing is earlier. Closed 25 December and 1 January.",
           "tickets": "A combined Colosseum, Forum, and Palatine ticket is the usual choice. Timed booking is essential. The first Sunday of the month is free and cannot be booked ahead.",
           "time": "Allow 90 minutes to 2 hours.",
-          "official": "https://colosseo.it/en/",
           "access": "The Colosseum Archaeological Park says the ancient ground has frequent changes of level, with ramps, elevators, and lifts where the site allows.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://colosseo.it/en/"
         },
         "rome-colosseum": {
           "hours": "Seasonal hours, often from about 8:30 or 9:00. From late October to February the site often closes around 16:30, with last entry earlier. Closed 25 December and 1 January.",
           "tickets": "Timed tickets are essential and sell out. Book only on the official Colosseum site. Arrive in your time window. Named tickets require ID.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://colosseo.it/en/",
           "access": "The Colosseum Archaeological Park says the ancient ground has frequent changes of level, with ramps, elevators, and lifts where the site allows.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://colosseo.it/en/"
         },
         "rome-capitoline": {
           "hours": "Usually daily 9:30–19:30, last admission one hour before closing. Closed 1 May and 25 December.",
           "tickets": "A ticket is required. The piazza itself is free. Book ahead on weekends. Late afternoon is often calmer than midday.",
           "time": "Allow 90 minutes.",
-          "official": "https://www.museicapitolini.org/en",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.museicapitolini.org/en"
         },
         "rome-pantheon": {
           "hours": "Usually daily 9:00–19:00, last entry 18:30. Closed 25 December and 1 January. Mass times can pause sightseeing.",
           "tickets": "A timed ticket is now required for tourist visits. Book online or buy on site. The first Sunday of the month is free. Early morning is quieter.",
           "time": "Allow 30–40 minutes.",
-          "official": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/"
         },
         "rome-pantheon-square": {
           "hours": "Piazza della Rotonda is a public square, open at all hours.",
           "tickets": "No ticket is needed. Come early or after dinner if you want the fountain without the thickest crowd.",
           "time": "Allow 15–20 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.turismoroma.it/en/places/pantheon"
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/pantheon"
         },
         "rome-st-peters": {
           "hours": "Usually daily from 7:00. Winter closing is about 19:00; summer hours run later. Wednesday and Sunday are the busiest days.",
           "tickets": "Entry is free, with a security line in the right-hand colonnade. Cover shoulders and knees. The dome is a separate ticket. Arrive at opening if you want a shorter line.",
           "time": "Allow 75–90 minutes, longer with the dome.",
-          "official": "https://www.basilicasanpietro.va/en",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.basilicasanpietro.va/en"
         },
         "rome-santa-maria-vittoria": {
           "hours": "Usually mornings until about noon, then again from about 16:00 to 18:00 or 19:00. Sunday hours are shorter. The church closes at midday.",
           "tickets": "Entry is free. Time your visit for the open window so you can see the Cornaro Chapel. Keep voices low.",
           "time": "Allow 25–35 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.turismoroma.it/en/places/church-santa-maria-della-vittoria"
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/church-santa-maria-della-vittoria"
         },
         "rome-borghese": {
           "hours": "Tuesday to Sunday 9:00–19:00, last entry 17:45. Closed Monday, 25 December, and 1 January.",
           "tickets": "Booking is compulsory for everyone, including free-entry days. Visits last two hours. Reserve well ahead. Do not come on a Monday.",
           "time": "Allow the full 2-hour slot.",
-          "official": "https://galleriaborghese.cultura.gov.it/en/visita/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://galleriaborghese.cultura.gov.it/en/visita/"
         },
         "rome-san-carlo": {
           "hours": "Usually weekdays 10:00–13:00 and 15:00–17:00 from October to April, with later afternoon hours in summer. Sunday is for Mass.",
           "tickets": "Entry is free; a donation is welcome. The church is tiny, so wait if it is full. Come in the morning window if you can.",
           "time": "Allow 20–30 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://sancarlino.org/"
+          "reviewed": "2026-12-29",
+          "url": "https://sancarlino.org/"
         },
         "rome-ara-pacis": {
           "hours": "Usually daily 9:30–19:30, last admission one hour before closing. Closed 1 May and 25 December.",
           "tickets": "A ticket is required for non-residents. Online booking is recommended. The glass pavilion is the visit; allow time for the riverside walk around it.",
           "time": "Allow 45–60 minutes.",
-          "official": "https://www.arapacis.it/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.arapacis.it/"
         },
         "rome-castel-sant-angelo": {
           "hours": "Tuesday to Sunday 9:00–19:30, last admission 18:30. Closed Monday, 25 December, and 1 January.",
           "tickets": "A ticket is required. Booking is recommended. Named tickets need ID. The first Sunday of the month is free. Do not come on a Monday.",
           "time": "Allow 75–90 minutes.",
-          "official": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/"
         },
         "rome-st-peters-square": {
           "hours": "The square is open throughout the day. Access can tighten during papal audiences and major liturgies.",
           "tickets": "No ticket is needed. Stand on one of the focal discs to see the colonnade line up. Early morning is the quietest.",
           "time": "Allow 25–40 minutes.",
-          "official": "https://www.basilicasanpietro.va/en",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.basilicasanpietro.va/en"
         },
         "rome-vatican-museums": {
           "hours": "Monday to Saturday 8:00–20:00, last entry 18:00. Closed Sundays except the last Sunday of the month, when entry is free 9:00–14:00. Also closed on listed Vatican holidays, including 25–26 December and 1 and 6 January.",
           "tickets": "Book timed tickets on the official Vatican Museums site. Saturday and the free last Sunday bring the longest lines. Cover shoulders and knees.",
           "time": "Allow 3 hours if you want the Sistine Chapel without rushing.",
-          "official": "https://www.museivaticani.va/content/museivaticani/en.html",
           "access": "The Vatican Museums ticket page says visitors with a certified disability of at least 67%, and a companion if needed, receive free entry and skip-the-line access at the Welcome Desk.",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.museivaticani.va/content/museivaticani/en.html"
         },
         "rome-trevi": {
           "hours": "The fountain and square are open at all hours. Close access to the basin can be managed with a queue or local rules.",
           "tickets": "Seeing the fountain from the square is free. Come very early or late if you want space at the rim. Watch bags in the crowd.",
           "time": "Allow 20–30 minutes.",
-          "official": "https://www.turismoroma.it/en/places/trevi-fountain",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/trevi-fountain"
         },
         "rome-appian-way": {
           "hours": "The Appian Way park is usually open from morning until sunset. Sundays are often quieter for cars. Catacombs keep separate hours and close on different weekdays.",
           "tickets": "Walking the road is free. Catacomb visits are ticketed and need a booked slot. Wear shoes for basalt paving.",
           "time": "Allow 90 minutes, longer with a catacomb.",
-          "official": "https://www.parcoappiaantica.it/",
-          "reviewed": "29 December 2026"
+          "reviewed": "2026-12-29",
+          "url": "https://www.parcoappiaantica.it/"
         },
         "rome-piazza-navona": {
           "hours": "The square is public and open at all hours.",
           "tickets": "No ticket is needed. Walk the full oval; evening is lively, morning is easier for looking.",
           "time": "Allow 25–35 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.turismoroma.it/en/places/navona-square"
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/navona-square"
         },
         "rome-trastevere": {
           "hours": "The basilica is usually open daily from morning into the evening, with a possible midday pause. Confirm the day’s hours.",
           "tickets": "Entry is free. Come outside Mass if you want a quiet look at the mosaics. Dress modestly.",
           "time": "Allow 30–40 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.turismoroma.it/en/places/basilica-santa-maria-trastevere"
+          "reviewed": "2026-12-29",
+          "url": "https://www.turismoroma.it/en/places/basilica-santa-maria-trastevere"
         },
         "rome-janiculum": {
           "hours": "The terrace is a public viewpoint, open throughout the day. The noon cannon is a local custom, not a ticketed event.",
           "tickets": "No ticket is needed. Clear weather is worth waiting for. The climb from Trastevere is steep.",
           "time": "Allow 30–40 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://www.turismoroma.it/en/places/janiculum-hill",
-          "access": "Turismo Roma lists the Janiculum as always open. The climb from Trastevere is steep."
+          "reviewed": "2026-12-29",
+          "access": "Turismo Roma lists the Janiculum as always open. The climb from Trastevere is steep.",
+          "url": "https://www.turismoroma.it/en/places/janiculum-hill"
         },
         "rome-caravaggio-san-luigi": {
           "hours": "The church posts each week’s hours on its visit page. A recent week ran Monday to Saturday 9:30–12:45 and 14:30–18:30, and Sunday 12:00–12:45 and 14:30–18:30. It usually closes on the morning of the first Wednesday of the month.",
           "tickets": "Entry is free. A coin or small payment may be needed to light the Contarelli Chapel. Come in an open window and keep silence in the chapel.",
           "time": "Allow 25–35 minutes.",
-          "reviewed": "29 December 2026",
-          "official": "https://saintlouis-rome.net/visiter/"
+          "reviewed": "2026-12-29",
+          "url": "https://saintlouis-rome.net/visiter/"
         }
       },
       "walks": {
@@ -507,7 +507,7 @@
         "rome-trevi>rome-san-carlo": "About 8–10 minutes on foot to San Carlo alle Quattro Fontane.",
         "rome-san-carlo>rome-caravaggio-san-luigi": "About 18–20 minutes on foot west to San Luigi dei Francesi."
       },
-      "reviewed": "29 December 2026"
+      "reviewed": "2026-12-29"
     }
   }
 }

@@ -52,7 +52,7 @@
             const highlights = (s.highlights || []).map(function (h) { return String(h || "").trim(); }).filter(Boolean);
             const highlightHtml = highlights.length ? "<ul class=\"stop-highlights\">" + highlights.map(function (h) { return "<li>" + h.replace(/</g, "&lt;") + "</li>"; }).join("") + "</ul>" : "";
             const focus = s.focalPoint || "center center";
-            return "<article class=\"day-stop\">" +
+            return "<article class=\"day-stop\"" + (s.id ? " data-stop-id=\"" + String(s.id).replace(/\"/g, "") + "\"" : "") + ">" +
               (s.image ? "<img src=\"" + s.image + "\" alt=\"" + s.name.replace(/\"/g, "&quot;") + "\" style=\"object-position:" + focus + "\">" : "<div class=\"ph\"></div>") +
               "<h3 class=\"stop-name\">" + s.name + "</h3>" +
               (s.kind ? "<div class=\"stop-kind\">" + s.kind + "</div>" : "") +

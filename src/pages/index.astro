@@ -185,7 +185,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     <div class="hero-copy">
       <div class="hero-pill">Featured place · Piazza della Signoria</div>
       <h1>A field guide to beauty, memory, and civilization.</h1>
-      <p class="lede">Look closely at one work, walk a mapped city route, and ask the Guide about a painting or a table. The free newsletter sends original essays to your inbox. London, Paris, and Rome 3-day tours are open without signing in.</p>
+      <p class="lede">Spend a few quiet minutes with a great painting, then walk through Rome or Kyoto with a guide who knows what you're looking at. Subscribe free and get our essays on art, history and architecture in your inbox.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
         <a class="btn" href="#masterpiece">Explore today's masterpiece</a>
@@ -229,7 +229,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="newsletter-invite__card">
         <div class="kicker">The Culture Explorer newsletter</div>
         <h2>Great art. Great books. Ideas worth keeping.</h2>
-        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a>. The free letter brings original essays to your inbox.</p>
+        <p class="lede"><a class="newsletter-invite__join" href={subscribeFree} target="_blank" rel="noopener">Join over 21,000 readers</a> exploring art, architecture, history, faith, and philosophy through original essays.</p>
         {featuredEssays.length > 0 && (
           <div class="newsletter-invite__essays" data-featured-essays>
             {featuredEssays.map((post) => (
@@ -348,7 +348,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Cultural Journeys</div>
         <h2>Walk fourteen great cities like you actually know them.</h2>
-        <p class="lede">London, Paris, and Rome 3-day routes are open to everyone. Other 3-day tours are free for newsletter subscribers. 5-day tours come with Paid, Founding, and Comp subscriptions. 7-day tours are for Founding Members only.</p>
+        <p class="lede">London, Paris, and Rome open a 3-day walk for anyone. Other 3-day tours are free once you subscribe. Paid and Founding Culture Explorer newsletter subscriptions open the longer tours.</p>
       </div>
       <div class="badge-row">
         <span>14 Cities</span>
@@ -411,7 +411,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">Ask the Guide</div>
         <h2>Curious about a painting, a city, or where to eat?</h2>
-        <p class="lede" data-ce-guide-lede>This box is a fixed illustrative demo. Tap a question to read a written sample. Signed-in members get live answers tailored to their question. Free subscribers may ask 3 questions a day, Paid subscribers 30, and Founding Members without a daily limit.</p>
+        <p class="lede" data-ce-guide-lede>Tap a question to read a written sample. Signed-in members get a live answer to the question they ask. Free subscribers may ask 3 questions a day, Paid subscribers 30, and Founding Members without a daily limit.</p>
       </div>
       <form class="guide-bar" data-guide-form>
         <label class="sr-only" for="guide-prompt">Ask the Guide</label>
@@ -429,6 +429,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
           data-worker-url="https://ce-work-guide.misty-wind-15e1.workers.dev"
           data-subscribe-url="https://newsletter.thecultureexplorer.com/subscribe"
           data-work={guideWork}
+          data-guide-place="home"
         ></div>
         <link rel="stylesheet" href="/guide/work-guide.css" />
         <script type="module" src="/guide/work-guide.js"></script>
@@ -506,7 +507,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
           <div>
             <div class="kicker">Art & Culture News</div>
             <h2>What is worth noticing now.</h2>
-            <p class="lede">Heritage stories worth a short read, each with a note on why it matters here.</p>
+            <p class="lede">The discoveries, restorations, and heritage stories worth five minutes of your week.</p>
           </div>
           <a class="text-link news-archive-link" href="/news">Previous news →</a>
         </div>
@@ -527,7 +528,6 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
               <div class="body">
                 <div class="meta">{item.source} · {item.date}</div>
                 <h3>{item.title}</h3>
-                {item.why && <p class="news-why">{item.why}</p>}
                 <a class="text-link" href={item.href} target="_blank" rel="noopener">Read the original →</a>
               </div>
             </article>
@@ -545,7 +545,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head">
         <div class="kicker">The Culture Explorer Community</div>
         <h2>Great books and great art are better with good company.</h2>
-        <p class="lede">Member chats include a book club, a beauty debate, Studios talk, and a journal. The community page has the details.</p>
+        <p class="lede">Four member chats are waiting: a journal, a conversation about beauty, the Studios films, and the Book Club.</p>
       </div>
       <p class="section-cta">
         <a class="btn" href="/community">Enter the community</a>
@@ -559,7 +559,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <div class="section-head member-head">
         <div class="kicker">Membership</div>
         <h2>Start free. Go deeper when you’re ready.</h2>
-        <p class="lede">Start with a free newsletter subscription. Paid and Founding Culture Explorer newsletter subscriptions open the longer tours. The membership page has the full comparison.</p>
+        <p class="lede">Start with a free Culture Explorer newsletter subscription. Paid opens the 5-day tours, and Founding Members also open the 7-day tours. The membership page explains what each one includes.</p>
       </div>
       <p class="section-cta">
         <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
