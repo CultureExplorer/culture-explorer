@@ -235,7 +235,11 @@
   }
 
   function isStopMarker(layer) {
-    return Boolean(layer && layer instanceof L.Marker && layer.getLatLng && !(layer.options && layer.options.ceStopLabel));
+    if (!layer || !(layer instanceof L.Marker) || !layer.getLatLng) return false;
+    if (layer.options && (layer.options.ceStopLabel || layer.options.ceNearbyLabel)) return false;
+    var el = layer.getElement && layer.getElement();
+    if (el && (el.classList.contains("ce-stop-label") || el.classList.contains("ce-nearby-label") || el.classList.contains("ce-map-label"))) return false;
+    return true;
   }
 
   function markerList(map) {
@@ -382,19 +386,29 @@
   }
 
   function frameDay(map, markers) {
-    if (!map || !markers.length || !window.L) return;
+    if (!map || !window.L) return;
+    try { map.invalidateSize(); } catch (err) {}
     var size = map.getSize();
     if (!size || size.x < 40 || size.y < 40) return;
-    if (markers.length === 1) {
-      map.setView(markers[0].getLatLng(), Math.min(16, map.getMaxZoom() || 16), { animate: false });
+    var points = [];
+    var stops = readStops();
+    var coords = coordsFromTour(stops);
+    if (coords && coords.length) {
+      points = coords.map(function (pair) { return L.latLng(pair[0], pair[1]); });
+    } else if (markers && markers.length) {
+      points = markers.map(function (marker) { return marker.getLatLng(); });
+    }
+    if (!points.length) return;
+    if (points.length === 1) {
+      map.setView(points[0], Math.min(16, map.getMaxZoom() || 16), { animate: false });
       return;
     }
-    var bounds = L.latLngBounds(markers.map(function (marker) { return marker.getLatLng(); }));
+    var bounds = L.latLngBounds(points);
     var narrow = size.x < 520;
     map.fitBounds(bounds, {
-      paddingTopLeft: narrow ? [78, 52] : [72, 56],
-      paddingBottomRight: narrow ? [78, 52] : [148, 56],
-      maxZoom: 15,
+      paddingTopLeft: narrow ? [56, 44] : [64, 48],
+      paddingBottomRight: narrow ? [56, 44] : [120, 48],
+      maxZoom: 16,
       animate: false,
     });
   }
@@ -656,7 +670,11 @@
       if (/[^\u0000-\u024F]/.test(value)) continue;
       if (/^(gap|gap kids)$/i.test(value)) continue;
       if (/^(cours|course)\b/i.test(value)) continue;
-      if (/\b(shop|store|bookshop|libreria)\b/i.test(value)) continue;
+      if (/\b(shop|store|bookshop|libreria|hydrochronometer|measurement|spark|lampstandard|sewer)\b/i.test(value)) continue;
+      if (/^mea\b/i.test(value)) continue;
+      if (/^rue\b/i.test(value)) continue;
+      if (value.length > 28) continue;
+      if (/^[a-zà-ÿ]/.test(value)) value = value.charAt(0).toUpperCase() + value.slice(1);
       return value;
     }
     return "";
@@ -739,11 +757,11 @@
             var feature = layer.feature(i);
             var props = feature.properties || {};
             var kind = props.class;
-            if (["attraction", "castle", "historic", "museum", "place_of_worship", "park", "garden", "monument", "theatre"].indexOf(kind) < 0) continue;
+            if (["attraction", "castle", "historic", "museum", "place_of_worship", "monument", "theatre"].indexOf(kind) < 0) continue;
             if (props.subclass === "viewpoint") continue;
-            if (Number(props.rank) > 36) continue;
+            if (Number(props.rank) > 12) continue;
             var name = latinPlaceName(props);
-            if (!name || name.length > 34) continue;
+            if (!name) continue;
             var geom = feature.loadGeometry();
             if (!geom.length || !geom[0].length) continue;
             var point = geom[0][0];
@@ -780,9 +798,10 @@
       });
       var mapRect = map.getContainer().getBoundingClientRect();
       places.forEach(function (place) {
-        if (placed.length >= 14) return;
+        if (placed.length >= 10) return;
         var pt = map.latLngToContainerPoint([place.lat, place.lon]);
-        var width = Math.min(118, Math.ceil(place.name.length * 5.4) + 8);
+        var width = Math.ceil(place.name.length * 5.6) + 8;
+        if (width > 132) return;
         var box = {
           left: mapRect.left + pt.x - width / 2,
           top: mapRect.top + pt.y + 4,
@@ -800,7 +819,7 @@
           iconSize: [width, 14],
           iconAnchor: [width / 2, -2],
         });
-        L.marker([place.lat, place.lon], { icon: icon, interactive: false, keyboard: false, zIndexOffset: 200 }).addTo(nearbyLayer);
+        L.marker([place.lat, place.lon], { icon: icon, interactive: false, keyboard: false, zIndexOffset: 200, ceNearbyLabel: true }).addTo(nearbyLayer);
       });
     }).catch(function () {});
   }

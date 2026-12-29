@@ -27,6 +27,12 @@
     } catch (err) {}
   }
 
+  function hideCityNameLabels(gl) {
+    ["label_city", "label_city_capital"].forEach(function (id) {
+      setLayerVisible(gl, id, false);
+    });
+  }
+
   function hideWorldPlaceLabels(gl, zoom) {
     ["label_city", "label_city_capital", "label_town", "label_village", "label_other", "poi-landmark"].forEach(function (id) {
       setLayerVisible(gl, id, false);
@@ -83,6 +89,9 @@
       if (settled || map._ceBasemap === "raster") return;
       settled = true;
       try { map.removeLayer(layer); } catch (err) {}
+      try {
+        if (map.attributionControl) map.attributionControl.removeAttribution(VECTOR_ATTR);
+      } catch (err2) {}
       addRaster(map);
       markFailed(map);
     }
@@ -90,25 +99,40 @@
       var el = map.getContainer && map.getContainer();
       return Boolean(el && el.clientWidth > 40 && el.clientHeight > 40);
     }
+    function mapVisible() {
+      var el = map.getContainer && map.getContainer();
+      if (!el || !containerReady()) return false;
+      var rect = el.getBoundingClientRect();
+      var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+      var viewW = window.innerWidth || document.documentElement.clientWidth || 0;
+      return rect.bottom > 0 && rect.right > 0 && rect.top < viewH && rect.left < viewW;
+    }
     function armFailOver() {
       if (settled || map._ceBasemap === "raster") return;
-      if (!containerReady()) {
+      if (!mapVisible()) {
         setTimeout(armFailOver, 400);
         return;
       }
+      try { if (gl && gl.resize) gl.resize(); } catch (err) {}
       setTimeout(function () {
-        if (!settled) failOver();
-      }, 8000);
+        if (settled || map._ceBasemap === "vector") return;
+        if (gl && gl.isStyleLoaded && gl.isStyleLoaded()) {
+          settled = true;
+          map._ceBasemap = "vector";
+          if (map._ceWorldMap) hideWorldPlaceLabels(gl, map.getZoom());
+          else hideCityNameLabels(gl);
+          return;
+        }
+        failOver();
+      }, 20000);
     }
     if (gl) {
       gl.on("load", function () {
         settled = true;
         map._ceBasemap = "vector";
         if (map._ceWorldMap) hideWorldPlaceLabels(gl, map.getZoom());
+        else hideCityNameLabels(gl);
         if (containerReady() && gl.resize) gl.resize();
-      });
-      gl.on("error", function () {
-        if (!settled && containerReady()) failOver();
       });
       armFailOver();
     } else {
