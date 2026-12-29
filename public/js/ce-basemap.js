@@ -213,4 +213,118 @@
       if (wrapLeaflet() || tries > 80) clearInterval(timer);
     }, 50);
   }
+
+  function escapeLabel(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  window.cePaintWorldCityLabels = function (map, layer, pins, opts) {
+    if (!map || !layer || !window.L || !pins) return;
+    opts = opts || {};
+    layer.clearLayers();
+    var mapSize = map.getSize();
+    if (!mapSize || mapSize.x < 40 || mapSize.y < 40) return;
+    var narrow = mapSize.x < 520;
+    var fontPx = narrow ? 10 : 11;
+    var canvas = window.cePaintWorldCityLabels.canvas || (window.cePaintWorldCityLabels.canvas = document.createElement("canvas"));
+    var ctx = canvas.getContext("2d");
+    ctx.font = '600 ' + fontPx + 'px Georgia, "Times New Roman", serif';
+    var pinPts = pins.map(function (p) {
+      return map.latLngToContainerPoint([p.lat, p.lon]);
+    });
+    var placed = [];
+
+    pins.forEach(function (p, index) {
+      var pin = L.marker([p.lat, p.lon], { title: p.name, alt: p.name, keyboard: true }).addTo(layer);
+      var pinEl = pin.getElement && pin.getElement();
+      if (pinEl) {
+        pinEl.setAttribute("aria-label", p.name);
+      }
+      pin.bindTooltip(p.name, {
+        direction: "top",
+        offset: [0, -10],
+        opacity: 1,
+        className: "ce-city-tooltip",
+      });
+      if (p.href) {
+        var linkLabel = opts.linkLabel || "Open the city tour";
+        pin.bindPopup("<strong>" + escapeLabel(p.name) + "</strong><br><a href='" + escapeLabel(p.href) + "'>" + escapeLabel(linkLabel) + "</a>");
+        pin.on("click", function () {
+          window.location.href = p.href;
+        });
+      }
+      var pinPt = pinPts[index];
+      placed.push({ left: pinPt.x - 12, top: pinPt.y - 36, right: pinPt.x + 12, bottom: pinPt.y + 2 });
+    });
+
+    function nearestOther(index) {
+      var best = Infinity;
+      var pt = pinPts[index];
+      for (var i = 0; i < pinPts.length; i++) {
+        if (i === index) continue;
+        var dx = pt.x - pinPts[i].x;
+        var dy = pt.y - pinPts[i].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < best) best = dist;
+      }
+      return best;
+    }
+
+    function overlapArea(a, b) {
+      var widthOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      var heightOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (widthOverlap <= 0 || heightOverlap <= 0) return 0;
+      return widthOverlap * heightOverlap;
+    }
+
+    var crowdPx = narrow ? 54 : mapSize.x < 900 ? 62 : 74;
+    pins.forEach(function (p, index) {
+      if (nearestOther(index) < crowdPx) return;
+      var pt = pinPts[index];
+      var w = Math.ceil(ctx.measureText(p.name).width) + 12;
+      var h = narrow ? 16 : 17;
+      var gap = 11;
+      var options = [
+        [-gap, Math.round(h / 2)],
+        [w + gap, Math.round(h / 2)],
+        [Math.round(w / 2), -gap],
+        [Math.round(w / 2), h + gap + 8],
+      ];
+      var chosen = null;
+      var anchor = null;
+      for (var i = 0; i < options.length; i++) {
+        var left = pt.x - options[i][0];
+        var top = pt.y - options[i][1];
+        var box = { left: left, top: top, right: left + w, bottom: top + h };
+        if (box.left < 3 || box.top < 3 || box.right > mapSize.x - 3 || box.bottom > mapSize.y - 3) continue;
+        if (placed.some(function (other) { return overlapArea(box, other) > 0; })) continue;
+        var cx = (box.left + box.right) / 2;
+        var cy = (box.top + box.bottom) / 2;
+        var own = Math.sqrt((cx - pt.x) * (cx - pt.x) + (cy - pt.y) * (cy - pt.y));
+        if (own > 28) continue;
+        var stolen = pinPts.some(function (other, otherIndex) {
+          if (otherIndex === index) return false;
+          var dist = Math.sqrt((cx - other.x) * (cx - other.x) + (cy - other.y) * (cy - other.y));
+          return dist <= own + 6;
+        });
+        if (stolen) continue;
+        chosen = box;
+        anchor = options[i];
+        break;
+      }
+      if (!chosen) return;
+      placed.push(chosen);
+      var icon = L.divIcon({
+        className: "ce-map-label",
+        html: "<span>" + escapeLabel(p.name) + "</span>",
+        iconSize: [w, h],
+        iconAnchor: anchor,
+      });
+      L.marker([p.lat, p.lon], { icon: icon, interactive: false, keyboard: false }).addTo(layer);
+    });
+  };
 })();

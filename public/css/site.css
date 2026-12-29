@@ -86,18 +86,29 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 }
 .ce-map-label span {
   display: inline-block;
-  padding: 1px 5px;
+  padding: 0 3px;
   background: #fbf6ec;
   border: 1px solid #d0c0a6;
   color: #16110c;
-  font: 600 11px/1.15 Georgia, "Times New Roman", serif;
+  font: 600 11px/1.1 Georgia, "Times New Roman", serif;
   white-space: nowrap;
   box-shadow: 0 1px 2px rgba(22, 17, 12, 0.12);
+}
+.leaflet-tooltip.ce-city-tooltip {
+  padding: 1px 4px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 10px/1.15 Georgia, "Times New Roman", serif;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.12);
+}
+.leaflet-tooltip.ce-city-tooltip::before {
+  border-top-color: #d0c0a6;
 }
 @media (max-width: 519px) {
   .ce-map-label span {
     font-size: 10px;
-    padding: 1px 4px;
+    padding: 0 3px;
   }
 }
 .maplibregl-canvas,
@@ -702,11 +713,11 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 2px 6px;
+  padding: 1px 4px;
   background: #fbf6ec;
   border: 1px solid #d0c0a6;
   color: #16110c;
-  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  font: 600 11px/1.15 Georgia, "Times New Roman", serif;
   white-space: normal;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
@@ -715,11 +726,27 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   border-color: #3b5538;
   color: #243524;
 }
+.ce-nearby-label {
+  background: transparent;
+  border: 0;
+}
+.ce-nearby-label span {
+  display: inline-block;
+  max-width: 118px;
+  padding: 0 3px;
+  color: #3d342c;
+  font: 600 10px/1.15 "Noto Sans", "Segoe UI", sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 1px 0 #fff;
+}
 .leaflet-tooltip.ce-stop-tooltip {
+  padding: 1px 4px;
   background: #fbf6ec;
   border: 1px solid #d0c0a6;
   color: #16110c;
-  font: 600 12px/1.2 Georgia, "Times New Roman", serif;
+  font: 600 10px/1.15 Georgia, "Times New Roman", serif;
   box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
 }
 .leaflet-popup-content {

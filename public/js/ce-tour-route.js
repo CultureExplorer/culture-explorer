@@ -40,17 +40,17 @@
   function labelWidth(text) {
     var canvas = labelWidth.canvas || (labelWidth.canvas = document.createElement("canvas"));
     var ctx = canvas.getContext("2d");
-    ctx.font = '600 12px Georgia, "Times New Roman", serif';
-    var cap = (mapEl && mapEl.clientWidth && mapEl.clientWidth < 520) ? 132 : 168;
-    return Math.min(cap, Math.ceil(ctx.measureText(text).width) + 18);
+    ctx.font = '600 11px Georgia, "Times New Roman", serif';
+    var cap = (mapEl && mapEl.clientWidth && mapEl.clientWidth < 520) ? 124 : 156;
+    return Math.min(cap, Math.ceil(ctx.measureText(text).width) + 12);
   }
 
   function labelHeight(text, width) {
     var canvas = labelWidth.canvas || (labelWidth.canvas = document.createElement("canvas"));
     var ctx = canvas.getContext("2d");
-    ctx.font = '600 12px Georgia, "Times New Roman", serif';
-    var full = Math.ceil(ctx.measureText(text).width) + 18;
-    return full > width ? 36 : 22;
+    ctx.font = '600 11px Georgia, "Times New Roman", serif';
+    var full = Math.ceil(ctx.measureText(text).width) + 12;
+    return full > width ? 30 : 18;
   }
 
   function readStops() {
@@ -252,6 +252,7 @@
     labelsBound = true;
     map.on("zoomend moveend resize", function () {
       paintStopLabels(map, readStops());
+      scheduleNearby(map);
     });
   }
 
@@ -418,6 +419,7 @@
       }
     });
     paintStopLabels(map, stops);
+    scheduleNearby(map);
     var chosen = markers[selectedIndex];
     if (chosen && map && shouldPan) {
       map.panTo(chosen.getLatLng(), { animate: true });
@@ -581,6 +583,7 @@
       bindStops();
       frameDay(map, markerList(map));
       paintStopLabels(map, readStops());
+      scheduleNearby(map);
     }
   }
 
@@ -620,6 +623,188 @@
   setTimeout(function () {
     if (!tourLocked()) bindStops();
   }, 2400);
+  var nearbyLayer = null;
+  var nearbyTimer = 0;
+  var nearbySeq = 0;
+  var tileTemplatePromise = null;
+  var tileCache = {};
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === "1") resolve();
+        else existing.addEventListener("load", function () { resolve(); });
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = src;
+      script.onload = function () {
+        script.dataset.loaded = "1";
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  function latinPlaceName(props) {
+    var keys = ["name:en", "name:latin", "name:ja-Latn", "name"];
+    for (var i = 0; i < keys.length; i++) {
+      var value = props[keys[i]];
+      if (!value) continue;
+      if (/[^\u0000-\u024F]/.test(value)) continue;
+      if (/^(gap|gap kids)$/i.test(value)) continue;
+      if (/^(cours|course)\b/i.test(value)) continue;
+      if (/\b(shop|store|bookshop|libreria)\b/i.test(value)) continue;
+      return value;
+    }
+    return "";
+  }
+
+  function tilePoint(lat, lon, z) {
+    var n = Math.pow(2, z);
+    var x = ((lon + 180) / 360) * n;
+    var latRad = (lat * Math.PI) / 180;
+    var y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+    return { x: x, y: y, z: z };
+  }
+
+  function tileTemplate() {
+    if (!tileTemplatePromise) {
+      tileTemplatePromise = fetch("https://tiles.openfreemap.org/planet")
+        .then(function (res) { return res.json(); })
+        .then(function (meta) { return meta.tiles && meta.tiles[0]; });
+    }
+    return tileTemplatePromise;
+  }
+
+  function readTile(url) {
+    if (tileCache[url]) return tileCache[url];
+    tileCache[url] = fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("tile");
+      return res.arrayBuffer();
+    });
+    return tileCache[url];
+  }
+
+  function scheduleNearby(map) {
+    clearTimeout(nearbyTimer);
+    nearbyTimer = setTimeout(function () { paintNearbyPlaces(map); }, 180);
+  }
+
+  function paintNearbyPlaces(map) {
+    if (!map || !window.L || tourLocked()) return;
+    if (!nearbyLayer) nearbyLayer = L.layerGroup().addTo(map);
+    if (map.getZoom() >= 15) {
+      nearbyLayer.clearLayers();
+      return;
+    }
+    var seq = ++nearbySeq;
+    var bounds = map.getBounds();
+    Promise.all([
+      loadScript("/js/ce-vector-tile.js"),
+      tileTemplate(),
+    ]).then(function (parts) {
+      var template = parts[1];
+      var decoder = window.CEVectorTile;
+      if (!template || !decoder || !decoder.VectorTile || !decoder.Pbf) return null;
+      var z = 14;
+      var nw = tilePoint(bounds.getNorth(), bounds.getWest(), z);
+      var se = tilePoint(bounds.getSouth(), bounds.getEast(), z);
+      var minX = Math.floor(Math.min(nw.x, se.x));
+      var maxX = Math.floor(Math.max(nw.x, se.x));
+      var minY = Math.floor(Math.min(nw.y, se.y));
+      var maxY = Math.floor(Math.max(nw.y, se.y));
+      var tiles = [];
+      for (var x = minX; x <= maxX; x++) {
+        for (var y = minY; y <= maxY; y++) tiles.push({ x: x, y: y });
+      }
+      var center = map.getCenter();
+      var mid = tilePoint(center.lat, center.lng, z);
+      tiles.sort(function (a, b) {
+        var da = Math.abs(a.x + 0.5 - mid.x) + Math.abs(a.y + 0.5 - mid.y);
+        var db = Math.abs(b.x + 0.5 - mid.x) + Math.abs(b.y + 0.5 - mid.y);
+        return da - db;
+      });
+      tiles = tiles.slice(0, 8);
+      return Promise.all(tiles.map(function (tile) {
+        var url = template.replace("{z}", z).replace("{x}", tile.x).replace("{y}", tile.y);
+        return readTile(url).then(function (buf) {
+          var vt = new decoder.VectorTile(new decoder.Pbf(buf));
+          var layer = vt.layers.poi;
+          var places = [];
+          if (!layer) return places;
+          for (var i = 0; i < layer.length; i++) {
+            var feature = layer.feature(i);
+            var props = feature.properties || {};
+            var kind = props.class;
+            if (["attraction", "castle", "historic", "museum", "place_of_worship", "park", "garden", "monument", "theatre"].indexOf(kind) < 0) continue;
+            if (props.subclass === "viewpoint") continue;
+            if (Number(props.rank) > 36) continue;
+            var name = latinPlaceName(props);
+            if (!name || name.length > 34) continue;
+            var geom = feature.loadGeometry();
+            if (!geom.length || !geom[0].length) continue;
+            var point = geom[0][0];
+            var size = feature.extent || 4096;
+            var lon = ((tile.x + point.x / size) / Math.pow(2, z)) * 360 - 180;
+            var n = Math.PI - (2 * Math.PI * (tile.y + point.y / size)) / Math.pow(2, z);
+            var lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+            if (!bounds.contains([lat, lon])) continue;
+            places.push({ name: name, lat: lat, lon: lon, rank: Number(props.rank) || 99 });
+          }
+          return places;
+        }).catch(function () { return []; });
+      }));
+    }).then(function (groups) {
+      if (!groups || seq !== nearbySeq || !nearbyLayer) return;
+      if (map.getZoom() >= 15) {
+        nearbyLayer.clearLayers();
+        return;
+      }
+      var places = [];
+      var seen = {};
+      groups.forEach(function (group) { places = places.concat(group); });
+      places.sort(function (a, b) { return a.rank - b.rank; });
+      places = places.filter(function (place) {
+        var key = place.name.toLowerCase();
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+      nearbyLayer.clearLayers();
+      var placed = [];
+      var stopBoxes = Array.prototype.map.call(document.querySelectorAll(".ce-stop-label, .ce-stop-pin"), function (el) {
+        return el.getBoundingClientRect();
+      });
+      var mapRect = map.getContainer().getBoundingClientRect();
+      places.forEach(function (place) {
+        if (placed.length >= 14) return;
+        var pt = map.latLngToContainerPoint([place.lat, place.lon]);
+        var width = Math.min(118, Math.ceil(place.name.length * 5.4) + 8);
+        var box = {
+          left: mapRect.left + pt.x - width / 2,
+          top: mapRect.top + pt.y + 4,
+          right: mapRect.left + pt.x + width / 2,
+          bottom: mapRect.top + pt.y + 18,
+        };
+        var hits = placed.concat(stopBoxes).some(function (other) {
+          return !(box.right < other.left || box.left > other.right || box.bottom < other.top || box.top > other.bottom);
+        });
+        if (hits) return;
+        placed.push(box);
+        var icon = L.divIcon({
+          className: "ce-nearby-label",
+          html: "<span>" + escapeHtml(place.name) + "</span>",
+          iconSize: [width, 14],
+          iconAnchor: [width / 2, -2],
+        });
+        L.marker([place.lat, place.lon], { icon: icon, interactive: false, keyboard: false, zIndexOffset: 200 }).addTo(nearbyLayer);
+      });
+    }).catch(function () {});
+  }
+
   var labelWatch = setInterval(function () {
     if (tourLocked()) return;
     var map = currentMap();
