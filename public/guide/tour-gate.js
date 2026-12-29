@@ -302,9 +302,9 @@
       </form>
       <p class="ce-tour-gate__hint">
         ${sevenGate
-          ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours of subscribing. Now and then it can take a little longer. If you're still waiting after a day, write to us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
+          ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
           : paidGate
-            ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours of subscribing. Now and then it can take a little longer. If you're still waiting after a day, write to us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
+            ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
             : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
       </p>`;
     bindEmail();
@@ -361,8 +361,8 @@
 
   function friendlyAccessError(message) {
     const text = String(message || "");
-    if (/no substack subscription found/i.test(text) || /not found/i.test(text)) {
-      return "We could not find a Culture Explorer subscription for that email. New subscriptions usually take a few hours to arrive. If you're still waiting after a day, write to us at admin@thecultureexplorer.com.";
+    if (/no substack subscription found/i.test(text)) {
+      return "We could not find a Culture Explorer subscription for that email. It usually takes a few hours for a new subscription to reach the website. If you're still waiting after a day, write to us at admin@thecultureexplorer.com.";
     }
     return text;
   }

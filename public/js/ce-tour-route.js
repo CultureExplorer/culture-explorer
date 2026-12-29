@@ -214,7 +214,7 @@
       ? '<p class="ce-route-day"><a href="' + dayUrl + '" target="_blank" rel="noopener">Open today’s walking route in Google Maps</a></p>'
       : "";
     var intro = dayUrl
-      ? "Each stop is numbered with the day. Open any stop in Google Maps, or use the walking links to follow the day in order. Use this list if the map is slow to load."
+      ? "Open any stop in Google Maps, or follow the walking links from one stop to the next. You can use this list if the map is slow to load."
       : "Each stop is numbered with the day. Use this list if the map is slow to load.";
     box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">" + intro + "</p>" + dayLink + "<ol>" + items + "</ol>";
     box.querySelectorAll("[data-stop-index]").forEach(function (btn) {

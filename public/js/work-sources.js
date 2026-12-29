@@ -136,7 +136,9 @@
     if (!slug) return;
     Promise.all([
       fetch("/data/work-sources.json").then(function (res) { return res.ok ? res.json() : {}; }),
-      fetch("/guide/sculptures/" + encodeURIComponent(slug) + ".json").then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; }),
+      document.getElementById("sculpture-viewer-config") || document.querySelector('script[src="/guide/sculpture-viewer.js"]')
+        ? fetch("/guide/sculptures/" + encodeURIComponent(slug) + ".json").then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; })
+        : Promise.resolve(null),
     ])
       .then(function (pair) {
         var entry = (pair[0] && pair[0][slug]) || null;

@@ -152,7 +152,7 @@ import tail from "../live/reading.tail.html?raw"
           access.id = "community-access-note";
           access.className = "quiet";
           access.style.marginTop = "1rem";
-          access.textContent = "A free Culture Explorer newsletter subscription includes occasional access to subscriber community discussions. Paid and Founding Culture Explorer newsletter subscriptions include full access to all four community groups, including the Culture Explorer Book Club.";
+          access.textContent = "Free subscribers are invited to some of our community discussions. Paid and Founding Culture Explorer newsletter subscriptions include all four groups, including the Book Club.";
           var card = club.querySelector(".book-club-now__card > div");
           if (card) card.appendChild(access);
         }
@@ -163,7 +163,7 @@ import tail from "../live/reading.tail.html?raw"
           var chat = ((card.querySelector(".lib-chat") || {}).textContent || "").trim();
           note.textContent = chat.indexOf("Book Club") !== -1
             ? "Included with Paid and Founding Culture Explorer newsletter subscriptions."
-            : "Subscriber discussion. Free subscribers get occasional access. Paid and Founding subscribers get full access.";
+            : "Free subscribers join some discussions. Paid and Founding subscribers join them all.";
           var join = card.querySelector(".lib-join");
           if (join) join.insertAdjacentElement("beforebegin", note);
           else card.appendChild(note);

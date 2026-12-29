@@ -916,6 +916,13 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   background: var(--cream);
   font-size: 0.98rem;
 }
+.member-compare caption {
+  caption-side: top;
+  text-align: left;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+}
 .member-compare th,
 .member-compare td {
   border: 1px solid var(--rule);
@@ -981,6 +988,12 @@ body:has(#gallery-grid) .page-hero h1 {
   .member-compare td {
     display: block;
     width: 100%;
+  }
+  .member-compare caption {
+    display: block;
+    width: 100%;
+    max-width: none;
+    white-space: normal;
   }
   .member-compare thead {
     position: absolute;
