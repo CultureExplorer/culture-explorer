@@ -7,12 +7,27 @@ const CAMPAIGNS = new Set([
   "x",
 ]);
 
+function galleryRedirectPath(pathname) {
+  if (pathname === "/atlas" || pathname === "/atlas/" || pathname === "/atlas.html") {
+    return "/museum/";
+  }
+  if (pathname.startsWith("/atlas/")) {
+    const rest = pathname.slice("/atlas/".length);
+    return rest ? `/museum/${rest}` : "/museum/";
+  }
+  return null;
+}
+
+function rewriteGalleryPath(path) {
+  return galleryRedirectPath(path) || path;
+}
+
 function campaignTarget(pathname) {
   const match = pathname.match(/^\/c\/([^/]+)(\/.*)?$/);
   if (!match || !CAMPAIGNS.has(match[1])) return null;
   const rest = match[2];
   if (!rest || rest === "/") return "/";
-  return rest;
+  return rewriteGalleryPath(rest);
 }
 
 async function pageFor(request, env, path) {
@@ -36,6 +51,12 @@ async function pageFor(request, env, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const galleryPath = galleryRedirectPath(url.pathname);
+    if (galleryPath) {
+      const destination = new URL(galleryPath + url.search, url.origin);
+      return Response.redirect(destination, 301);
+    }
+
     const target = campaignTarget(url.pathname);
     if (!target) return env.ASSETS.fetch(request);
 
