@@ -144,13 +144,22 @@
       return;
     }
     var walk = walkText(cityData, stopId, nextId, nextName);
-    var html = unlockedMarkup(stop, walk, stopId);
+    var html = unlockedMarkup(stop, walk, stopId, cityData.reviewed);
     if (existing && existing.getAttribute("data-ce-logistics-for") === stopId + ">" + nextId) return;
     if (existing) existing.remove();
     stopEl.insertAdjacentHTML("beforeend", html);
   }
 
-  function unlockedMarkup(stop, walk, stopId) {
+  function unlockedMarkup(stop, walk, stopId, cityReviewed) {
+    var official = stop.official
+      ? '<p class="ce-logistics__official"><a href="' +
+        escapeAttr(stop.official) +
+        '" target="_blank" rel="noopener noreferrer">Official hours and tickets</a></p>'
+      : "";
+    var access = stop.access
+      ? "<div><dt>Access</dt><dd>" + escapeHtml(stop.access) + "</dd></div>"
+      : "";
+    var reviewed = stop.reviewed || cityReviewed || "";
     return (
       '<aside class="ce-logistics" data-ce-logistics-for="' +
       escapeAttr((stopId || "") + ">" + (walk.nextId || "")) +
@@ -167,7 +176,12 @@
       escapeHtml(stop.time) +
       (walk.text ? " " + escapeHtml(walk.text) : "") +
       "</dd></div>" +
+      access +
       "</dl>" +
+      official +
+      (reviewed
+        ? '<p class="ce-logistics__reviewed">Last reviewed ' + escapeHtml(reviewed) + ".</p>"
+        : "") +
       '<p class="ce-logistics__confirm">Confirm seasonal and holiday hours before you visit.</p>' +
       "</aside>"
     );

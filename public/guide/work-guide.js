@@ -56,11 +56,11 @@
 
   const DEMO_UFFIZI = {
     question: "Where should I eat near the Uffizi?",
-    answer: "This is a fixed illustrative sample, not a live availability check.\n\nStay within a short walk of the Uffizi and eat in the same quarter that just asked you to look closely.\n\nI Due Fratellini, Via dei Cimatori, is a tiny sandwich window a few minutes north of the gallery. Price band: inexpensive. Order a filled roll and eat standing if the counter is busy.\n\nCantinetta dei Verrazzano, Via dei Tavolini, is a wine bar and bakery in the same historic center streets. Price band: inexpensive to moderate. A glass of wine and a focaccia is enough if you want to keep walking.\n\nOsteria del Cinghiale Bianco, Borgo Santi Apostoli, sits between the Uffizi and the river. Price band: moderate. It is a classic trattoria for a sit-down lunch of Tuscan plates rather than a museum café.\n\nPaid and Founding members can later ask the Dining Concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
+    answer: "This is a fixed illustrative sample, not a live availability check. Last checked 29 December 2026.\n\nStay within a short walk of the Uffizi and eat in the same quarter that just asked you to look closely.\n\nI Due Fratellini, Via dei Cimatori 38/r, is a tiny sandwich window a few minutes north of the gallery. Price band: inexpensive. Order a filled roll and eat standing if the counter is busy. No official booking page was verified for this sample.\n\nCantinetta dei Verrazzano, Via dei Tavolini 18/r, is a bakery, café, and wine bar. The official page lists Monday to Saturday, 8:00–16:00, and closed Sunday. Price band: inexpensive to moderate. Official page: https://www.verrazzano.com/en/the-cantinetta-in-florence/\n\nOsteria del Cinghiale Bianco, Borgo San Jacopo 43/r, is across the river in the Oltrarno, a short walk from Ponte Vecchio. The official page lists dinner daily 18:00–22:30, and lunch on Saturday and Sunday 12:00–14:30. Price band: moderate. Official page: https://www.cinghialebianco.net/\n\nPaid and Founding members can later ask the Dining Concierge for a particular evening table. For this afternoon, a modest lunch nearby is the kinder plan.",
   };
 
   const DEMO_PRIMAVERA = {
-    question: "What's the hidden story in today's painting?",
+    question: "What's the hidden story in Primavera?",
     answer: "Look first, and let Primavera keep its secret for a few quiet minutes.\n\nOn the right, Zephyrus, the blue-skinned wind, rushes in and seizes the nymph Chloris. Flowers leave her mouth as she turns, and the same passage becomes Flora, richly dressed, scattering roses on the ground. Read that right-hand group as one metamorphosis: pursuit, change, then spring walking forward.\n\nOn the left, Mercury raises his staff and disperses the clouds. The Three Graces dance in a linked circle between him and the center.\n\nVenus stands slightly behind the others, framed by the dark opening in the orange grove. Her quiet pose holds the picture while desire, dance, and weather move around her.\n\nThis sample is a written demonstration of the Guide’s voice, not a live answer. Signed-in members get a live reply tailored to the question they ask.",
   };
 
@@ -88,7 +88,7 @@
   function demoFor(question) {
     const key = normalizeQuestion(question);
     if (key === normalizeQuestion(DEMO_UFFIZI.question)) return DEMO_UFFIZI;
-    if (key === normalizeQuestion("What's the hidden story in today's painting?")) return paintingDemo();
+    if (key === normalizeQuestion("What's the hidden story in Primavera?") || key === normalizeQuestion("What's the hidden story in today's painting?")) return DEMO_PRIMAVERA;
     if (key === normalizeQuestion(DEMO_ROME.question) || key.indexOf("3 unhurried days in rome") !== -1) return DEMO_ROME;
     if (key === normalizeQuestion(DEMO_FLORENCE.question) || key.indexOf("3 unhurried days in florence") !== -1) return DEMO_FLORENCE;
     return DEMO_ROME;
@@ -640,7 +640,13 @@
   function formatText(s) {
     return escapeHtml(s)
       .split(/\n{2,}/)
-      .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+      .map((p) => `<p>${linkify(p.replace(/\n/g, "<br>"))}</p>`)
       .join("");
+  }
+
+  function linkify(html) {
+    return String(html || "").replace(/https:\/\/[^\s<]+/g, function (url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>";
+    });
   }
 })();

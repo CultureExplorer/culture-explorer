@@ -16,6 +16,16 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+.skip-link {
+  position: absolute;
+  left: 0.8rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.45rem 0.75rem;
+}
+.skip-link:focus { top: 0.6rem; }
 html { scroll-behavior: smooth; }
 html, body { margin: 0; padding: 0; }
 body {
@@ -412,6 +422,7 @@ textarea.notes {
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 2.2rem; }
 .site-footer a { color: #e8dcc8; }
 .site-footer a:hover { color: #fff; }
+.site-footer h2,
 .site-footer h3 { font-size: 1.2rem; margin-bottom: 0.55rem; }
 .foot-links { display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .legal {
@@ -691,6 +702,13 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   outline: 2px solid #3b5538;
   outline-offset: 6px;
 }
+.ce-day-plain {
+  margin: 0.15rem 0 0.55rem;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+.ce-route-day { margin: 0.4rem 0 0.8rem; }
 .ce-route-fallback {
   margin: 1rem 0 1.3rem;
   padding: 1.15rem 1.2rem 1.05rem;
@@ -803,10 +821,19 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   flex-direction: column;
   flex: 1;
 }
+.gallery-heading {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
 #gallery-grid .card h3 {
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   margin-bottom: 0.2rem;
   line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.3em;
 }
 #gallery-grid .card p {
   font-size: 0.9rem;

@@ -44,6 +44,23 @@
   line-height: 1.55;
 }
 
+.ce-logistics__official {
+  margin: 0.75rem 0 0;
+}
+
+.ce-logistics__official a {
+  border-bottom: 1px solid var(--rule, #d0c0a6);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ce-logistics__reviewed {
+  margin: 0.45rem 0 0;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 .ce-logistics__confirm {
   margin: 0.75rem 0 0;
   color: var(--ink-3, #6e6254);

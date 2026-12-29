@@ -61,6 +61,20 @@
     return box;
   }
 
+  function mapsWalkUrl(coords) {
+    var points = (coords || []).filter(function (pair) {
+      return pair && pair.length >= 2 && isFinite(pair[0]) && isFinite(pair[1]);
+    });
+    if (points.length < 2) return "";
+    var origin = points[0][0] + "," + points[0][1];
+    var dest = points[points.length - 1][0] + "," + points[points.length - 1][1];
+    var mid = points.slice(1, -1).map(function (pair) { return pair[0] + "," + pair[1]; });
+    var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin) +
+      "&destination=" + encodeURIComponent(dest) + "&travelmode=walking";
+    if (mid.length) url += "&waypoints=" + encodeURIComponent(mid.join("|"));
+    return url;
+  }
+
   function tourLocked() {
     return document.documentElement.classList.contains("ce-tour-gated")
       || document.documentElement.classList.contains("ce-tour-pending");
@@ -80,15 +94,23 @@
     }
     var box = routeBox();
     box.hidden = false;
+    var dayUrl = mapsWalkUrl(coords);
     var items = stops.map(function (stop, i) {
       var pair = coords[i];
-      var dir = pair
-        ? ' <a href="https://www.openstreetmap.org/?mlat=' + pair[0] + "&mlon=" + pair[1] + "#map=17/" + pair[0] + "/" + pair[1] + '" target="_blank" rel="noopener">Directions</a>'
-        : "";
+      var next = coords[i + 1];
+      var dir = "";
+      if (pair && next) {
+        dir = ' <a href="' + mapsWalkUrl([pair, next]) + '" target="_blank" rel="noopener">Walk to the next stop</a>';
+      } else if (pair) {
+        dir = ' <a href="https://www.google.com/maps/search/?api=1&query=' + pair[0] + "," + pair[1] + '" target="_blank" rel="noopener">Open this stop in Google Maps</a>';
+      }
       return "<li><button type=\"button\" class=\"ce-route-stop" + (i === selectedIndex ? " is-on" : "") + "\" data-stop-index=\"" + i + "\">" +
         "<span class=\"ce-route-num\">" + (i + 1) + "</span> " + stop.name + "</button>" + dir + "</li>";
     }).join("");
-    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">Each stop is numbered with the day. Use this list if the map is slow to load.</p><ol>" + items + "</ol>";
+    var dayLink = dayUrl
+      ? '<p class="ce-route-day"><a href="' + dayUrl + '" target="_blank" rel="noopener">Open today’s walking route in Google Maps</a></p>'
+      : "";
+    box.innerHTML = "<h2>Today’s walk, in order</h2><p class=\"muted\">Each stop is numbered with the day. The walking links open Google Maps with the stops in order. Use this list if the map is slow to load.</p>" + dayLink + "<ol>" + items + "</ol>";
     box.querySelectorAll("[data-stop-index]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         selectStop(Number(btn.getAttribute("data-stop-index")));
@@ -286,7 +308,6 @@
       stop.el.dataset.ceBound = "1";
       stop.el.setAttribute("tabindex", "0");
       stop.el.setAttribute("role", "button");
-      stop.el.setAttribute("aria-label", "Stop " + (stop.index + 1) + ": " + stop.name);
       stop.el.addEventListener("click", function () { selectStop(stop.index); });
       stop.el.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " ") {
@@ -383,4 +404,10 @@
     restoreDay();
     bindStops();
   }, 400);
+  setTimeout(function () {
+    if (!tourLocked()) bindStops();
+  }, 1200);
+  setTimeout(function () {
+    if (!tourLocked()) bindStops();
+  }, 2400);
 })();

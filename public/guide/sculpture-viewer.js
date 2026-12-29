@@ -171,8 +171,10 @@
     ritual.append(photoPane);
     if (scanPane) ritual.append(scanPane);
 
-    const lightbox = buildLightbox();
+    var lightbox = null;
+    lightbox = buildLightbox();
     document.body.appendChild(lightbox.root);
+    showPhoto(0);
 
     if (photosBtn && scanBtn) {
       photosBtn.addEventListener("click", function () { setMode("photos"); });
@@ -186,13 +188,11 @@
 
     document.addEventListener("keydown", onKey);
 
-    showPhoto(0);
-
     function toggleBtn(label, pressed) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+      btn.setAttribute("aria-selected", pressed ? "true" : "false");
       btn.textContent = label;
       return btn;
     }
@@ -201,8 +201,8 @@
       if (!hasScan || !photosBtn || !scanBtn || !scanPane) return;
       mode = next;
       const photosOn = mode === "photos";
-      photosBtn.setAttribute("aria-pressed", photosOn ? "true" : "false");
-      scanBtn.setAttribute("aria-pressed", photosOn ? "false" : "true");
+      photosBtn.setAttribute("aria-selected", photosOn ? "true" : "false");
+      scanBtn.setAttribute("aria-selected", photosOn ? "false" : "true");
       photoPane.hidden = !photosOn;
       scanPane.hidden = photosOn;
       if (!photosOn) mountScan();
@@ -226,13 +226,18 @@
       scanFrame.innerHTML = "";
       const notice = el("div", "sv-scan-fallback");
       const copy = el("p", "sv-scan-fallback__copy");
-      copy.textContent = "3D view isn't available in this browser.";
+      copy.textContent = "The 3D view could not load. The photographs are still here.";
+      const photosBack = document.createElement("button");
+      photosBack.type = "button";
+      photosBack.className = "sv-scan-fallback__photos";
+      photosBack.textContent = "Back to photos";
+      photosBack.addEventListener("click", function () { setMode("photos"); });
       const link = document.createElement("a");
       link.href = sketchfabUrl(config.scan.uid);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "Open the model on Sketchfab";
-      notice.append(copy, link);
+      notice.append(copy, photosBack, link);
       scanFrame.appendChild(notice);
     }
 
@@ -286,10 +291,11 @@
         btn.classList.toggle("is-active", on);
         btn.setAttribute("aria-selected", on ? "true" : "false");
       });
-      if (!lightbox.root.hidden) lightbox.show(photo);
+      if (lightbox && lightbox.root && !lightbox.root.hidden) lightbox.show(photo);
     }
 
     function onKey(ev) {
+      if (!lightbox || !lightbox.root) return;
       if (lightbox.root.hidden) {
         if (mode !== "photos") return;
         if (ev.key === "ArrowLeft") { ev.preventDefault(); showPhoto(index - 1); }
