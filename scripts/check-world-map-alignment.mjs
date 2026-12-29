@@ -90,6 +90,7 @@ try {
     const page = await browser.newPage();
     await page.setViewport({ width, height: width < 500 ? 844 : 900 });
     for (const [name, path, selector] of pages) {
+      await page.setViewport({ width, height: width < 500 ? 844 : 900 });
       await page.goto(base + path, { waitUntil: "networkidle2", timeout: 60000 });
       await page.evaluate((selector) => {
         document.querySelector(selector)?.scrollIntoView({ block: "center" });
