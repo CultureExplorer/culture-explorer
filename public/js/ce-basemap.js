@@ -1,25 +1,187 @@
 (function () {
-  var BASE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
-  var ATTR = "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors";
+  var STYLE_URL = "/maps/english-positron.json";
+  var VECTOR_ATTR = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
+  var RASTER_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  var RASTER_ATTR = "Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors";
+  var WORLD_BOUNDS = [[-85.05112878, -180], [85.05112878, 180]];
+
+  function markFailed(map) {
+    if (!map || map._ceBasemapFailed) return;
+    map._ceBasemapFailed = true;
+    try { map.fire("ce-basemap-failed"); } catch (err) {}
+    window.dispatchEvent(new CustomEvent("ce-basemap-failed", { detail: { map: map } }));
+  }
+
+  function webglAvailable() {
+    try {
+      var canvas = document.createElement("canvas");
+      return Boolean(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setLayerVisible(gl, id, visible) {
+    try {
+      if (gl.getLayer(id)) gl.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
+    } catch (err) {}
+  }
+
+  function hideWorldPlaceLabels(gl, zoom) {
+    ["label_city", "label_city_capital", "label_town", "label_village", "label_other", "poi-landmark"].forEach(function (id) {
+      setLayerVisible(gl, id, false);
+    });
+    var showCountries = typeof zoom === "number" && zoom >= 3.6;
+    ["label_country_1", "label_country_2", "label_country_3", "label_state"].forEach(function (id) {
+      setLayerVisible(gl, id, showCountries);
+    });
+  }
+
+  function syncWorldLabels(map) {
+    if (!map) return;
+    var zoom = map.getZoom ? map.getZoom() : 0;
+    map.eachLayer(function (layer) {
+      var gl = layer.getMaplibreMap && layer.getMaplibreMap();
+      if (!gl) return;
+      if (gl.isStyleLoaded && gl.isStyleLoaded()) hideWorldPlaceLabels(gl, zoom);
+      else gl.on("load", function () { hideWorldPlaceLabels(gl, map.getZoom()); });
+    });
+  }
+
+  function limitWorldCopies(map) {
+    if (!map) return;
+    map.options.worldCopyJump = false;
+    map.options.maxBoundsViscosity = 1;
+    if (map.options.maxBounds) return;
+    if (map._loaded && map._lastCenter) map.setMaxBounds(WORLD_BOUNDS);
+    else map.options.maxBounds = L.latLngBounds(WORLD_BOUNDS);
+  }
 
   function addRaster(map) {
     if (!window.L || !map) return null;
-    var base = L.tileLayer(BASE_URL, {
-      attribution: ATTR,
-      maxZoom: 14,
-      maxNativeZoom: 14,
+    var base = L.tileLayer(RASTER_URL, {
+      attribution: RASTER_ATTR,
+      maxZoom: 18,
+      maxNativeZoom: 16,
+      noWrap: true,
+      bounds: WORLD_BOUNDS,
     }).addTo(map);
     map._ceBasemap = "raster";
     return base;
   }
 
+  function addVector(map) {
+    if (!window.L || !L.maplibreGL || !window.maplibregl || !webglAvailable()) return null;
+    var layer = L.maplibreGL({
+      style: STYLE_URL,
+      attribution: VECTOR_ATTR,
+      renderWorldCopies: false,
+    }).addTo(map);
+    var gl = layer.getMaplibreMap && layer.getMaplibreMap();
+    var settled = false;
+    function failOver() {
+      if (settled || map._ceBasemap === "raster") return;
+      settled = true;
+      try { map.removeLayer(layer); } catch (err) {}
+      addRaster(map);
+      markFailed(map);
+    }
+    function containerReady() {
+      var el = map.getContainer && map.getContainer();
+      return Boolean(el && el.clientWidth > 40 && el.clientHeight > 40);
+    }
+    function armFailOver() {
+      if (settled || map._ceBasemap === "raster") return;
+      if (!containerReady()) {
+        setTimeout(armFailOver, 400);
+        return;
+      }
+      setTimeout(function () {
+        if (!settled) failOver();
+      }, 8000);
+    }
+    if (gl) {
+      gl.on("load", function () {
+        settled = true;
+        map._ceBasemap = "vector";
+        if (map._ceWorldMap) hideWorldPlaceLabels(gl, map.getZoom());
+        if (containerReady() && gl.resize) gl.resize();
+      });
+      gl.on("error", function () {
+        if (!settled && containerReady()) failOver();
+      });
+      armFailOver();
+    } else {
+      armFailOver();
+    }
+    return layer;
+  }
+
+  window.ceRefreshMap = function (map) {
+    if (!map) return;
+    try { map.invalidateSize(); } catch (err) {}
+    map.eachLayer(function (layer) {
+      var gl = layer.getMaplibreMap && layer.getMaplibreMap();
+      if (!gl) return;
+      try { if (gl.resize) gl.resize(); } catch (err2) {}
+      try { if (gl.triggerRepaint) gl.triggerRepaint(); } catch (err3) {}
+    });
+  };
+
   window.ceAddBasemap = function (map) {
+    if (!map) return null;
+    limitWorldCopies(map);
     try {
-      return addRaster(map);
-    } catch (err) {
-      try { map.fire("ce-basemap-failed"); } catch (ignore) {}
-      window.dispatchEvent(new CustomEvent("ce-basemap-failed", { detail: { map: map } }));
+      var vector = addVector(map);
+      if (vector) return vector;
+    } catch (err) {}
+    try {
+      var raster = addRaster(map);
+      markFailed(map);
+      return raster;
+    } catch (err2) {
+      markFailed(map);
       return null;
+    }
+  };
+
+  function worldMinZoom(map) {
+    var size = map.getSize();
+    var px = Math.max(size.x || 0, size.y || 0, 1);
+    return Math.log((px + 1) / 256) / Math.LN2;
+  }
+
+  function mapHasView(map) {
+    return Boolean(map && map._loaded && map._lastCenter);
+  }
+
+  function applyWorldLimit(map) {
+    if (!map || !window.L) return;
+    var minZ = worldMinZoom(map);
+    map.setMinZoom(minZ);
+    if (!mapHasView(map)) return;
+    if (map.getZoom() < minZ) map.setZoom(minZ, { animate: false });
+    if (map.options.maxBounds) map.panInsideBounds(map.options.maxBounds, { animate: false });
+  }
+
+  window.ceConstrainWorldMap = function (map) {
+    if (!map || !window.L) return;
+    map._ceWorldMap = true;
+    syncWorldLabels(map);
+    map.options.zoomSnap = 0;
+    map.options.maxBoundsViscosity = 1;
+    map.options.worldCopyJump = false;
+    if (mapHasView(map)) map.setMaxBounds(WORLD_BOUNDS);
+    else map.options.maxBounds = L.latLngBounds(WORLD_BOUNDS);
+    applyWorldLimit(map);
+    if (!map._ceWorldConstrained) {
+      map._ceWorldConstrained = true;
+      map.on("resize", function () {
+        applyWorldLimit(map);
+      });
+      map.on("zoomend", function () {
+        syncWorldLabels(map);
+      });
     }
   };
 
@@ -30,6 +192,9 @@
       var map = original.apply(this, arguments);
       window.ceLeafletMaps = window.ceLeafletMaps || [];
       window.ceLeafletMaps.push(map);
+      var host = arguments[0];
+      if (typeof host === "string") host = document.getElementById(host);
+      if (host && host.nodeType === 1) host._ceMap = map;
       return map;
     };
     wrapped._ceWrapped = true;

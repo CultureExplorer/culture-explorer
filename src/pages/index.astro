@@ -700,6 +700,9 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js" crossorigin=""></script>
     <script is:inline src="/js/ce-basemap.js"></script>
     <script is:inline define:vars={{ pins: OPEN_CITIES.map((city) => ({ name: city.name, lat: city.lat, lon: city.lon, href: `/cities/${city.slug}/tour/` })) }}>
       (function () {
@@ -708,21 +711,160 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         var map = L.map(el, {
           scrollWheelZoom: false,
           dragging: true,
-          minZoom: 1,
+          minZoom: 0,
           maxZoom: 8,
+          zoomSnap: 0,
+          zoomDelta: 1,
           worldCopyJump: false,
+          maxBoundsViscosity: 1,
         });
         var world = L.latLngBounds(pins.map(function (p) { return [p.lat, p.lon]; }));
-        map.fitBounds(world.pad(0.28), { padding: [28, 28], maxZoom: 2, animate: false });
+        var showingWorld = true;
+        var fittingHome = false;
+        function fitHomeMap() {
+          if (fittingHome) return;
+          fittingHome = true;
+          map.invalidateSize();
+          if (window.ceConstrainWorldMap) window.ceConstrainWorldMap(map);
+          map.setView(world.getCenter(), map.getMinZoom(), { animate: false });
+          showingWorld = true;
+          fittingHome = false;
+        }
         if (window.ceAddBasemap) window.ceAddBasemap(map);
-        pins.forEach(function (p) {
-          var pin = L.marker([p.lat, p.lon]).addTo(map);
-          pin.bindPopup("<strong>" + p.name + "</strong><br><a href='" + p.href + "'>Open the city tour</a>");
-          pin.on("click", function () { window.location.href = p.href; });
+        fitHomeMap();
+        var labelLayer = L.layerGroup().addTo(map);
+        function paintHomeLabels() {
+          labelLayer.clearLayers();
+          var placed = [];
+          var mapSize = map.getSize();
+          var narrow = mapSize.x < 520;
+          var fontPx = narrow ? 10 : 11;
+          var canvas = paintHomeLabels.canvas || (paintHomeLabels.canvas = document.createElement("canvas"));
+          var ctx = canvas.getContext("2d");
+          ctx.font = '600 ' + fontPx + 'px Georgia, "Times New Roman", serif';
+          pins.forEach(function (p) {
+            var pin = L.marker([p.lat, p.lon]).addTo(labelLayer);
+            pin.bindPopup("<strong>" + p.name + "</strong><br><a href='" + p.href + "'>Open the city tour</a>");
+            pin.on("click", function () { window.location.href = p.href; });
+            var pinPt = map.latLngToContainerPoint([p.lat, p.lon]);
+            placed.push({ left: pinPt.x - 13, top: pinPt.y - 42, right: pinPt.x + 13, bottom: pinPt.y + 2, pin: p.name });
+          });
+          var order = pins.slice().sort(function (a, b) {
+            function crowd(p) {
+              var pt = map.latLngToContainerPoint([p.lat, p.lon]);
+              return pins.reduce(function (n, q) {
+                if (q.name === p.name) return n;
+                var qt = map.latLngToContainerPoint([q.lat, q.lon]);
+                var dx = pt.x - qt.x;
+                var dy = pt.y - qt.y;
+                return n + (dx * dx + dy * dy < 100 * 100 ? 1 : 0);
+              }, 0);
+            }
+            return crowd(a) - crowd(b);
+          });
+          order.forEach(function (p) {
+            var pt = map.latLngToContainerPoint([p.lat, p.lon]);
+            var w = Math.ceil(ctx.measureText(p.name).width) + 20;
+            var h = narrow ? 18 : 20;
+            var options = [
+              [Math.round(w / 2), -16],
+              [Math.round(w / 2), h + 18],
+              [-14, Math.round(h / 2)],
+              [w + 14, Math.round(h / 2)],
+              [-14, -8],
+              [w + 14, -8],
+              [-14, h + 10],
+              [w + 14, h + 10],
+              [Math.round(w / 2), -32],
+              [Math.round(w / 2), h + 34],
+              [-32, Math.round(h / 2)],
+              [w + 32, Math.round(h / 2)],
+              [-26, -26],
+              [w + 26, -26],
+              [-26, h + 26],
+              [w + 26, h + 26],
+              [Math.round(w / 2), -46],
+              [Math.round(w / 2), h + 48],
+              [-46, Math.round(h / 2)],
+              [w + 46, Math.round(h / 2)],
+            ];
+            function box(anchor) {
+              return { left: pt.x - anchor[0], top: pt.y - anchor[1], right: pt.x - anchor[0] + w, bottom: pt.y - anchor[1] + h };
+            }
+            function clampAnchor(anchor) {
+              var b = box(anchor);
+              var shiftX = 0;
+              var shiftY = 0;
+              if (b.left < 4) shiftX = 4 - b.left;
+              else if (b.right > mapSize.x - 4) shiftX = mapSize.x - 4 - b.right;
+              if (b.top < 4) shiftY = 4 - b.top;
+              else if (b.bottom > mapSize.y - 4) shiftY = mapSize.y - 4 - b.bottom;
+              return [anchor[0] - shiftX, anchor[1] - shiftY];
+            }
+            function overlapArea(a, b) {
+              var widthOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+              var heightOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (widthOverlap <= 0 || heightOverlap <= 0) return 0;
+              return widthOverlap * heightOverlap;
+            }
+            var maxDist = mapSize.x < 520 ? 34 : mapSize.x < 900 ? 36 : 52;
+            function score(b) {
+              var value = 0;
+              if (b.left < 4) value += (4 - b.left) * 30;
+              if (b.top < 4) value += (4 - b.top) * 30;
+              if (b.right > mapSize.x - 4) value += (b.right - (mapSize.x - 4)) * 30;
+              if (b.bottom > mapSize.y - 4) value += (b.bottom - (mapSize.y - 4)) * 30;
+              placed.forEach(function (o) {
+                value += overlapArea(b, o) * 6;
+              });
+              var cx = (b.left + b.right) / 2;
+              var cy = (b.top + b.bottom) / 2;
+              var dist = Math.sqrt((cx - pt.x) * (cx - pt.x) + (cy - pt.y) * (cy - pt.y));
+              value += Math.abs(cx - pt.x) * 0.15 + Math.abs(cy - pt.y) * 0.15;
+              if (dist > maxDist) value += 8000;
+              return value;
+            }
+            var anchor = options[0];
+            var chosen = box(anchor);
+            var best = Infinity;
+            for (var i = 0; i < options.length; i++) {
+              var fitted = clampAnchor(options[i]);
+              var candidate = box(fitted);
+              var candidateScore = score(candidate);
+              if (candidateScore < best) {
+                best = candidateScore;
+                anchor = fitted;
+                chosen = candidate;
+              }
+            }
+            var overlaps = placed.some(function (o) { return overlapArea(chosen, o) > 0; });
+            var cx = (chosen.left + chosen.right) / 2;
+            var cy = (chosen.top + chosen.bottom) / 2;
+            var dist = Math.sqrt((cx - pt.x) * (cx - pt.x) + (cy - pt.y) * (cy - pt.y));
+            if (overlaps || dist > maxDist) return;
+            placed.push(chosen);
+            var icon = L.divIcon({
+              className: "ce-map-label",
+              html: "<span>" + p.name.replace(/</g, "&lt;") + "</span>",
+              iconSize: [w, h],
+              iconAnchor: anchor,
+            });
+            L.marker([p.lat, p.lon], { icon: icon, interactive: false, keyboard: false }).addTo(labelLayer);
+          });
+        }
+        paintHomeLabels();
+        map.on("zoomend moveend resize", paintHomeLabels);
+        map.on("zoomstart dragstart", function () {
+          if (!fittingHome) showingWorld = false;
+        });
+        map.on("resize", function () {
+          if (fittingHome) return;
+          if (showingWorld) fitHomeMap();
+          else if (window.ceConstrainWorldMap) window.ceConstrainWorldMap(map);
         });
         setTimeout(function () {
-          map.invalidateSize();
-          map.fitBounds(world.pad(0.28), { padding: [28, 28], maxZoom: 2, animate: false });
+          fitHomeMap();
+          paintHomeLabels();
         }, 250);
       })();
     </script>
@@ -901,9 +1043,12 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       color: var(--bronze-d);
     }
     .home-map {
-      height: min(320px, 48vh);
+      height: min(380px, 58vh);
       border: 1px solid var(--rule);
       margin-bottom: 1.6rem;
+    }
+    @media (min-width: 768px) {
+      .home-map { height: 420px; }
     }
     .city-grid, .community-grid, .editorial-grid, .news-grid {
       display: grid;

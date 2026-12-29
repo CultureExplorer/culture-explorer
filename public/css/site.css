@@ -80,6 +80,35 @@ h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   z-index: 0;
   isolation: isolate;
 }
+.ce-map-label {
+  background: transparent;
+  border: 0;
+}
+.ce-map-label span {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #fbf6ec;
+  border: 1px solid #d0c0a6;
+  color: #16110c;
+  font: 600 11px/1.15 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(22, 17, 12, 0.12);
+}
+@media (max-width: 519px) {
+  .ce-map-label span {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+}
+.maplibregl-canvas,
+.maplibregl-map {
+  outline: none;
+}
+@media (max-width: 700px) {
+  #journeys-map.journeys-map {
+    height: min(400px, 62vh);
+  }
+}
 .guide-slot .ce-guide { max-width: none; width: 100%; }
 #ask-the-guide,
 [data-ce-guide] { scroll-margin-top: 6.2rem; }
@@ -678,7 +707,7 @@ section:has(+ .tour-ask) { padding-bottom: 3.8rem; }
   border: 1px solid #d0c0a6;
   color: #16110c;
   font: 600 12px/1.2 Georgia, "Times New Roman", serif;
-  white-space: nowrap;
+  white-space: normal;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(22, 17, 12, 0.16);
 }
