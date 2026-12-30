@@ -52,7 +52,7 @@
       unlock.appendChild(box);
     }
     box.innerHTML =
-      '<p class="ce-work-invite__copy">If you would like Culture Explorer essays in your inbox, you can subscribe free to the newsletter. A free subscription includes selected essays, 3-day tours in all 14 cities, and three Ask the Guide questions a day.</p>' +
+      '<p class="ce-work-invite__copy">Subscribe free for Culture Explorer essays in your inbox.</p>' +
       '<p class="ce-work-invite__action"><a href="' + subscribeUrl + '" target="_blank" rel="noopener">Subscribe free</a></p>' +
       relatedLinks(info);
   }
