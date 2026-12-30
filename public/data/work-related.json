@@ -1,0 +1,780 @@
+{
+  "alexander-sarcophagus": {
+    "citySlug": "istanbul",
+    "cityName": "Istanbul",
+    "tourHref": "/cities/istanbul/tour/",
+    "cityHref": "/cities/istanbul/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "anastasis-fresco-chora": {
+    "citySlug": "istanbul",
+    "cityName": "Istanbul",
+    "tourHref": "/cities/istanbul/tour/",
+    "cityHref": "/cities/istanbul/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "apollo-daphne": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-timeless-allure-of-apollo-and-daphne-in-art-and-myth",
+      "title": "The Timeless Allure of Apollo and Daphne in Art and Myth"
+    },
+    "pageHasEssay": true
+  },
+  "baldacchino-st-peters": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "birth-of-venus": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/why-the-uffizi-matters",
+      "title": "Why the Uffizi Matters?"
+    },
+    "pageHasEssay": true
+  },
+  "boston-public-library-bates-hall": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "botticelli-primavera": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-many-faces-of-simonetta",
+      "title": "The Many Faces Of Simonetta"
+    },
+    "pageHasEssay": true
+  },
+  "brunelleschi-dome": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-florence-cathedral-was-something-else",
+      "title": "The Florence Cathedral Was Something Else"
+    },
+    "pageHasEssay": true
+  },
+  "ca-doro": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "calling-matthew": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/how-to-train-your-eye-to-recognize",
+      "title": "How to Train Your Eye to Recognize Great Art in 10 Seconds"
+    },
+    "pageHasEssay": true
+  },
+  "charles-bridge": {
+    "citySlug": "prague",
+    "cityName": "Prague",
+    "tourHref": "/cities/prague/tour/",
+    "cityHref": "/cities/prague/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "church-of-the-holy-sepulchre": {
+    "citySlug": "jerusalem",
+    "cityName": "Jerusalem",
+    "tourHref": "/cities/jerusalem/tour/",
+    "cityHref": "/cities/jerusalem/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "city-hall-dome": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "coit-tower-murals": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "colosseum": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-rise-of-rome-born-of-blood-built-for-glory",
+      "title": "The Rise of Rome: Born of Blood, Built for Glory"
+    },
+    "pageHasEssay": true
+  },
+  "damascus-gate": {
+    "citySlug": "jerusalem",
+    "cityName": "Jerusalem",
+    "tourHref": "/cities/jerusalem/tour/",
+    "cityHref": "/cities/jerusalem/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "david-michelangelo": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/art-the-nude-and-the-sacred",
+      "title": "Art, the Nude, and the Sacred"
+    },
+    "pageHasEssay": true
+  },
+  "dead-sea-scrolls": {
+    "citySlug": "jerusalem",
+    "cityName": "Jerusalem",
+    "tourHref": "/cities/jerusalem/tour/",
+    "cityHref": "/cities/jerusalem/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "dome-of-hagia-sophia": {
+    "citySlug": "istanbul",
+    "cityName": "Istanbul",
+    "tourHref": "/cities/istanbul/tour/",
+    "cityHref": "/cities/istanbul/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "dome-of-the-rock": {
+    "citySlug": "jerusalem",
+    "cityName": "Jerusalem",
+    "tourHref": "/cities/jerusalem/tour/",
+    "cityHref": "/cities/jerusalem/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "ecstasy-teresa": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/when-divine-love-feels-like-desire",
+      "title": "When Divine Love Feels Like Desire"
+    },
+    "pageHasEssay": true
+  },
+  "edinburgh-castle": {
+    "citySlug": "edinburgh",
+    "cityName": "Edinburgh",
+    "tourHref": "/cities/edinburgh/tour/",
+    "cityHref": "/cities/edinburgh/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "emerald-buddha": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "fighting-temeraire": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "gardner-museum-courtyard": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "ghiberti-gates": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/lorenzo-ghibertis-gates-paradise",
+      "title": "Lorenzo Ghiberti&#x27;s &quot;Gates of Paradise&quot;"
+    },
+    "pageHasEssay": true
+  },
+  "golden-buddha-wat-traimit": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "golden-gate-bridge": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "grand-central-celestial-ceiling": {
+    "citySlug": "new-york-city",
+    "cityName": "New York City",
+    "tourHref": "/cities/new-york-city/tour/",
+    "cityHref": "/cities/new-york-city/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "guggenheim-rotunda": {
+    "citySlug": "new-york-city",
+    "cityName": "New York City",
+    "tourHref": "/cities/new-york-city/tour/",
+    "cityHref": "/cities/new-york-city/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "henry-vii-chapel": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "iznik-tiles-rustem-pasha": {
+    "citySlug": "istanbul",
+    "cityName": "Istanbul",
+    "tourHref": "/cities/istanbul/tour/",
+    "cityHref": "/cities/istanbul/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "katsura-imperial-villa": {
+    "citySlug": "kyoto",
+    "cityName": "Kyoto",
+    "tourHref": "/cities/kyoto/tour/",
+    "cityHref": "/cities/kyoto/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "kinkakuji": {
+    "citySlug": "kyoto",
+    "cityName": "Kyoto",
+    "tourHref": "/cities/kyoto/tour/",
+    "cityHref": "/cities/kyoto/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "kiyomizu-dera": {
+    "citySlug": "kyoto",
+    "cityName": "Kyoto",
+    "tourHref": "/cities/kyoto/tour/",
+    "cityHref": "/cities/kyoto/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "lady-unicorn": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "laocoon": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-vatican-in-30-artworks",
+      "title": "The Vatican in 30 Artworks"
+    },
+    "pageHasEssay": true
+  },
+  "legion-of-honor": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "loha-prasat": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "monalisa": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-mystery-and-allure-of-the-mona-lisa",
+      "title": "The Mystery and Allure of the Mona Lisa"
+    },
+    "pageHasEssay": true
+  },
+  "moses-michelangelo": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/michelangelo-s-mastery-of-detail-the-genius-the-decline-and-the-tragedy",
+      "title": "Michelangelo’s Mastery of Detail: The Genius, The Decline, and The Tragedy"
+    },
+    "pageHasEssay": true
+  },
+  "old-north-church": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "palace-of-fine-arts": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "pantheon-rome": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/buried-pantheon-rome",
+      "title": "Who is Buried in the Pantheon in Rome?"
+    },
+    "pageHasEssay": true
+  },
+  "parthenon-sculptures": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "phra-prang-wat-arun": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "pieta-michelangelo": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/michelangelo-s-mastery-of-detail-the-genius-the-decline-and-the-tragedy",
+      "title": "Michelangelo’s Mastery of Detail: The Genius, The Decline, and The Tragedy"
+    },
+    "pageHasEssay": true
+  },
+  "prague-astronomical-clock": {
+    "citySlug": "prague",
+    "cityName": "Prague",
+    "tourHref": "/cities/prague/tour/",
+    "cityHref": "/cities/prague/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "raphael-cartoons": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "reclining-buddha-wat-pho": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "rose-main-reading-room": {
+    "citySlug": "new-york-city",
+    "cityName": "New York City",
+    "tourHref": "/cities/new-york-city/tour/",
+    "cityHref": "/cities/new-york-city/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "rosslyn-chapel": {
+    "citySlug": "edinburgh",
+    "cityName": "Edinburgh",
+    "tourHref": "/cities/edinburgh/tour/",
+    "cityHref": "/cities/edinburgh/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "ryoanji": {
+    "citySlug": "kyoto",
+    "cityName": "Kyoto",
+    "tourHref": "/cities/kyoto/tour/",
+    "cityHref": "/cities/kyoto/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "sanju-thousand": {
+    "citySlug": "kyoto",
+    "cityName": "Kyoto",
+    "tourHref": "/cities/kyoto/tour/",
+    "cityHref": "/cities/kyoto/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "santa-maria-della-salute": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "sargent-daughters-of-edward-darley-boit": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "school-of-athens": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "scott-monument": {
+    "citySlug": "edinburgh",
+    "cityName": "Edinburgh",
+    "tourHref": "/cities/edinburgh/tour/",
+    "cityHref": "/cities/edinburgh/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "sistine-creation": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/michelangelos-masterpiece-creation-adam",
+      "title": "Michelangelo&#x27;s Masterpiece &quot;The Creation of Adam&quot;"
+    },
+    "pageHasEssay": true
+  },
+  "sistine-last-judgment": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/inside-michelangelos-most-personal",
+      "title": "Inside Michelangelo’s Most Personal Masterpieces"
+    },
+    "pageHasEssay": true
+  },
+  "skating-minister": {
+    "citySlug": "edinburgh",
+    "cityName": "Edinburgh",
+    "tourHref": "/cities/edinburgh/tour/",
+    "cityHref": "/cities/edinburgh/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "st-marks-mosaics": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "st-nicholas-mala-strana": {
+    "citySlug": "prague",
+    "cityName": "Prague",
+    "tourHref": "/cities/prague/tour/",
+    "cityHref": "/cities/prague/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "st-pauls-dome": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "st-vitus-cathedral": {
+    "citySlug": "prague",
+    "cityName": "Prague",
+    "tourHref": "/cities/prague/tour/",
+    "cityHref": "/cities/prague/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "strahov-library": {
+    "citySlug": "prague",
+    "cityName": "Prague",
+    "tourHref": "/cities/prague/tour/",
+    "cityHref": "/cities/prague/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "suleymaniye-mosque-dome": {
+    "citySlug": "istanbul",
+    "cityName": "Istanbul",
+    "tourHref": "/cities/istanbul/tour/",
+    "cityHref": "/cities/istanbul/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "the-abduction-of-proserpina": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/why-did-a-cardinal-commission-berninis",
+      "title": "Why Did a Cardinal Commission Bernini’s Pluto and Persephone?"
+    },
+    "pageHasEssay": true
+  },
+  "thistle-chapel": {
+    "citySlug": "edinburgh",
+    "cityName": "Edinburgh",
+    "tourHref": "/cities/edinburgh/tour/",
+    "cityHref": "/cities/edinburgh/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "tintoretto-san-rocco": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "titian-assumption": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "trinity-church-copley-square": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "unicorn-defends-himself": {
+    "citySlug": "new-york-city",
+    "cityName": "New York City",
+    "tourHref": "/cities/new-york-city/tour/",
+    "cityHref": "/cities/new-york-city/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "venus-milo": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/why-broken-masterpieces-endure",
+      "title": "Why Broken Masterpieces Endure?"
+    },
+    "pageHasEssay": true
+  },
+  "washington-crossing-the-delaware": {
+    "citySlug": "new-york-city",
+    "cityName": "New York City",
+    "tourHref": "/cities/new-york-city/tour/",
+    "cityHref": "/cities/new-york-city/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "water-lilies-orangerie": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "pageHasEssay": false
+  },
+  "western-wall": {
+    "citySlug": "jerusalem",
+    "cityName": "Jerusalem",
+    "tourHref": "/cities/jerusalem/tour/",
+    "cityHref": "/cities/jerusalem/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "winged-victory": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": false,
+    "essay": {
+      "href": "https://newsletter.thecultureexplorer.com/p/the-timeless-elegance-of-the-nike-of-samothrace",
+      "title": "The Timeless Elegance of the Nike of Samothrace"
+    },
+    "pageHasEssay": true
+  }
+}

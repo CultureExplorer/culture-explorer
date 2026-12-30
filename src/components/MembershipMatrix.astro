@@ -43,19 +43,21 @@ const {
     )}
   </article>
   <article class="tier tier-paid">
+    <p class="tier-recommend">Recommended: annual Paid</p>
     <div class="kicker">Paid newsletter</div>
-    <p class="tier-price">$6 / month or $55 / year</p>
-    <p class="tier-save">Save $17/year (24%) on the annual plan</p>
-    <h3>5-day tours, premium essays, and concierge</h3>
+    <p class="tier-price">$55 / year</p>
+    <p class="tier-month">or $6 / month</p>
+    <p class="tier-save">The annual plan saves $17 against twelve monthly payments</p>
+    <h3>Weekly essays, the archive, and the Book Club</h3>
     <ul>
       <li>Everything in the free newsletter</li>
       <li>Weekly premium essays and the complete newsletter archive</li>
+      <li>Full access to all four community groups, including the Culture Explorer Book Club</li>
       <li>Culture Explorer eBooks</li>
       <li>Full 5-day themed city tours across all cities</li>
       <li>Practical trip logistics (opening hours, ticket tips, and walking times) across longer and member tours</li>
       <li>Ask the Guide, 30 questions a day</li>
       <li>Personal Dining Concierge</li>
-      <li>Full access to all four community groups, including the Culture Explorer Book Club</li>
     </ul>
     {showActions && (
       <>
@@ -96,7 +98,7 @@ const {
       </tr>
     </thead>
     <tbody>
-      <tr><td>Price</td><td data-label="Everyone">—</td><td data-label="Free newsletter">$0</td><td data-label="Paid">$6 / month or $55 / year<br /><span class="tier-save">Save $17/year (24%)</span></td><td data-label="Founding">$100 / year</td></tr>
+      <tr><td>Price</td><td data-label="Everyone">—</td><td data-label="Free newsletter">$0</td><td data-label="Paid">$55 / year, or $6 / month<br /><span class="tier-save">Annual saves $17 against twelve monthly payments</span></td><td data-label="Founding">$100 / year</td></tr>
       <tr><td>Masterpiece and gallery</td><td data-label="Everyone">Open</td><td data-label="Free newsletter">Included</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
       <tr><td>Newsletter essays</td><td data-label="Everyone">Selected essays</td><td data-label="Free newsletter">Selected essays</td><td data-label="Paid">Weekly premium essays and the complete archive</td><td data-label="Founding">Weekly premium essays and the complete archive</td></tr>
       <tr><td>eBooks</td><td data-label="Everyone">No</td><td data-label="Free newsletter">No</td><td data-label="Paid">Included</td><td data-label="Founding">Included</td></tr>
@@ -127,13 +129,31 @@ const {
     flex-direction: column;
     min-height: 100%;
   }
-  .tier-paid { background: #efe4cf; }
+  .tier-paid {
+    background: #efe4cf;
+    border-color: #3b5538;
+    box-shadow: inset 0 0 0 1px #3b5538;
+  }
+  .tier-recommend {
+    margin: 0 0 0.45rem;
+    color: #3b5538;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
   .tier-price {
     margin: 0.35rem 0 0.15rem;
     font-family: var(--serif);
     font-size: clamp(1.45rem, 2.4vw, 1.9rem);
     line-height: 1.15;
     color: var(--ink);
+  }
+  .tier-month {
+    margin: 0 0 0.25rem;
+    color: var(--ink-2);
+    font-size: 1rem;
   }
   .tier-save {
     margin: 0 0 0.35rem;

@@ -15,10 +15,18 @@
   const openThreeDay = parseOpenCities(mount.dataset.openThreeDay);
   const tourPreview = readTourPreview();
   let longerCopy = {};
+  let logistics = {};
   fetch("/data/tour-preview-copy.json")
     .then(function (res) { return res.ok ? res.json() : {}; })
     .then(function (data) {
       longerCopy = data || {};
+      if (state.ready && !canOpen(state.days)) renderGate();
+    })
+    .catch(function () {});
+  fetch("/data/trip-logistics.json")
+    .then(function (res) { return res.ok ? res.json() : {}; })
+    .then(function (data) {
+      logistics = (data && data.cities) || {};
       if (state.ready && !canOpen(state.days)) renderGate();
     })
     .catch(function () {});
@@ -33,6 +41,7 @@
     quota: null,
     days: restoredDays(),
     step: "email",
+    signInOpen: false,
     code: "",
     error: "",
     sending: false,
@@ -111,12 +120,15 @@
             event.stopImmediatePropagation();
             state.days = days;
             rememberDays(days);
+            state.signInOpen = false;
+            state.step = "email";
             paintTabs();
             applyAccess();
             return;
           }
           state.days = days;
           rememberDays(days);
+          state.signInOpen = false;
           applyAccess();
         },
         true,
@@ -241,6 +253,7 @@
           ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
         </form>`;
       bindCode();
+      focusGateField("#ce-tour-code");
       return;
     }
 
@@ -252,7 +265,7 @@
         ${preview}
         <p class="ce-tour-gate__kicker">Founding Members only</p>
         <h2 class="ce-tour-gate__title">The 7-day ${escapeHtml(cityName)} itinerary</h2>
-        <p class="ce-tour-gate__copy">The full 7-day themed city tour is open to Founding Members only. ${escapeHtml(current)}</p>
+        <p class="ce-tour-gate__copy">The full 7-day themed city tour is open to Founding Members only. ${escapeHtml(current)} One Founding Culture Explorer newsletter subscription covers the 7-day tours. This is the newsletter subscription, not a second charge.</p>
         <div class="ce-tour-gate__actions">
           <a class="btn btn-green" href="/membership/">See Founding membership</a>
         </div>
@@ -265,9 +278,9 @@
         ${preview}
         <p class="ce-tour-gate__kicker">Paid and Founding</p>
         <h2 class="ce-tour-gate__title">A longer walk through ${escapeHtml(cityName)}</h2>
-        <p class="ce-tour-gate__copy">The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. Your current subscription opens the 3-day tour.</p>
+        <p class="ce-tour-gate__copy">The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. One Paid subscription covers 5-day tours in every city, at $55 a year or $6 a month. This is a Culture Explorer newsletter subscription, not a second charge. Your current subscription opens the 3-day tour.</p>
         <div class="ce-tour-gate__actions">
-          <a class="btn btn-green" href="/membership/">See paid plans</a>
+          <a class="btn btn-green" href="/membership/">See Paid plans</a>
         </div>
         <p class="ce-tour-gate__status">Logged in as ${escapeHtml(state.email || "a free subscriber")}.</p>`;
       return;
@@ -278,25 +291,51 @@
       : fiveGate
         ? `The 5-day ${cityName} itinerary`
         : `The 3-day ${cityName} tour`;
-    const copy = sevenGate
-      ? "The 7-day itinerary is open to Founding Members only. Sign in with the email on your Founding Culture Explorer newsletter subscription, and we will send a short code."
-      : fiveGate
-        ? "The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. Sign in with the email on your subscription, and we will send a short code."
-        : "The 3-day tour is free for Culture Explorer newsletter subscribers. Sign in with the email on your subscription, and we will send a short code.";
     const kicker = sevenGate ? "Founding Members only" : fiveGate ? "Paid and Founding" : "For subscribers";
+    const copy = sevenGate
+      ? "The 7-day itinerary is open to Founding Members only. A Founding Culture Explorer newsletter subscription opens the 7-day tours. This is the newsletter subscription, not a second charge."
+      : fiveGate
+        ? "The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. One Paid subscription covers 5-day tours in every city, at $55 a year or $6 a month. This is a Culture Explorer newsletter subscription, not a second charge."
+        : `The 3-day ${cityName} tour is free for Culture Explorer newsletter subscribers. A free subscription also opens the 3-day tours in the other cities.`;
+    const primary = sevenGate
+      ? `<a class="btn btn-green" href="/membership/">See Founding membership</a>`
+      : fiveGate
+        ? `<a class="btn btn-green" href="/membership/">See Paid plans</a>`
+        : `<a class="btn btn-green" href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>`;
+
+    if (!state.signInOpen) {
+      gate.innerHTML = `
+        ${preview}
+        <p class="ce-tour-gate__kicker">${kicker}</p>
+        <h2 class="ce-tour-gate__title">${escapeHtml(title)}</h2>
+        <p class="ce-tour-gate__copy">${escapeHtml(copy)}</p>
+        <div class="ce-tour-gate__actions">
+          ${primary}
+        </div>
+        <p class="ce-tour-gate__signin">
+          <button class="ce-tour-gate__signin-btn" type="button" data-open-signin>Already subscribe? Sign in</button>
+        </p>`;
+      bindSignInOpen();
+      return;
+    }
+
+    const signInCopy = sevenGate
+      ? "Sign in with the email on your Founding Culture Explorer newsletter subscription, and we will send a short code."
+      : fiveGate
+        ? "Sign in with the email on your Paid or Founding Culture Explorer newsletter subscription, and we will send a short code."
+        : "Sign in with the email on your Culture Explorer newsletter subscription, and we will send a short code.";
 
     gate.innerHTML = `
       ${preview}
       <p class="ce-tour-gate__kicker">${kicker}</p>
       <h2 class="ce-tour-gate__title">${escapeHtml(title)}</h2>
-      <p class="ce-tour-gate__copy">${escapeHtml(copy)}</p>
-      ${paidGate ? `<div class="ce-tour-gate__actions"><a class="btn btn-green" href="/membership/">${sevenGate ? "See Founding membership" : "See paid plans"}</a></div>` : ""}
+      <p class="ce-tour-gate__copy">${escapeHtml(signInCopy)}</p>
       <form data-step="email">
         <label for="ce-tour-email">Subscription email</label>
         <input id="ce-tour-email" type="email" autocomplete="email" required
           placeholder="the email on your subscription" value="${escapeAttr(state.email)}">
         <div class="ce-tour-gate__actions">
-          <button class="btn${paidGate ? "" : " btn-green"}" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
+          <button class="btn btn-green" type="submit"${state.sending ? " disabled" : ""}>${state.sending ? "Sending…" : "Send a code"}</button>
         </div>
         ${state.error ? `<p class="ce-tour-gate__msg">${escapeHtml(state.error)}</p>` : ""}
       </form>
@@ -305,33 +344,124 @@
           ? `Sign in with the address on your Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
           : paidGate
             ? `Sign in with the address on your Paid or Founding Culture Explorer newsletter subscription. After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
-            : `Use the address on your Culture Explorer subscription. Not subscribed? <a href="${escapeAttr(subscribeUrl)}" target="_blank" rel="noreferrer">Subscribe free</a>.`}
+            : `Use the address on your Culture Explorer subscription. After you subscribe, return here and sign in.`}
+      </p>
+      <p class="ce-tour-gate__signin">
+        <button class="ce-tour-gate__signin-btn" type="button" data-close-signin>Back to subscription options</button>
       </p>`;
     bindEmail();
+    bindSignInClose();
+    focusGateField("#ce-tour-email");
   }
 
   function previewBlock(length) {
-    const sample = sampleDay(length);
+    const days = (tourPreview && tourPreview[length]) || [];
     const compare = length === "5" || length === "7" ? comparisonStrip() : "";
-    if (!sample && !compare) return "";
-    const stops = (sample && sample.stops ? sample.stops : [])
-      .map((name) => `<li>${escapeHtml(name)}</li>`)
-      .join("");
-    const dayLabel = sample
-      ? `Day ${sample.day}${sample.title ? " · " + sample.title : ""}`
-      : "";
+    const practical = practicalSample(length);
+    if (length === "3") {
+      const sample = days[0];
+      if (!sample && !practical) return "";
+      const stops = (sample && sample.stops ? sample.stops : [])
+        .map((stop) => `<li>${escapeHtml(stop.name)}</li>`)
+        .join("");
+      const dayLabel = sample
+        ? `Day ${sample.day}${sample.title ? " · " + sample.title : ""}`
+        : "";
+      return `
+        <div class="ce-tour-teaser">
+          ${sample ? `
+            <p class="ce-tour-teaser__kicker">A practical sample from this tour</p>
+            <h3 class="ce-tour-teaser__title">${escapeHtml(dayLabel)}</h3>
+            ${sample.focus ? `<p class="ce-tour-teaser__focus">${escapeHtml(sample.focus)}</p>` : ""}
+            <ol class="ce-tour-teaser__stops">${stops}</ol>
+          ` : ""}
+          ${practical}
+          <p class="ce-tour-teaser__note">This is one sample from the locked tour. The full route, notes, map, and remaining logistics stay with the unlocked itinerary.</p>
+        </div>`;
+    }
+
+    if (!days.length && !compare && !practical) return "";
+    const outline = days.map((day) => {
+      const stops = (day.stops || []).map((stop) => escapeHtml(stop.name)).join(" · ");
+      const label = `Day ${day.day}${day.title ? " · " + day.title : ""}`;
+      return `<li><strong>${escapeHtml(label)}</strong>${stops ? `<span>${stops}</span>` : ""}</li>`;
+    }).join("");
     return `
       <div class="ce-tour-teaser">
-        ${sample ? `
-          <p class="ce-tour-teaser__kicker">A look at one locked day</p>
-          <h3 class="ce-tour-teaser__title">${escapeHtml(dayLabel)}</h3>
-          ${sample.focus ? `<p class="ce-tour-teaser__focus">${escapeHtml(sample.focus)}</p>` : ""}
-          <ol class="ce-tour-teaser__stops">${stops}</ol>
-          ${longerNote(length)}
-          <p class="ce-tour-teaser__note">Stop titles only. The full route, notes, and map stay with the unlocked itinerary.</p>
-        ` : ""}
+        <p class="ce-tour-teaser__kicker">Day-by-day outline</p>
+        <h3 class="ce-tour-teaser__title">The ${escapeHtml(length)}-day ${escapeHtml(cityName)} itinerary</h3>
+        <ol class="ce-tour-teaser__outline">${outline}</ol>
+        ${longerNote(length)}
+        ${practical}
         ${compare}
+        <p class="ce-tour-teaser__note">Day titles and stop names only, with one logistics example. The full route, notes, map, and remaining logistics stay with the unlocked itinerary.</p>
       </div>`;
+  }
+
+  function practicalSample(length) {
+    const stop = sampleStop(length);
+    if (!stop) return "";
+    const cityStops = ((logistics[citySlug] || {}).stops) || {};
+    const info = cityStops[stop.id];
+    if (!info) return "";
+    const rows = [
+      info.hours ? `<p><span>Hours</span> ${escapeHtml(info.hours)}</p>` : "",
+      info.tickets ? `<p><span>Tickets</span> ${escapeHtml(info.tickets)}</p>` : "",
+      info.time ? `<p><span>Time</span> ${escapeHtml(info.time)}</p>` : "",
+    ].filter(Boolean).join("");
+    if (!rows) return "";
+    return `
+      <div class="ce-tour-teaser__sample">
+        <p class="ce-tour-teaser__kicker">One logistics example</p>
+        <h4 class="ce-tour-teaser__sample-title">${escapeHtml(stop.name)}</h4>
+        ${rows}
+      </div>`;
+  }
+
+  function sampleStop(length) {
+    const days = (tourPreview && tourPreview[length]) || [];
+    const cityStops = ((logistics[citySlug] || {}).stops) || {};
+    const threeIds = stopIds((tourPreview && tourPreview["3"]) || []);
+    const pool = [];
+    days.forEach((day) => (day.stops || []).forEach((stop) => pool.push(stop)));
+    const preferred = length === "3"
+      ? pool
+      : pool.filter((stop) => stop.id && !threeIds.has(stop.id)).concat(pool);
+    return preferred.find((stop) => stop.id && cityStops[stop.id]) || null;
+  }
+
+  function stopIds(days) {
+    const ids = new Set();
+    days.forEach((day) => (day.stops || []).forEach((stop) => {
+      if (stop.id) ids.add(stop.id);
+    }));
+    return ids;
+  }
+
+  function bindSignInOpen() {
+    const btn = gate.querySelector("[data-open-signin]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      state.signInOpen = true;
+      state.error = "";
+      renderGate();
+    });
+  }
+
+  function bindSignInClose() {
+    const btn = gate.querySelector("[data-close-signin]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      state.signInOpen = false;
+      state.step = "email";
+      state.error = "";
+      renderGate();
+    });
+  }
+
+  function focusGateField(selector) {
+    const field = gate.querySelector(selector);
+    if (field) field.focus();
   }
 
   function comparisonStrip() {
@@ -367,21 +497,6 @@
     return text;
   }
 
-  function sampleDay(length) {
-    const days = (tourPreview && tourPreview[length]) || [];
-    if (!days.length) return null;
-    if (length === "3") return days[0];
-    const threeStops = stopNames((tourPreview && tourPreview["3"]) || []);
-    const unique = days.find((day) => (day.stops || []).some((name) => !threeStops.has(name)));
-    return unique || days[Math.min(3, days.length - 1)] || days[0];
-  }
-
-  function stopNames(days) {
-    const names = new Set();
-    days.forEach((day) => (day.stops || []).forEach((name) => names.add(name)));
-    return names;
-  }
-
   function readTourPreview() {
     const scripts = document.querySelectorAll("script");
     for (const script of scripts) {
@@ -399,7 +514,10 @@
             day: day.day,
             title: day.title || "",
             focus: day.focus || "",
-            stops: (day.stops || []).map((stop) => stop.name).filter(Boolean),
+            stops: (day.stops || []).map((stop) => ({
+              id: stop.id || "",
+              name: stop.name || "",
+            })).filter((stop) => stop.name),
           }));
         });
         return preview;
@@ -450,9 +568,11 @@
         });
         if (res.devCode) state.error = `Local test code: ${res.devCode}`;
         state.step = "code";
+        state.signInOpen = true;
       } catch (err) {
         state.error = friendlyAccessError(err.message);
         state.step = "email";
+        state.signInOpen = true;
       }
       state.sending = false;
       renderGate();
