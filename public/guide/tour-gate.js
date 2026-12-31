@@ -341,9 +341,9 @@
       </form>
       <p class="ce-tour-gate__hint">
         ${sevenGate
-          ? `After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
+          ? `After you subscribe, return here and sign in. It can take up to 10 hours after you subscribe for your website access to open. If you still can't sign in after 10 hours, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
           : paidGate
-            ? `After you subscribe, return here and sign in. Your access usually opens within a few hours after you subscribe. If you still can't sign in after a day, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
+            ? `After you subscribe, return here and sign in. It can take up to 10 hours after you subscribe for your website access to open. If you still can't sign in after 10 hours, email us at <a href="mailto:admin@thecultureexplorer.com">admin@thecultureexplorer.com</a>.`
             : `After you subscribe, return here and sign in.`}
       </p>
       <p class="ce-tour-gate__signin">
@@ -498,7 +498,7 @@
   function friendlyAccessError(message) {
     const text = String(message || "");
     if (/no substack subscription found/i.test(text)) {
-      return "We could not find a Culture Explorer subscription for that email. It usually takes a few hours for a new subscription to reach the website. If you're still waiting after a day, write to us at admin@thecultureexplorer.com.";
+      return "We could not find a Culture Explorer subscription for that email. It can take up to 10 hours after you subscribe for your website access to open. If you're still waiting after 10 hours, write to us at admin@thecultureexplorer.com.";
     }
     return text;
   }
