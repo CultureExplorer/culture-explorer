@@ -1,0 +1,213 @@
+---
+interface Props {
+  compact?: boolean
+}
+
+const { compact = false } = Astro.props
+
+const sessions = [
+  { iso: "2027-01-31T17:00:00.000Z", label: "Sunday, January 31, 2027" },
+  { iso: "2027-02-16T17:00:00.000Z", label: "Tuesday, February 16, 2027" },
+  { iso: "2027-02-28T17:00:00.000Z", label: "Sunday, February 28, 2027" },
+  { iso: "2027-03-16T16:00:00.000Z", label: "Tuesday, March 16, 2027" },
+]
+---
+<div
+  class:list={["book-club-schedule", compact && "book-club-schedule--compact"]}
+  data-book-club-schedule
+>
+  <p class="book-club-schedule__intro">
+    The Book Club meets every two weeks at 12 noon US Eastern. Dates alternate between Sunday and Tuesday for now, so more readers can make it.
+  </p>
+  <p class="book-club-schedule__heading" data-book-club-heading>Upcoming sessions</p>
+  <ul class="book-club-schedule__list" data-book-club-list>
+    {sessions.map((session) => (
+      <li data-book-club-session data-starts-at={session.iso}>
+        <span class="book-club-schedule__when">{session.label}, <span class="book-club-schedule__time">12:00 PM ET</span></span>
+        <span class="book-club-schedule__local" data-book-club-local hidden></span>
+      </li>
+    ))}
+  </ul>
+  <p class="book-club-schedule__soon" data-book-club-soon hidden>Next dates coming soon.</p>
+</div>
+
+<style>
+  .book-club-schedule {
+    margin: 0.15rem 0 0.9rem;
+  }
+  .book-club-schedule__intro,
+  .book-club-schedule__heading,
+  .book-club-schedule__soon {
+    margin: 0 0 0.7rem;
+  }
+  .book-club-schedule__heading {
+    font-family: var(--sans, Jost, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3, #6e6254);
+  }
+  .book-club-schedule__list {
+    list-style: none;
+    margin: 0 0 0.2rem;
+    padding: 0;
+  }
+  .book-club-schedule [hidden] {
+    display: none !important;
+  }
+  .book-club-schedule__list li {
+    margin: 0 0 0.55rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink, #2a241c);
+    font: inherit;
+    line-height: 1.45;
+  }
+  .book-club-schedule__time {
+    white-space: nowrap;
+  }
+  .book-club-schedule__when,
+  .book-club-schedule__local {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    text-decoration: none;
+    cursor: default;
+  }
+  .book-club-schedule__local {
+    margin-top: 0.12rem;
+    color: var(--ink-3, #6e6254);
+    font-size: 0.95em;
+  }
+  .book-club-schedule--compact {
+    max-width: 38rem;
+    margin: 1.1rem auto 0;
+    text-align: left;
+  }
+  @media (max-width: 640px) {
+    .book-club-schedule__list li {
+      margin-bottom: 0.7rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__ceBookClubScheduleBound) return;
+    window.__ceBookClubScheduleBound = true;
+
+    function easternNoon(isoDate) {
+      var ymd = String(isoDate || "").slice(0, 10);
+      var est = new Date(ymd + "T12:00:00-05:00");
+      var edt = new Date(ymd + "T12:00:00-04:00");
+      var hourFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        hourCycle: "h23",
+      });
+      function hourInEastern(date) {
+        var parts = hourFmt.formatToParts(date);
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "hour") return parts[i].value;
+        }
+        return "";
+      }
+      if (hourInEastern(est) === "12") return est;
+      return edt;
+    }
+
+    function localLabel(start) {
+      var dateText = new Intl.DateTimeFormat(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      }).format(start);
+      var timeText = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(start);
+      var localDay = new Intl.DateTimeFormat("en-CA", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(start);
+      var easternDay = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(start);
+      if (localDay === easternDay) return timeText + " your time";
+      return dateText + ", " + timeText + " your time";
+    }
+
+    function refresh(root) {
+      var items = root.querySelectorAll("[data-book-club-session]");
+      var heading = root.querySelector("[data-book-club-heading]");
+      var list = root.querySelector("[data-book-club-list]");
+      var soon = root.querySelector("[data-book-club-soon]");
+      var now = Date.now();
+      var visible = 0;
+
+      items.forEach(function (item) {
+        var start = easternNoon(item.getAttribute("data-starts-at"));
+        var local = item.querySelector("[data-book-club-local]");
+        if (!(start instanceof Date) || isNaN(start.getTime()) || start.getTime() <= now) {
+          item.hidden = true;
+          return;
+        }
+        item.hidden = false;
+        visible += 1;
+        if (!local) return;
+        var localText = new Intl.DateTimeFormat(undefined, {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        }).format(start);
+        var easternText = new Intl.DateTimeFormat(undefined, {
+          timeZone: "America/New_York",
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        }).format(start);
+        if (localText === easternText) {
+          local.hidden = true;
+          local.textContent = "";
+          return;
+        }
+        local.hidden = false;
+        local.textContent = localLabel(start);
+      });
+
+      if (visible === 0) {
+        if (heading) heading.hidden = true;
+        if (list) list.hidden = true;
+        if (soon) soon.hidden = false;
+      } else {
+        if (heading) heading.hidden = false;
+        if (list) list.hidden = false;
+        if (soon) soon.hidden = true;
+      }
+    }
+
+    function refreshAll() {
+      document.querySelectorAll("[data-book-club-schedule]").forEach(refresh);
+    }
+
+    refreshAll();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshAll();
+    });
+  })();
+</script>

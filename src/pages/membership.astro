@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import BookClubSchedule from "../components/BookClubSchedule.astro"
 import MembershipMatrix from "../components/MembershipMatrix.astro"
 
 const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
@@ -26,6 +27,15 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         <p class="lede">Read this once, then choose the pace that fits. You can start free and go deeper later.</p>
       </div>
       <MembershipMatrix />
+    </div>
+  </section>
+
+  <section id="book-club-schedule">
+    <div class="wrap-narrow">
+      <div class="kicker">Book Club</div>
+      <h2>When the Book Club meets.</h2>
+      <p>Paid and Founding Culture Explorer newsletter subscriptions include the Book Club.</p>
+      <BookClubSchedule />
     </div>
   </section>
 

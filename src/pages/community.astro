@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import BookClubSchedule from "../components/BookClubSchedule.astro"
 import meta from "../live/reading.json"
 import html from "../live/reading.html?raw"
 import css from "../live/reading.css?raw"
@@ -14,6 +15,20 @@ import tail from "../live/reading.tail.html?raw"
 >
   {css && <style slot="head" is:inline set:html={css} />}
   <Fragment set:html={html} />
+  <section id="current-book-club" class="book-club-now">
+    <div class="wrap">
+      <div class="book-club-now__card">
+        <div>
+          <div class="kicker">Current Book Club Selection</div>
+          <h2>Plato, The Republic</h2>
+          <p>The Culture Explorer Book Club began with Plato’s Republic: what kind of people a healthy society requires, and whether justice is still worth choosing when ruthless people seem to win.</p>
+          <BookClubSchedule />
+          <p><a class="btn" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">Read The Republic</a></p>
+        </div>
+        <div><img src="/images/libraries/congress.jpg" alt="Library of Congress reading room" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--rule,#d0c0a6);" /></div>
+      </div>
+    </div>
+  </section>
   <style is:inline>
     .lib-gallery {
       align-items: stretch;
@@ -101,7 +116,7 @@ import tail from "../live/reading.tail.html?raw"
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: 1.4rem;
-      align-items: center;
+      align-items: start;
       background: var(--paper, #f4ead8);
       border: 1px solid var(--rule, #d0c0a6);
       padding: 1.5rem 1.4rem;
@@ -109,6 +124,7 @@ import tail from "../live/reading.tail.html?raw"
     .book-club-now h2 { margin: 0.35rem 0 0.7rem; }
     .book-club-now p { margin: 0 0 0.8rem; }
     .book-club-now .quiet { color: var(--ink-3, #6e6254); }
+    .book-club-now .book-club-schedule { margin-top: 0.2rem; }
     .lib-tier {
       display: block;
       margin: 0.15rem 0 0.1rem;
@@ -127,26 +143,8 @@ import tail from "../live/reading.tail.html?raw"
     <script is:inline>
       (function () {
         var hero = document.querySelector(".community-hero");
-        if (hero && !document.getElementById("current-book-club")) {
-          var section = document.createElement("section");
-          section.id = "current-book-club";
-          section.className = "book-club-now";
-          section.innerHTML =
-            '<div class="wrap">' +
-              '<div class="book-club-now__card">' +
-                "<div>" +
-                  '<div class="kicker">Current Book Club Selection</div>' +
-                  "<h2>Plato, The Republic</h2>" +
-                  "<p>The Culture Explorer Book Club began with Plato’s Republic: what kind of people a healthy society requires, and whether justice is still worth choosing when ruthless people seem to win.</p>" +
-                  '<p class="quiet">Start date: TBD — announced in the subscriber chat.</p>' +
-                  '<p><a class="btn" href="https://www.gutenberg.org/ebooks/1497" target="_blank" rel="noopener">Read The Republic</a></p>' +
-                "</div>" +
-                '<div><img src="/images/libraries/congress.jpg" alt="Library of Congress reading room" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--rule,#d0c0a6);" /></div>' +
-              "</div>" +
-            "</div>";
-          hero.insertAdjacentElement("afterend", section);
-        }
         var club = document.getElementById("current-book-club");
+        if (hero && club) hero.insertAdjacentElement("afterend", club);
         if (club && !document.getElementById("community-access-note")) {
           var access = document.createElement("p");
           access.id = "community-access-note";
