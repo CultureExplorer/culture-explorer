@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import NewYearOffer from "../components/NewYearOffer.astro"
 import { OPEN_CITIES } from "../lib/cities"
 import { todaysMasterpiece } from "../lib/daily-masterpiece"
 import { pillarsFor } from "../lib/editorial"
@@ -187,6 +188,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       <h1>A field guide to beauty, memory, and civilization.</h1>
       <p class="lede">Spend a few quiet minutes with a great painting, then walk through Rome or Kyoto with a guide who knows what you're looking at.</p>
       <p class="lede hero-free">A free subscription includes selected essays, 3-day tours in all 14 cities, and three Ask the Guide questions a day.</p>
+      <NewYearOffer placement="hero" />
       <div class="hero-actions">
         <a class="btn btn-green" href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
         <a class="btn" href="#masterpiece">Explore today's masterpiece</a>

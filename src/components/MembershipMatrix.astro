@@ -1,4 +1,6 @@
 ---
+import NewYearOffer from "./NewYearOffer.astro"
+
 interface Props {
   subscribeFree?: string
   subscribePaid?: string
@@ -44,6 +46,7 @@ const {
   </article>
   <article class="tier tier-paid">
     <p class="tier-recommend">Recommended: annual Paid</p>
+    <NewYearOffer placement="plan" />
     <div class="kicker">Paid newsletter</div>
     <p class="tier-price">$55 / year</p>
     <p class="tier-month">or $6 / month</p>

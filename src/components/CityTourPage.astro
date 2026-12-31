@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import NewYearOffer from "./NewYearOffer.astro"
 import {
   OPEN_THREE_DAY_TOUR_CITIES,
   TOUR_SUBSCRIBE_URL,
@@ -50,6 +51,7 @@ const openThreeDay = isOpenThreeDayTourCity(slug)
     }, true)
   </script>
   <Fragment set:html={html} />
+  <NewYearOffer placement="source" />
   <div
     hidden
     data-ce-tour-gate
