@@ -1,3 +1,5 @@
+import { handleEbookRequest } from "./ebooks.js";
+
 const CAMPAIGNS = new Set([
   "launch-email",
   "footer",
@@ -51,6 +53,9 @@ async function pageFor(request, env, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const ebookResponse = await handleEbookRequest(request, env);
+    if (ebookResponse) return ebookResponse;
+
     const galleryPath = galleryRedirectPath(url.pathname);
     if (galleryPath) {
       const destination = new URL(galleryPath + url.search, url.origin);
