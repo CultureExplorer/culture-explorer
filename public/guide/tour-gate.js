@@ -229,6 +229,17 @@
       " The 5-day itinerary is included with Paid and Founding Culture Explorer newsletter subscriptions. The 7-day itinerary is open to Founding Members only.";
   }
 
+  function mountFiveDayOffer() {
+    if (String(state.days) !== "5") return;
+    const source = document.querySelector("[data-ce-new-year-offer-source] [data-ce-new-year-offer]");
+    if (!source) return;
+    const notice = source.cloneNode(true);
+    notice.hidden = true;
+    const copy = gate.querySelector(".ce-tour-gate__copy");
+    if (copy) copy.insertAdjacentElement("afterend", notice);
+    else gate.appendChild(notice);
+  }
+
   function renderGate() {
     const length = String(state.days);
     const fiveGate = length === "5";
@@ -253,6 +264,7 @@
         </form>
         ${preview}`;
       bindCode();
+      mountFiveDayOffer();
       revealGateTop();
       focusGateField("#ce-tour-code");
       return;
@@ -284,6 +296,7 @@
         </div>
         <p class="ce-tour-gate__status">Logged in as ${escapeHtml(state.email || "a free subscriber")}.</p>
         ${preview}`;
+      mountFiveDayOffer();
       return;
     }
 
@@ -317,6 +330,7 @@
         </p>
         ${preview}`;
       bindSignInOpen();
+      mountFiveDayOffer();
       return;
     }
 
@@ -352,6 +366,7 @@
       ${preview}`;
     bindEmail();
     bindSignInClose();
+    mountFiveDayOffer();
     revealGateTop();
     focusGateField("#ce-tour-email");
   }

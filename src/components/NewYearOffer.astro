@@ -1,0 +1,231 @@
+---
+interface Props {
+  placement?: "hero" | "plan" | "gate" | "source"
+}
+
+const { placement = "plan" } = Astro.props
+
+/** Offer ends January 4, 2027, US Eastern — 11:59 p.m. Eastern. */
+const NEW_YEAR_OFFER_EXPIRES_AT = "2027-01-05T04:59:00Z"
+const offerOpen = Date.now() < Date.parse(NEW_YEAR_OFFER_EXPIRES_AT)
+const offerHref = "https://newsletter.thecultureexplorer.com/subscribe?coupon=5fbe5b6e"
+---
+{offerOpen && (
+  <>
+    {placement === "source" ? (
+      <div hidden data-ce-new-year-offer-source>
+        <aside
+          class="ce-new-year-offer ce-new-year-offer--gate"
+          hidden
+          data-ce-new-year-offer
+          data-expires-at={NEW_YEAR_OFFER_EXPIRES_AT}
+          role="note"
+        >
+          <p class="ce-new-year-offer__copy">New Year offer: 20% off an annual Paid subscription, $44 instead of $55 for the year. Ends January 4 (US Eastern).</p>
+          <p class="ce-new-year-offer__action">
+            <a href={offerHref} target="_blank" rel="noopener">Claim the annual offer</a>
+          </p>
+        </aside>
+      </div>
+    ) : (
+      <aside
+        class:list={["ce-new-year-offer", `ce-new-year-offer--${placement}`]}
+        hidden
+        data-ce-new-year-offer
+        data-expires-at={NEW_YEAR_OFFER_EXPIRES_AT}
+        role="note"
+      >
+        <p class="ce-new-year-offer__copy">New Year offer: 20% off an annual Paid subscription, $44 instead of $55 for the year. Ends January 4 (US Eastern).</p>
+        <p class="ce-new-year-offer__action">
+          <a href={offerHref} target="_blank" rel="noopener">Claim the annual offer</a>
+        </p>
+      </aside>
+    )}
+    <script is:inline define:vars={{ expiresAt: NEW_YEAR_OFFER_EXPIRES_AT }}>
+      (function () {
+        if (window.__ceNewYearOfferBound) return;
+        window.__ceNewYearOfferBound = true;
+
+        var expiresAtMs = Date.parse(expiresAt);
+
+        function notices() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll("[data-ce-new-year-offer]")
+          ).filter(function (node) {
+            return !node.closest("[data-ce-new-year-offer-source]");
+          });
+        }
+
+        function hideAll() {
+          notices().forEach(function (node) {
+            node.hidden = true;
+          });
+        }
+
+        function expired() {
+          return Date.now() >= expiresAtMs;
+        }
+
+        function paidAccess(session) {
+          if (!session || !session.ok) return false;
+          var quota = session.quota || {};
+          var tier = String(session.tier || quota.tier || "").toLowerCase();
+          if (quota.founding || tier === "founding") return true;
+          if (tier === "paid" || tier === "comp") return true;
+          return false;
+        }
+
+        function revealEligible() {
+          if (expired()) {
+            hideAll();
+            return;
+          }
+          notices().forEach(function (node) {
+            node.hidden = false;
+          });
+        }
+
+        var decided = false;
+        var allowShow = false;
+        var booted = false;
+
+        function syncNotices() {
+          if (expired() || (decided && !allowShow)) {
+            hideAll();
+            return;
+          }
+          if (decided && allowShow) revealEligible();
+        }
+
+        function applySession(session) {
+          decided = true;
+          allowShow = !expired() && !paidAccess(session);
+          syncNotices();
+        }
+
+        function refresh() {
+          if (expired()) {
+            decided = true;
+            allowShow = false;
+            hideAll();
+            return;
+          }
+          if (!window.ceMemory || typeof window.ceMemory.signedIn !== "function") {
+            applySession(null);
+            return;
+          }
+          window.ceMemory.signedIn().then(applySession).catch(function () {
+            applySession(null);
+          });
+        }
+
+        function scheduleExpiry() {
+          var remaining = expiresAtMs - Date.now();
+          if (remaining <= 0) {
+            hideAll();
+            return;
+          }
+          if (remaining < 2147483647) {
+            window.setTimeout(function () {
+              decided = true;
+              allowShow = false;
+              hideAll();
+            }, remaining);
+          }
+        }
+
+        function boot() {
+          booted = true;
+          refresh();
+          scheduleExpiry();
+        }
+
+        window.addEventListener("ce-session", function (event) {
+          applySession(event.detail || null);
+        });
+
+        if (typeof MutationObserver === "function") {
+          var observer = new MutationObserver(function () {
+            if (!booted || !notices().length) return;
+            syncNotices();
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", boot);
+        } else {
+          boot();
+        }
+      })();
+    </script>
+    <style is:global>
+      .ce-new-year-offer[hidden],
+      [data-ce-new-year-offer-source] {
+        display: none !important;
+      }
+      .ce-new-year-offer {
+        margin: 0.95rem 0 0;
+        padding: 0.95rem 1.05rem 1rem;
+        border: 1px solid var(--rule, #d0c0a6);
+        background: var(--cream, #fbf6ec);
+        color: var(--ink, #16110c);
+        text-align: left;
+        max-width: 36rem;
+      }
+      .ce-new-year-offer__copy {
+        margin: 0;
+        color: var(--ink-2, #3b3228);
+        font-family: var(--body, "Source Serif 4", Georgia, serif);
+        font-size: 1.02rem;
+        line-height: 1.55;
+      }
+      .ce-new-year-offer__action {
+        margin: 0.55rem 0 0;
+      }
+      .ce-new-year-offer__action a {
+        color: var(--moss-d, #2a3f28);
+        font-family: var(--body, "Source Serif 4", Georgia, serif);
+        font-size: 1.02rem;
+        line-height: 1.45;
+        border-bottom: 1px solid var(--rule, #d0c0a6);
+        background: none;
+        padding: 0;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .ce-new-year-offer__action a:hover,
+      .ce-new-year-offer__action a:focus-visible {
+        color: var(--ink, #16110c);
+        border-bottom-color: var(--ink, #16110c);
+      }
+      .ce-new-year-offer--hero {
+        margin: 0.15rem 0 1.05rem;
+        background: rgba(251, 246, 236, 0.94);
+        box-shadow: 0 10px 28px rgba(12, 9, 6, 0.22);
+      }
+      .ce-new-year-offer--plan {
+        margin: 0.15rem 0 0.95rem;
+        max-width: none;
+        background: var(--paper, #f4ead8);
+      }
+      .ce-new-year-offer--gate {
+        margin: 0 auto 1.15rem;
+        max-width: 32rem;
+      }
+      @media (max-width: 640px) {
+        .ce-new-year-offer {
+          padding: 0.85rem 0.9rem 0.9rem;
+          max-width: none;
+        }
+        .ce-new-year-offer__copy,
+        .ce-new-year-offer__action a {
+          font-size: 0.98rem;
+        }
+        .ce-new-year-offer--hero {
+          margin-bottom: 0.95rem;
+        }
+      }
+    </style>
+  </>
+)}
