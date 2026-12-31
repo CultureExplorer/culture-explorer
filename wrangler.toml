@@ -6,4 +6,9 @@ main = "./worker/campaign.js"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/c", "/c/*", "/atlas", "/atlas.html", "/atlas/*"]
+run_worker_first = ["/c", "/c/*", "/atlas", "/atlas.html", "/atlas/*", "/ebooks", "/ebooks/*", "/internal/ebook-downloads", "/internal/ebook-downloads/"]
+
+[[d1_databases]]
+binding = "EBOOK_DOWNLOADS"
+database_name = "culture-explorer-ebook-downloads"
+database_id = "c7f86019-3a41-490e-bc30-b24f817bc692"
