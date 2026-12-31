@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import BookClubSchedule from "../components/BookClubSchedule.astro"
 import NewYearOffer from "../components/NewYearOffer.astro"
 import { OPEN_CITIES } from "../lib/cities"
 import { todaysMasterpiece } from "../lib/daily-masterpiece"
@@ -550,6 +551,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         <h2>Great books and great art are better with good company.</h2>
         <p class="lede">Join other readers to talk about the books, buildings and paintings we cover, share what you've found on your travels, and read the classics with our Book Club.</p>
       </div>
+      <BookClubSchedule compact />
       <p class="section-cta">
         <a class="btn" href="/community">Enter the community</a>
       </p>
