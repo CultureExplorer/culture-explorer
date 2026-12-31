@@ -1,0 +1,35 @@
+.ce-work-invite {
+  margin: 1.5rem 0 0.4rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--rule, #d0c0a6);
+}
+
+.ce-work-invite__copy {
+  margin: 0;
+  color: var(--ink-2, #3b3228);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.ce-work-invite__action {
+  margin: 0.7rem 0 0;
+}
+
+.ce-work-invite__action a,
+.ce-work-invite__related a {
+  color: var(--ink, #16110c);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.ce-work-invite__action a:focus-visible,
+.ce-work-invite__related a:focus-visible {
+  outline: 2px solid var(--ink, #16110c);
+  outline-offset: 3px;
+}
+
+.ce-work-invite__related {
+  margin: 0.65rem 0 0;
+  color: var(--ink-3, #6e6254);
+  font-size: 0.95rem;
+}

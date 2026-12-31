@@ -38,7 +38,7 @@ html.ce-tour-pending .ce-tour-note {
 }
 
 .ce-tour-teaser {
-  margin: 0 0 1.35rem;
+  margin: 1.35rem 0 0;
   padding: 1.05rem 1rem 1.1rem;
   border: 1px solid var(--rule, #d0c0a6);
   background: var(--paper, #f4ead8);
@@ -91,6 +91,77 @@ html.ce-tour-pending .ce-tour-note {
 
 .ce-tour-teaser__stops li {
   margin: 0.2rem 0;
+}
+
+.ce-tour-teaser__outline {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ce-tour-teaser__outline li {
+  margin: 0 0 0.7rem;
+  padding: 0 0 0.7rem;
+  border-bottom: 1px solid var(--rule, #d0c0a6);
+}
+
+.ce-tour-teaser__outline li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ce-tour-teaser__outline strong {
+  display: block;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__outline span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ce-tour-teaser__sample {
+  margin: 1rem 0 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--rule, #d0c0a6);
+  background: var(--cream, #fbf6ec);
+}
+
+.ce-tour-teaser__sample-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink, #16110c);
+}
+
+.ce-tour-teaser__sample p {
+  margin: 0 0 0.4rem;
+  color: var(--ink-2, #3b3228);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ce-tour-teaser__sample p:last-child {
+  margin-bottom: 0;
+}
+
+.ce-tour-teaser__sample span {
+  display: inline-block;
+  min-width: 4.2rem;
+  margin-right: 0.35rem;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bronze-d, #6a4824);
 }
 
 .ce-tour-compare {
@@ -186,6 +257,30 @@ html.ce-tour-pending .ce-tour-note {
 .ce-tour-gate input:focus {
   outline: none;
   border-color: var(--ink, #16110c);
+}
+
+.ce-tour-gate input:focus-visible,
+.ce-tour-gate .btn:focus-visible,
+.ce-tour-gate__signin-btn:focus-visible {
+  outline: 2px solid var(--ink, #16110c);
+  outline-offset: 3px;
+}
+
+.ce-tour-gate__signin {
+  margin: 1rem 0 0;
+}
+
+.ce-tour-gate__signin-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink, #16110c);
+  font: inherit;
+  font-size: 0.98rem;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
 }
 
 .ce-tour-gate__actions {
