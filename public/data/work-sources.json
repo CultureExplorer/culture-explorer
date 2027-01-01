@@ -1047,5 +1047,195 @@
         "note": "World Heritage listing that names the Western Wall"
       }
     ]
+  },
+  "arnolfini-portrait": {
+    "links": [
+      {
+        "href": "https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait",
+        "label": "National Gallery collection record",
+        "note": "Official museum page for The Arnolfini Portrait"
+      },
+      {
+        "href": "https://smarthistory.org/jan-van-eyck-arnolfini-portrait/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the painting"
+      }
+    ]
+  },
+  "liberty-leading-the-people": {
+    "links": [
+      {
+        "href": "https://collections.louvre.fr/en/ark:/53355/cl010065872",
+        "label": "Louvre collection record",
+        "note": "Official museum page for Liberty Leading the People"
+      },
+      {
+        "href": "https://smarthistory.org/delacroix-liberty-leading-the-people/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the painting"
+      }
+    ]
+  },
+  "judith-beheading-holofernes-caravaggio": {
+    "links": [
+      {
+        "href": "https://www.barberinicorsini.org/en/opera/giuditta-e-oloferne/",
+        "label": "Palazzo Barberini collection record",
+        "note": "Official museum page for Caravaggio’s Judith"
+      },
+      {
+        "href": "https://smarthistory.org/caravaggio-judith-beheading-holofernes/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the painting"
+      }
+    ]
+  },
+  "judith-slaying-holofernes-gentileschi": {
+    "links": [
+      {
+        "href": "https://www.uffizi.it/en/artworks/judith-slaying-holofernes",
+        "label": "Uffizi collection record",
+        "note": "Official museum page for Gentileschi’s Judith"
+      },
+      {
+        "href": "https://smarthistory.org/gentileschi-judith-slaying-holofernes/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the painting"
+      }
+    ]
+  },
+  "feast-in-the-house-of-levi": {
+    "links": [
+      {
+        "href": "https://www.gallerieaccademia.it/en/feast-house-levi",
+        "label": "Gallerie dell’Accademia collection record",
+        "note": "Official museum page for The Feast in the House of Levi"
+      },
+      {
+        "href": "https://smarthistory.org/veronese-feast-in-the-house-of-levi/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the painting"
+      }
+    ]
+  },
+  "seated-scribe": {
+    "links": [
+      {
+        "href": "https://collections.louvre.fr/en/ark:/53355/cl010006502",
+        "label": "Louvre collection record",
+        "note": "Official museum page for the Seated Scribe"
+      },
+      {
+        "href": "https://smarthistory.org/seated-scribe/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the sculpture"
+      }
+    ]
+  },
+  "the-kiss-rodin": {
+    "links": [
+      {
+        "href": "https://www.musee-rodin.fr/en/collections/sculptures/kiss",
+        "label": "Musée Rodin collection record",
+        "note": "Official museum page for The Kiss"
+      },
+      {
+        "href": "https://smarthistory.org/rodin-the-kiss/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the sculpture"
+      }
+    ]
+  },
+  "winged-lion-nimrud": {
+    "links": [
+      {
+        "href": "https://www.britishmuseum.org/collection/object/W_1849-0502-2",
+        "label": "British Museum collection record",
+        "note": "Official museum page for the Nimrud winged lion"
+      },
+      {
+        "href": "https://smarthistory.org/lamassu-from-the-citadel-of-sargon-ii/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to Assyrian palace guardians"
+      }
+    ]
+  },
+  "amitabha-buddha-hancui": {
+    "links": [
+      {
+        "href": "https://www.britishmuseum.org/collection/object/A_1938-0715-1",
+        "label": "British Museum collection record",
+        "note": "Official museum page for the Amitābha Buddha from Hancui"
+      }
+    ]
+  },
+  "dying-gaul": {
+    "links": [
+      {
+        "href": "https://www.museicapitolini.org/en/percorsi/percorsi_per_sale/museo_del_palazzo_dei_conservatori/sala_del_gladiatore/galata_capitolino",
+        "label": "Capitoline Museums page",
+        "note": "Museum information for the Dying Gaul"
+      },
+      {
+        "href": "https://smarthistory.org/dying-gaul/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the sculpture"
+      }
+    ]
+  },
+  "medusa-bernini": {
+    "links": [
+      {
+        "href": "https://www.museicapitolini.org/en/percorsi/percorsi_per_sale/museo_del_palazzo_dei_conservatori",
+        "label": "Capitoline Museums",
+        "note": "The museum that holds Bernini’s Medusa"
+      },
+      {
+        "href": "https://smarthistory.org/bernini-medusa/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the bust"
+      }
+    ]
+  },
+  "christ-and-saint-thomas-verrocchio": {
+    "links": [
+      {
+        "href": "https://www.museodiorsanmichele.it/",
+        "label": "Museum of Orsanmichele",
+        "note": "The museum that holds Verrocchio’s bronze group"
+      },
+      {
+        "href": "https://smarthistory.org/verrocchio-christ-and-st-thomas/",
+        "label": "Smarthistory essay",
+        "note": "A clear guide to looking at the sculpture"
+      }
+    ]
+  },
+  "drunkenness-of-noah": {
+    "links": [
+      {
+        "href": "https://palazzoducale.visitmuve.it/en/the-museum/the-building/the-corner-sculptures/",
+        "label": "Doge’s Palace corner sculptures",
+        "note": "Museum page for the palace’s corner groups"
+      }
+    ]
+  },
+  "appeal-to-the-great-spirit": {
+    "links": [
+      {
+        "href": "https://collections.mfa.org/objects/34288",
+        "label": "MFA Boston collection record",
+        "note": "Official museum page for Appeal to the Great Spirit"
+      }
+    ]
+  },
+  "self-portrait-coysevox": {
+    "links": [
+      {
+        "href": "https://www.famsf.org/artworks/self-portrait",
+        "label": "Fine Arts Museums of San Francisco",
+        "note": "Museum information for Coysevox’s Self-Portrait"
+      }
+    ]
   }
 }

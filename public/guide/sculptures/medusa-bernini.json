@@ -1,0 +1,38 @@
+{
+  "slug": "medusa-bernini",
+  "title": "Medusa",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front of the bust",
+      "credit": "Jastrow",
+      "license": "Public domain",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6ffdbf12a53f0fbb200f07b3b3b18f2b5e3c8994-1880x2850.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view",
+      "credit": "Jastrow",
+      "license": "Public domain",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/f04f2d0ddaea42453be70f036f55158d688106e2-1850x2300.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view with the snakes",
+      "credit": "Jean-Pol Grandmont",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/2019f233f0e61a8fe7d73bbc669d00f81197e7ba-3296x4944.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Face and snakes",
+      "credit": "Jean-Pol Grandmont",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/239db6454f530987b76117d5f6ad1a4ea9d94088-3456x5184.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "adf56b25e96e4675b27e0f59348978b0",
+    "note": "3D scan by ZeuxisVR (CC BY), made at the Capitoline Museums. Drag to rotate, scroll or pinch to zoom."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "drunkenness-of-noah",
+  "title": "The Drunkenness of Noah",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "South face of the corner relief",
+      "credit": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6b58da5a0156ca6d6602e3681436d0f2dc73ea0a-3840x6446.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "South-east view of the corner",
+      "credit": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/1dbcc14ec83f5ba7c5fb345c950989e51053b67d-3840x5754.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Noah and his sons, closer view",
+      "credit": "Armin Kleiner",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/6c86eeb9e2c28da3a6b84840a68be8c4f4ab4a55-2798x4823.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Another angle of the corner group",
+      "credit": "Armin Kleiner",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/cb2251222d1d7bb9bec99ef61fb957f1ebd5c7cd-3840x5760.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "a9cc00fa94414a4aa26b4b049dfc3b0b",
+    "note": "3D scan by jeremy@avrod.org (CC BY) of the palace corner. Drag to rotate, scroll or pinch to zoom."
+  }
+}

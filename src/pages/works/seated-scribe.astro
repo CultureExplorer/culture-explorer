@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import meta from "../../live/works/seated-scribe.json"
+import html from "../../live/works/seated-scribe.html?raw"
+import css from "../../live/works/seated-scribe.css?raw"
+import tail from "../../live/works/seated-scribe.tail.html?raw"
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  image={meta.image}
+  active={meta.active}
+>
+  {css && <style slot="head" is:inline set:html={css} />}
+  <link slot="head" rel="stylesheet" href="/guide/sculpture-viewer.css" />
+  <Fragment set:html={html} />
+  <Fragment slot="end" set:html={tail} />
+  <script slot="end" is:inline src="/guide/sculpture-viewer.js"></script>
+</BaseLayout>

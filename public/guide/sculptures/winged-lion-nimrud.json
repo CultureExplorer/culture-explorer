@@ -1,0 +1,31 @@
+{
+  "slug": "winged-lion-nimrud",
+  "title": "Human-Headed Winged Lion from Nimrud",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front and side of the winged lion",
+      "credit": "APK",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/3a0f7790f51f8a9458afd3d637e0158b37b76ba2-2396x3902.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view showing the wings and legs",
+      "credit": "APK",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/d62372022f1065ad0b6a766df049d13314cabaed-2346x3530.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Head, beard, and horned crown",
+      "credit": "APK",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/c182b51c685de8bb5cccf0acc992c28d779a3ed2-3380x2933.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "fb3d891226f1434d806cfc678c4c588a",
+    "note": "3D scan by danielpett (CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}
