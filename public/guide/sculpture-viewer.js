@@ -208,25 +208,17 @@
       if (!photosOn) mountScan();
     }
 
-    function webglAvailable() {
-      try {
-        const canvas = document.createElement("canvas");
-        return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
-      } catch (err) {
-        return false;
-      }
-    }
-
     function sketchfabUrl(uid) {
       return "https://sketchfab.com/models/" + uid;
     }
 
     function showScanFallback() {
       if (!scanFrame) return;
+      scanMounted = false;
       scanFrame.innerHTML = "";
       const notice = el("div", "sv-scan-fallback");
       const copy = el("p", "sv-scan-fallback__copy");
-      copy.textContent = "3D is unavailable on this device. You can open the model directly, or go back to the photographs.";
+      copy.textContent = "The 3D view could not load. You can open the model on Sketchfab or go back to the photographs.";
       const photosBack = document.createElement("button");
       photosBack.type = "button";
       photosBack.className = "sv-scan-fallback__photos";
@@ -244,36 +236,45 @@
     function mountScan() {
       if (scanMounted || !hasScan || !scanFrame) return;
       scanMounted = true;
-      if (!webglAvailable()) {
-        showScanFallback();
-        return;
+
+      let placeholder = scanFrame.querySelector(".sv-scan-placeholder");
+      if (!placeholder) {
+        scanFrame.innerHTML = "";
+        placeholder = el("p", "sv-scan-placeholder");
+        placeholder.textContent = "Loading 3D scan…";
+        scanFrame.appendChild(placeholder);
       }
+
       const iframe = document.createElement("iframe");
       iframe.title = unnamed() ? "3D scan" : title + " 3D scan";
       iframe.setAttribute("aria-label", iframe.title);
       iframe.src = embedUrl(config.scan.uid);
       iframe.allow = "autoplay; fullscreen; xr-spatial-tracking";
       iframe.setAttribute("loading", "eager");
-      scanFrame.innerHTML = "";
+      iframe.classList.add("is-loading");
       scanFrame.appendChild(iframe);
 
       let settled = false;
-      const failTimer = window.setTimeout(function () {
-        if (!settled) {
-          settled = true;
-          showScanFallback();
-        }
-      }, 8000);
+      const slowTimer = window.setTimeout(function () {
+        if (settled || !scanFrame || scanFrame.querySelector(".sv-scan-slow")) return;
+        const slow = el("p", "sv-scan-slow");
+        slow.textContent = "The 3D scan is taking longer than usual.";
+        scanFrame.appendChild(slow);
+      }, 15000);
 
       iframe.addEventListener("load", function () {
         if (settled) return;
         settled = true;
-        window.clearTimeout(failTimer);
+        window.clearTimeout(slowTimer);
+        iframe.classList.remove("is-loading");
+        const slow = scanFrame.querySelector(".sv-scan-slow");
+        if (slow) slow.remove();
+        if (placeholder && placeholder.parentNode) placeholder.remove();
       });
       iframe.addEventListener("error", function () {
         if (settled) return;
         settled = true;
-        window.clearTimeout(failTimer);
+        window.clearTimeout(slowTimer);
         showScanFallback();
       });
     }
