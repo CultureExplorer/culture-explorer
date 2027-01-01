@@ -4,7 +4,7 @@
 
   const tagEl = document.querySelector(".page-hero .tag") || document.querySelector(".tag");
   const kind = ((tagEl && tagEl.textContent) || "").trim();
-  if (!/^(Painting|Sculpture|Architecture|Artifact)\b/i.test(kind)) return;
+  if (!/^(Painting|Sculpture|Architecture|Artifact|Living traditions)\b/i.test(kind)) return;
 
   const initialSeconds = Number(timerEl.getAttribute("data-seconds") || 0);
   const initialLabel = (timerEl.textContent || "").trim();

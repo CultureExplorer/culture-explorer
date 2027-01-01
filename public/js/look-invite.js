@@ -33,6 +33,9 @@
     if (info.essay && info.essay.href && !info.pageHasEssay) {
       links.push('<a href="' + escapeAttr(info.essay.href) + '" target="_blank" rel="noopener">' + escapeHtml(info.essay.title || "Related essay") + "</a>");
     }
+    if (info.relatedWork && info.relatedWork.href) {
+      links.push('<a href="' + escapeAttr(info.relatedWork.href) + '">' + escapeHtml(info.relatedWork.title || "Related work") + "</a>");
+    }
     if (!links.length) return "";
     return '<p class="ce-work-invite__related">' + links.join(" · ") + "</p>";
   }

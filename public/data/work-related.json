@@ -503,7 +503,24 @@
     "cityHref": "/cities/bangkok/",
     "pageHasTourLink": false,
     "pageHasCityLink": true,
-    "pageHasEssay": false
+    "pageHasEssay": false,
+    "relatedWork": {
+      "href": "/works/healing-hands-wat-pho/",
+      "title": "See how Thai massage is taught at Wat Pho"
+    }
+  },
+  "healing-hands-wat-pho": {
+    "citySlug": "bangkok",
+    "cityName": "Bangkok",
+    "tourHref": "/cities/bangkok/tour/",
+    "cityHref": "/cities/bangkok/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false,
+    "relatedWork": {
+      "href": "/works/reclining-buddha-wat-pho/",
+      "title": "See the Reclining Buddha of Wat Pho"
+    }
   },
   "rose-main-reading-room": {
     "citySlug": "new-york-city",
