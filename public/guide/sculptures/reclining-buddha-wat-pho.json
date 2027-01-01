@@ -30,5 +30,60 @@
       "license": "CC BY 2.0",
       "url": "https://cdn.sanity.io/images/s9zhmx70/production/f3ad0ac7d33ed67d904a35469deb215797e63f1e-1800x2400.jpg"
     }
+  ],
+  "groups": [
+    {
+      "label": "Thai herbs and traditional Thai massage",
+      "photos": [
+        {
+          "label": "Herbal panel",
+          "caption": "A panel in Thai and English explaining herbs used in traditional Thai massage.",
+          "alt": "A brown wall panel titled in English \"Thai herbs and traditional Thai massage\", with herb photographs and tables in Thai and English.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "50% 38%",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/c707a421e49aa6ad13c19d24f9220e21ca87574c-2315x2437.jpg"
+        },
+        {
+          "label": "Herb photographs",
+          "caption": "From left to right, the panel labels these plants Zingiber, Turmeric, and Senegalia.",
+          "alt": "Three photographs showing Zingiber roots and yellow slices, turmeric with cut slices and powder, and Senegalia pods with feathery leaves.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "center center",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/75f7a09ace3b5353c5424f3711c0b3b0900fc189-1496x432.jpg"
+        },
+        {
+          "label": "Herb pedestals",
+          "caption": "Herb samples displayed in small bowls on four stands.",
+          "alt": "Four white stands holding black trays with small bowls of dried herbs and a cream-colored herbal compress.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "50% 42%",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/cf6e920bab6303ec92b4ca0ed6b426a7dcd0f914-2050x990.jpg"
+        },
+        {
+          "label": "Herb trays",
+          "caption": "Dried herbs arranged in trays on a dark wooden cabinet.",
+          "alt": "Divided metal trays of dried herbs resting on an old dark wooden cabinet.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "50% 38%",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/6cbe6b3469e3f397e5f31997b0690d6e77b28e40-884x1020.jpg"
+        },
+        {
+          "label": "Massage bed",
+          "caption": "A massage bed prepared with a purple runner and a garland of white beads.",
+          "alt": "A narrow massage bed with cream sheets, a purple patterned runner, a white beaded garland, and a floral arrangement on the table beside it.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "52% 62%",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/c621c005ec2326cccd0f6be06a65f58356fb2f83-2918x3672.jpg"
+        },
+        {
+          "label": "Runner and garland",
+          "caption": "The woven pattern of the runner and the garland laid across it.",
+          "alt": "Close view of a purple runner with a repeating diamond pattern and a white beaded garland with hanging strands.",
+          "credit": "Photo by Nadeem Tusneem / Culture Explorer",
+          "focus": "50% 48%",
+          "url": "https://cdn.sanity.io/images/s9zhmx70/production/ba4907d7e2552e79f61fc9b8378ded294607830a-2300x1250.jpg"
+        }
+      ]
+    }
   ]
 }

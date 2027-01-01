@@ -417,6 +417,27 @@
       }
     ]
   },
+  "healing-hands-wat-pho": {
+    "heading": "Sources",
+    "intro": "Where this practice is taught, and trusted places to read more.",
+    "links": [
+      {
+        "href": "https://www.watpomassage.com/",
+        "label": "Wat Pho Thai Traditional Medical and Massage School",
+        "note": "Sections “Since 1946” and “First Open University for Thai Wisdom”"
+      },
+      {
+        "href": "https://www.unesco.org/en/memory-world/epigraphic-archives-wat-pho",
+        "label": "UNESCO, Epigraphic Archives of Wat Pho",
+        "note": "Dates the stone inscriptions to 1831–1841 under King Rama III"
+      },
+      {
+        "href": "https://ich.unesco.org/en/RL/nuad-thai-traditional-thai-massage-01384",
+        "label": "UNESCO, Nuad Thai, traditional Thai massage",
+        "note": "Inscribed in 2019"
+      }
+    ]
+  },
   "golden-buddha-wat-traimit": {
     "links": [
       {
