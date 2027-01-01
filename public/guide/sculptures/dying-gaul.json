@@ -1,0 +1,38 @@
+{
+  "slug": "dying-gaul",
+  "title": "The Dying Gaul",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, full figure",
+      "credit": "Johnbod",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/27592d1a5cc0ef79cd02b45a300894c7a860232e-3000x4000.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view of the seated warrior",
+      "credit": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/1b479a9b3f0c54222be972cd10605dbf77161727-1920x2560.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Head, torque, and upper body",
+      "credit": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/cdf9c3c69528e0f68849d8325c8700fb5a5fc579-3840x2880.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view",
+      "credit": "BeBo86",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/d00c8e32281ff7b78099316de4d84b1c11a331e0-3840x2560.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "bd996c28f4b2413fa92616c510aeb257",
+    "note": "3D scan of the Capitoline marble by ZeuxisVR (CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

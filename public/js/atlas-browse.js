@@ -86,7 +86,22 @@
     "palace-of-fine-arts": 1915,
     "city-hall-dome": 1915,
     "coit-tower-murals": 1934,
-    "legion-of-honor": 1924
+    "legion-of-honor": 1924,
+    "arnolfini-portrait": 1434,
+    "liberty-leading-the-people": 1830,
+    "judith-beheading-holofernes-caravaggio": 1599,
+    "judith-slaying-holofernes-gentileschi": 1620,
+    "feast-in-the-house-of-levi": 1573,
+    "seated-scribe": -2500,
+    "the-kiss-rodin": 1882,
+    "winged-lion-nimrud": -870,
+    "amitabha-buddha-hancui": 550,
+    "dying-gaul": 150,
+    "medusa-bernini": 1644,
+    "christ-and-saint-thomas-verrocchio": 1467,
+    "drunkenness-of-noah": 1340,
+    "appeal-to-the-great-spirit": 1909,
+    "self-portrait-coysevox": 1702
   };
 
   cards.forEach(function (card, index) {

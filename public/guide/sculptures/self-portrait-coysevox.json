@@ -1,0 +1,24 @@
+{
+  "slug": "self-portrait-coysevox",
+  "title": "Self-Portrait",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front of the terracotta bust",
+      "credit": "Daderot",
+      "license": "Public domain",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/0c1dedf4b70009a48338312efa5e890d3f609dba-1920x2880.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view of the bust",
+      "credit": "Daderot",
+      "license": "CC0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/3e8675d772faaebb189f0d7dfc98da0bddf4f381-3498x5290.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "2989f4e2553649799518f6a9e7676025",
+    "note": "3D scan by Azad Balabanian (CC BY), made at the Legion of Honor. Drag to rotate, scroll or pinch to zoom."
+  }
+}

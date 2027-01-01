@@ -1,0 +1,38 @@
+{
+  "slug": "amitabha-buddha-hancui",
+  "title": "Amitābha Buddha from Hancui",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, full figure",
+      "credit": "APK",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/2db9885e948e96e207ff699d72417118fcbacd0f-2851x3802.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view",
+      "credit": "APK",
+      "license": "CC BY 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/de91d3d743ab4b715530530d2e79069832679808-3021x3974.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Head and upper body",
+      "credit": "Marie-Lan Nguyen",
+      "license": "Public domain",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/4a61497da605a51a16bd0dbfc6bcc7d1a0b10078-2258x3950.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view in the gallery",
+      "credit": "N19±",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/2416bbb662392a32fe54dcd378de2597c7d35441-2376x4264.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "dfeedf2c3098451cb76ee93e377aca12",
+    "note": "3D scan by Thomas Flynn (CC BY). Drag to rotate, scroll or pinch to zoom."
+  }
+}

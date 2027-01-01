@@ -156,9 +156,129 @@ const PAINTINGS: DailyMasterpiece[] = [
     prompt: "Follow one dark reflection upward through a panel. Where does it stay whole, and where does the brush break it?",
     detail: "Water, reflection, and sky share the same surface. The rooms ask you to stay and keep looking.",
   },
+  {
+    "id": "washington-crossing-the-delaware",
+    "title": "Washington Crossing the Delaware",
+    "artist": "Emanuel Leutze",
+    "year": "1851",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/1779713eadbf6d96f1bf5f0b156ddd58396c88a1-1600x937.jpg",
+    "href": "/work-painting?id=washington-crossing-the-delaware",
+    "focus": "50% 28%",
+    "blurb": "Leutze’s twenty-one-foot canvas turns a freezing Christmas night river crossing into a visual argument for democratic resolve.",
+    "prompt": "Trace the diagonal line formed by the flagstaff, George Washington’s upright profile, and the oarsmen pushing jagged slabs of ice away from the bow.",
+    "detail": "Look at the clothing and faces inside the boat—a Scottish bonnet, an African American rower near the front, a western rifleman, and a wounded soldier—gathered into one crew."
+  },
+  {
+    "id": "skating-minister",
+    "title": "The Skating Minister",
+    "artist": "Henry Raeburn",
+    "year": "c. 1790s",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/d045fb16dbcf7764fff9d1465b41a5378fb11d3e-1983x2400.jpg",
+    "href": "/work-painting?id=skating-minister",
+    "focus": "50% 16%",
+    "blurb": "Henry Raeburn's portrait of the Reverend Robert Walker skating on Duddingston Loch, one of the best-loved paintings in Scotland.",
+    "prompt": "Look at the skater's pose: arms folded, body leaning, one skate cutting forward.",
+    "detail": "Notice how little is painted around him. The loch and the hills are pale bands, so the dark figure stands out."
+  },
+  {
+    "id": "anastasis-fresco-chora",
+    "title": "The Anastasis Fresco at Chora",
+    "artist": "Anonymous Palaiologan Master",
+    "year": "c. 1315–1321",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/a37e8bc0817d4e30039e723e9c4e631913765895-3840x2560.jpg",
+    "href": "/work-painting?id=anastasis-fresco-chora",
+    "focus": "50% 32%",
+    "blurb": "In the funerary apse of Chora, a radiant Christ strides across the shattered gates of Hades, pulling Adam and Eve bodily from their tombs.",
+    "prompt": "Look at Christ’s posture: his body twists in full stride while his hands grip Adam and Eve firmly by the wrists rather than waiting passively for them to rise.",
+    "detail": "Inspect the dark abyss beneath Christ’s feet, scattered with broken locks, keys, hinges, and the bound figure of Satan pinned under the crossed doors of Hades."
+  },
+  {
+    "id": "coit-tower-murals",
+    "title": "The Coit Tower Murals",
+    "artist": "Victor Arnautoff, Maxine Albro, Lucien Labaudt, and other artists of the Public Works of Art Project",
+    "year": "1934",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/c6d0625feb98d47c113974556ee46c8dcfea42d6-2400x821.jpg",
+    "href": "/work-painting?id=coit-tower-murals",
+    "focus": "center center",
+    "blurb": "Murals painted inside Coit Tower in 1934, showing the work, streets, and daily life of California during the Depression.",
+    "prompt": "Start with Victor Arnautoff’s City Life, and pick out the newsstand, the street, and the people reading the headlines of the 1930s.",
+    "detail": "Look for signs of the Depression in the murals, such as workers, newspapers, and crowds."
+  },
+  {
+    "id": "sargent-daughters-of-edward-darley-boit",
+    "title": "The Daughters of Edward Darley Boit",
+    "artist": "John Singer Sargent",
+    "year": "1882",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/ce324232cf8a4bb36fbf4b265e6a2e58c16d2923-2020x2026.jpg",
+    "href": "/work-painting?id=sargent-daughters-of-edward-darley-boit",
+    "focus": "50% 38%",
+    "blurb": "Four sisters stand apart in a dim Paris apartment, beside two tall blue-and-white vases, in one of Sargent’s most memorable paintings of childhood.",
+    "prompt": "Find each of the four girls. The youngest sits on the floor in front, one stands at the left in a red dress, and the two older sisters stand together in the shadow at the back.",
+    "detail": "Compare the two huge blue-and-white Japanese vases with the girls beside them, and notice how much taller the vases are than the children."
+  },
+  {
+    "id": "arnolfini-portrait",
+    "title": "The Arnolfini Portrait",
+    "artist": "Jan van Eyck",
+    "year": "1434",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/cf534ba76df8fab03c234add0dd0f3caf662fa86-3840x5253.jpg",
+    "href": "/work-painting?id=arnolfini-portrait",
+    "focus": "50% 28%",
+    "blurb": "A couple hold hands in a small bedroom, and a round mirror on the back wall shows two more people standing in the doorway.",
+    "prompt": "Look at the joined hands first. How do the man’s raised right hand and the woman’s gathered green dress set the mood of the room?",
+    "detail": "Find the round mirror on the back wall. What can you see in it, and how does it change the feeling that you are standing in the doorway?"
+  },
+  {
+    "id": "liberty-leading-the-people",
+    "title": "Liberty Leading the People",
+    "artist": "Eugène Delacroix",
+    "year": "1830",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/d9aa92e00c4a91b8cf6cfc30330b6151cd2c9ede-3840x3072.jpg",
+    "href": "/work-painting?id=liberty-leading-the-people",
+    "focus": "48% 28%",
+    "blurb": "A barefoot woman with the French flag climbs a barricade of fallen bodies and turns back to urge the crowd on. Photo by Shonagon.",
+    "prompt": "Start with the woman at the top of the barricade. Where is she looking, and what is she holding in each hand?",
+    "detail": "Follow the bodies under her feet. How do they make the climb look steep and dangerous?"
+  },
+  {
+    "id": "judith-beheading-holofernes-caravaggio",
+    "title": "Judith Beheading Holofernes",
+    "artist": "Caravaggio",
+    "year": "c. 1598–1599",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/5c0a2673f981ef8ab8bb7b3503e789c611927d09-3840x2849.jpg",
+    "href": "/work-painting?id=judith-beheading-holofernes-caravaggio",
+    "focus": "50% 32%",
+    "blurb": "A young woman grips a general’s hair and cuts his throat, while her old maid holds out a cloth to catch the head.",
+    "prompt": "Look at Judith’s face and arms. Does she look calm, strained, or surprised by what her hands are doing?",
+    "detail": "Compare Judith with the older woman beside her. Who leans in, and who seems to be directing the act?"
+  },
+  {
+    "id": "judith-slaying-holofernes-gentileschi",
+    "title": "Judith Slaying Holofernes",
+    "artist": "Artemisia Gentileschi",
+    "year": "c. 1620",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/61525577d8aecf65e06f33bc2cfcc0e5c4eef811-2670x3296.jpg",
+    "href": "/work-painting?id=judith-slaying-holofernes-gentileschi",
+    "focus": "50% 28%",
+    "blurb": "Two women pin a sleeping general to the bed and finish the work together, sleeves rolled up.",
+    "prompt": "Look at the two women’s arms. How do their grips and rolled sleeves show the effort of holding him down?",
+    "detail": "Compare Judith’s face with the maid’s. Who looks at the task, and who looks out toward the door?"
+  },
+  {
+    "id": "feast-in-the-house-of-levi",
+    "title": "The Feast in the House of Levi",
+    "artist": "Paolo Veronese",
+    "year": "1573",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/befc366874f28b54ad27f6bc8f36c1d5b9a991d8-3840x1610.jpg",
+    "href": "/work-painting?id=feast-in-the-house-of-levi",
+    "focus": "center 42%",
+    "blurb": "A huge banquet fills a palace of columns and arches, with servants, dogs, jesters, and soldiers mixed in among the guests.",
+    "prompt": "Find Christ at the center of the long table. How do the columns and the bright opening behind him set him apart from the crowd?",
+    "detail": "Walk your eye along the table. Which guests are eating, talking, or turning away from the meal?"
+  }
 ]
 
-const SCULPTURE_COUNT = 12
+const SCULPTURE_COUNT = 22
 
 function utcDay(now = new Date()): number {
   return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000)

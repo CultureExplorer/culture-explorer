@@ -1,0 +1,38 @@
+{
+  "slug": "seated-scribe",
+  "title": "The Seated Scribe",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front, seated figure",
+      "credit": "Shonagon",
+      "license": "CC0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/ca6fca26bec97e4b3c051a16406e2b60871478d0-3840x4289.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view of the seated figure",
+      "credit": "Rama",
+      "license": "CC BY-SA 3.0 FR",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/d5052495b31bfe0786c60783be67f7df4cd7067d-1920x2880.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Face and inlaid eyes",
+      "credit": "Rama",
+      "license": "CC BY-SA 3.0 FR",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/bfc890cd5c3047b57e37d3b0193adfc3697a7120-3840x2560.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view",
+      "credit": "Gbaotic",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/e001d406561469a93791b8b2b353fdf8d42abf0a-3840x3840.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "321d78909bd24b43aa9e7ddbcf8ccc58",
+    "note": "3D scan by Lety Crespillo (CC BY), made at the Louvre. Drag to rotate, scroll or pinch to zoom."
+  }
+}

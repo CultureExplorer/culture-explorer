@@ -1,0 +1,38 @@
+{
+  "slug": "christ-and-saint-thomas-verrocchio",
+  "title": "Christ and Saint Thomas",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front of the bronze group in its niche",
+      "credit": "Francesco Bini",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/aef6a65c0276fad9f052de371d0f095286ee43dd-3840x5335.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view of the two figures",
+      "credit": "Francesco Bini",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/9b9a5b8f26b6fef474e044a7069c14ce541ab1c6-3840x5822.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Christ and Thomas, closer view",
+      "credit": "Sailko",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/a51405c22c34270120cbdb211516fe891fa8f2ca-2736x3540.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view of the group",
+      "credit": "Sailko",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/5607bdc6fba2dffcbb0989fdd04d674e7bb5ae09-2096x2732.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "5ead7de2e1b24311820935ab2b910939",
+    "note": "3D scan by Florence As It Was (CC BY) of the Orsanmichele group and its niche. Drag to rotate, scroll or pinch to zoom."
+  }
+}

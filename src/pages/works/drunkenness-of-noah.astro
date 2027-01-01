@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import meta from "../../live/works/drunkenness-of-noah.json"
+import html from "../../live/works/drunkenness-of-noah.html?raw"
+import css from "../../live/works/drunkenness-of-noah.css?raw"
+import tail from "../../live/works/drunkenness-of-noah.tail.html?raw"
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonical={meta.canonical}
+  image={meta.image}
+  active={meta.active}
+>
+  {css && <style slot="head" is:inline set:html={css} />}
+  <link slot="head" rel="stylesheet" href="/guide/sculpture-viewer.css" />
+  <Fragment set:html={html} />
+  <Fragment slot="end" set:html={tail} />
+  <script slot="end" is:inline src="/guide/sculpture-viewer.js"></script>
+</BaseLayout>

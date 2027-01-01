@@ -5,7 +5,7 @@
   },
   "anastasis-fresco-chora": {
     "alt": "A fresco in a curved apse shows a radiant figure in white striding over broken gates and lifting two people from stone tombs.",
-    "image": "https://cdn.sanity.io/images/s9zhmx70/production/bab78d55883e777823334114740595935398f76d-1024x683.jpg"
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/a37e8bc0817d4e30039e723e9c4e631913765895-3840x2560.jpg"
   },
   "apollo-daphne": {
     "alt": "A marble group shows a running man reaching a woman whose fingers and hair are turning into leaves and branches.",
@@ -310,5 +310,65 @@
   "winged-victory": {
     "alt": "A winged marble woman stands on a stone ship’s prow, body leaning forward, drapery pressed back as if by wind.",
     "image": "https://cdn.sanity.io/images/s9zhmx70/production/730565f2c11a31e62fe7224faa7c44a1b9138fa9-290x439.png"
+  },
+  "arnolfini-portrait": {
+    "alt": "A man and a woman stand hand in hand in a small bedroom, with a round mirror, a brass chandelier, and a little dog between them.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/cf534ba76df8fab03c234add0dd0f3caf662fa86-3840x5253.jpg"
+  },
+  "liberty-leading-the-people": {
+    "alt": "A barefoot woman holding the French flag climbs over a barricade, turning back toward a crowd of armed men.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/d9aa92e00c4a91b8cf6cfc30330b6151cd2c9ede-3840x3072.jpg"
+  },
+  "judith-beheading-holofernes-caravaggio": {
+    "alt": "A young woman cuts a man’s throat while an older woman holds a cloth beside the bed.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/5c0a2673f981ef8ab8bb7b3503e789c611927d09-3840x2849.jpg"
+  },
+  "judith-slaying-holofernes-gentileschi": {
+    "alt": "Two women pin a man to a bed while one of them cuts his throat, their sleeves rolled up.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/61525577d8aecf65e06f33bc2cfcc0e5c4eef811-2670x3296.jpg"
+  },
+  "feast-in-the-house-of-levi": {
+    "alt": "A huge banquet fills a palace of columns and arches, with many guests, servants, dogs, and soldiers around a long table.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/befc366874f28b54ad27f6bc8f36c1d5b9a991d8-3840x1610.jpg"
+  },
+  "seated-scribe": {
+    "alt": "A painted Egyptian scribe sits cross-legged with a papyrus across his lap and looks straight ahead.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/ca6fca26bec97e4b3c051a16406e2b60871478d0-3840x4289.jpg"
+  },
+  "the-kiss-rodin": {
+    "alt": "Two nude marble lovers sit locked in an embrace, their faces meeting in a kiss.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/42a1490208df04c976a8b0c44de0396daa7aed91-1536x2048.jpg"
+  },
+  "winged-lion-nimrud": {
+    "alt": "A huge stone guardian with a bearded human head, a lion’s body, and folded wings stands on a museum base.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/3a0f7790f51f8a9458afd3d637e0158b37b76ba2-2396x3902.jpg"
+  },
+  "amitabha-buddha-hancui": {
+    "alt": "A tall white marble Buddha stands on a lotus base, robes falling in long folds, hands missing.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/2db9885e948e96e207ff699d72417118fcbacd0f-2851x3802.jpg"
+  },
+  "dying-gaul": {
+    "alt": "A wounded nude warrior sits slumped on a shield, holding himself up with one arm.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/27592d1a5cc0ef79cd02b45a300894c7a860232e-3000x4000.jpg"
+  },
+  "medusa-bernini": {
+    "alt": "A marble bust of Medusa turns her head, mouth open, with snakes twisting through her hair.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/6ffdbf12a53f0fbb200f07b3b3b18f2b5e3c8994-1880x2850.jpg"
+  },
+  "christ-and-saint-thomas-verrocchio": {
+    "alt": "Two bronze figures stand in a niche: Christ lifts his arm while Thomas leans in to touch the wound in his side.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/aef6a65c0276fad9f052de371d0f095286ee43dd-3840x5335.jpg"
+  },
+  "drunkenness-of-noah": {
+    "alt": "A stone relief on a palace corner shows old Noah slumped under a vine while his sons gather around him.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/6b58da5a0156ca6d6602e3681436d0f2dc73ea0a-3840x6446.jpg"
+  },
+  "appeal-to-the-great-spirit": {
+    "alt": "A bronze rider sits bareback with both arms lifted to the sky, face turned upward, outside the Museum of Fine Arts in Boston.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/c75c44a18bfa51c7af0cd0cf9b22334a2fc455ed-2448x3264.jpg"
+  },
+  "self-portrait-coysevox": {
+    "alt": "A terracotta bust of a sculptor with loose curly hair turns his head as if someone has just entered the studio.",
+    "image": "https://cdn.sanity.io/images/s9zhmx70/production/0c1dedf4b70009a48338312efa5e890d3f609dba-1920x2880.jpg"
   }
 }

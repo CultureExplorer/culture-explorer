@@ -1,0 +1,38 @@
+{
+  "slug": "the-kiss-rodin",
+  "title": "The Kiss",
+  "photos": [
+    {
+      "label": "Front",
+      "caption": "Front view of the embracing couple",
+      "credit": "Gertjan R.",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/42a1490208df04c976a8b0c44de0396daa7aed91-1536x2048.jpg"
+    },
+    {
+      "label": "Side view",
+      "caption": "Side view of the marble group",
+      "credit": "Dada",
+      "license": "CC BY-SA 3.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/d4eb72f404d1109a3a4a126325099b986ac8ce0c-1200x1600.jpg"
+    },
+    {
+      "label": "Three-quarter",
+      "caption": "Three-quarter view",
+      "credit": "Yair Haklai",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/af96186693484ec0beb35dfb395162a5b5b63399-1920x2560.jpg"
+    },
+    {
+      "label": "Detail",
+      "caption": "Heads and shoulders",
+      "credit": "Caeciliusinhorto",
+      "license": "CC BY-SA 4.0",
+      "url": "https://cdn.sanity.io/images/s9zhmx70/production/45d44aebd1334642d05cc8a20aab042ca708c7c8-3840x4800.jpg"
+    }
+  ],
+  "scan": {
+    "uid": "41dd704633244bb1ad4f13d8a50fccd1",
+    "note": "3D scan by Migg (CC BY), made at the Musée Rodin. Drag to rotate, scroll or pinch to zoom."
+  }
+}

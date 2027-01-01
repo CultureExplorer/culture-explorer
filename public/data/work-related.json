@@ -776,5 +776,140 @@
       "title": "The Timeless Elegance of the Nike of Samothrace"
     },
     "pageHasEssay": true
+  },
+  "arnolfini-portrait": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "liberty-leading-the-people": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "judith-beheading-holofernes-caravaggio": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "judith-slaying-holofernes-gentileschi": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "feast-in-the-house-of-levi": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "seated-scribe": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "the-kiss-rodin": {
+    "citySlug": "paris",
+    "cityName": "Paris",
+    "tourHref": "/cities/paris/tour/",
+    "cityHref": "/cities/paris/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "winged-lion-nimrud": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "amitabha-buddha-hancui": {
+    "citySlug": "london",
+    "cityName": "London",
+    "tourHref": "/cities/london/tour/",
+    "cityHref": "/cities/london/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "dying-gaul": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "medusa-bernini": {
+    "citySlug": "rome",
+    "cityName": "Rome",
+    "tourHref": "/cities/rome/tour/",
+    "cityHref": "/cities/rome/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "christ-and-saint-thomas-verrocchio": {
+    "citySlug": "florence",
+    "cityName": "Florence",
+    "tourHref": "/cities/florence/tour/",
+    "cityHref": "/cities/florence/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "drunkenness-of-noah": {
+    "citySlug": "venice",
+    "cityName": "Venice",
+    "tourHref": "/cities/venice/tour/",
+    "cityHref": "/cities/venice/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "appeal-to-the-great-spirit": {
+    "citySlug": "boston",
+    "cityName": "Boston",
+    "tourHref": "/cities/boston/tour/",
+    "cityHref": "/cities/boston/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
+  },
+  "self-portrait-coysevox": {
+    "citySlug": "san-francisco",
+    "cityName": "San Francisco",
+    "tourHref": "/cities/san-francisco/tour/",
+    "cityHref": "/cities/san-francisco/",
+    "pageHasTourLink": false,
+    "pageHasCityLink": true,
+    "pageHasEssay": false
   }
 }
