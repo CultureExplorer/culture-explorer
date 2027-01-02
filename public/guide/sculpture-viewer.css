@@ -208,12 +208,31 @@
   border: 0;
 }
 
-.sculpture-viewer .sv-scan-placeholder {
+.sculpture-viewer .sv-scan-frame iframe.is-loading {
+  opacity: 0;
+}
+
+.sculpture-viewer .sv-scan-placeholder,
+.sculpture-viewer .sv-scan-slow {
+  position: relative;
+  z-index: 1;
   color: #e8dcc6;
   font-family: var(--sans);
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.sculpture-viewer .sv-scan-slow {
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  opacity: 0.86;
 }
 
 /* Lightbox */
@@ -396,6 +415,24 @@ body.sv-lightbox-open {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+@media (width <= 640px) {
+  .sculpture-viewer .sv-scan-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .sculpture-viewer .sv-scan-fallback__photos {
+    margin: 0;
+  }
+
+  .sculpture-viewer .sv-scan-fallback a {
+    display: block;
+    text-align: center;
+  }
 }
 
 .sculpture-viewer .sv-scan-external {
