@@ -41,6 +41,7 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
         <p>Free subscribers can access additional city itineraries and website features. Paid and founding subscribers receive premium essays, eBooks, longer cultural itineraries and access to our dining concierge and member communities.</p>
         <p>Every subscription helps us continue researching, writing and developing Culture Explorer.</p>
         <p>There is still an extraordinary amount of beauty in the world. Much of it deserves more of our attention.</p>
+        <p class="about-signature">Nadeem</p>
 
         <p class="about-close">
           <a href={subscribeFree} target="_blank" rel="noopener">Subscribe for free</a>
@@ -53,6 +54,13 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
   </article>
 
   <style>
+    @font-face {
+      font-family: "Great Vibes";
+      src: url("/fonts/great-vibes-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
     .about-hero {
       padding: 4.4rem 0 0.4rem;
     }
@@ -71,6 +79,20 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       margin: 2.55rem 0 0.85rem;
       font-size: clamp(1.7rem, 3.2vw, 2.25rem);
       letter-spacing: -0.02em;
+    }
+    .about-page .about-signature {
+      margin: 1.55rem 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.2rem, 4.6vw, 2.8rem);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-align: left;
+      cursor: default;
+      pointer-events: none;
+      user-select: none;
     }
     .about-page .about-body a {
       color: var(--bronze-d);
@@ -136,6 +158,10 @@ const subscribeFree = "https://newsletter.thecultureexplorer.com/subscribe"
       }
       .about-page h2 {
         margin-top: 2.15rem;
+      }
+      .about-page .about-signature {
+        margin-top: 1.35rem;
+        font-size: 2.35rem;
       }
       .about-close {
         flex-direction: column;
